@@ -3,6 +3,27 @@ declare(strict_types=1);
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/FullWetonReport.php';
 
+final class PaymentDatabaseException extends RuntimeException
+{
+    public function __construct(public readonly string $operation, PDOException $previous)
+    {
+        parent::__construct('Database operation failed.', 0, $previous);
+    }
+
+    /** Safe for server logs: no request data, credentials, token, or SQL bindings. */
+    public function logContext(): string
+    {
+        $error = $this->getPrevious();
+        if (!$error instanceof PDOException) return 'operation=' . $this->operation;
+        $info = is_array($error->errorInfo ?? null) ? $error->errorInfo : [];
+        $sqlState = (string) ($info[0] ?? $error->getCode() ?? 'unknown');
+        $driverCode = isset($info[1]) ? (string) $info[1] : 'unknown';
+        $message = preg_replace('/(?:password|passwd|pwd)\s*=\s*[^\s;]+/i', '$1=[redacted]', $error->getMessage()) ?? 'PDO exception message unavailable';
+        $message = str_replace(["\r", "\n"], ' ', $message);
+        return 'operation=' . $this->operation . ' sqlstate=' . $sqlState . ' driver_code=' . $driverCode . ' message=' . $message . ' file=' . $error->getFile() . ' line=' . $error->getLine();
+    }
+}
+
 final class PaymentService
 {
     public const AMOUNT = 5000;
@@ -10,11 +31,15 @@ final class PaymentService
     {
         $report = FullWetonReport::build($birthDate, $birthTime); $orderId = 'WETON-' . gmdate('Ymd') . '-' . strtoupper(bin2hex(random_bytes(6))); $accessToken = bin2hex(random_bytes(32)); $n = $report['neptu'];
         $data = ['merchant_order_id'=>$orderId,'access_token_hash'=>hash('sha256',$accessToken),'birth_date'=>$birthDate,'birth_time'=>$birthTime,'weton'=>$n['weton'],'neptu_hari'=>$n['neptuHari'],'neptu_pasaran'=>$n['neptuPasaran'],'total_neptu'=>$n['totalNeptu'],'amount'=>self::AMOUNT];
-        database()->prepare("INSERT INTO payments (merchant_order_id,access_token_hash,birth_date,birth_time,weton,neptu_hari,neptu_pasaran,total_neptu,amount,status) VALUES (:merchant_order_id,:access_token_hash,:birth_date,:birth_time,:weton,:neptu_hari,:neptu_pasaran,:total_neptu,:amount,'PENDING')")->execute($data);
+        try {
+            database()->prepare("INSERT INTO payments (merchant_order_id,access_token_hash,birth_date,birth_time,weton,neptu_hari,neptu_pasaran,total_neptu,amount,status) VALUES (:merchant_order_id,:access_token_hash,:birth_date,:birth_time,:weton,:neptu_hari,:neptu_pasaran,:total_neptu,:amount,'PENDING')")->execute($data);
+        } catch (PDOException $e) {
+            throw new PaymentDatabaseException('insert_pending_payment', $e);
+        }
         $data['access_token'] = $accessToken; return $data;
     }
     public static function findByOrderId(string $orderId, bool $lock = false): ?array { $s=database()->prepare('SELECT * FROM payments WHERE merchant_order_id = ?'.($lock?' FOR UPDATE':'')); $s->execute([$orderId]); return $s->fetch() ?: null; }
-    public static function markProviderCreated(string $orderId, array $transaction): void { database()->prepare("UPDATE payments SET reference=?, provider_transaction_id=?, expires_at=?, payment_message=? WHERE merchant_order_id=? AND status='PENDING'")->execute([$transaction['id'],$transaction['id'],$transaction['expires_at_mysql'],'Menunggu pembayaran QRIS',$orderId]); }
+    public static function markProviderCreated(string $orderId, array $transaction): void { try { database()->prepare("UPDATE payments SET reference=?, provider_transaction_id=?, expires_at=?, payment_message=? WHERE merchant_order_id=? AND status='PENDING'")->execute([$transaction['id'],$transaction['id'],$transaction['expires_at_mysql'],'Menunggu pembayaran QRIS',$orderId]); } catch (PDOException $e) { throw new PaymentDatabaseException('update_provider_transaction', $e); } }
     /** Idempotently processes only a verified Kasera payment.paid event. */
     public static function markPaid(string $eventId, array $event): void
     {
