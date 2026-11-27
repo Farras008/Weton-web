@@ -29,7 +29,12 @@ try {
     $event = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
     $data = is_array($event) ? ($event['data'] ?? null) : null;
     if (!is_array($event)) throw new InvalidArgumentException('Malformed webhook payload.');
-    if (!is_string($event['id'] ?? null) || $eventIdHeader === '' || !hash_equals($event['id'], $eventIdHeader)) throw new InvalidArgumentException('Event ID header does not match payload.');
+    if (!is_string($event['id'] ?? null) || $eventIdHeader === '') throw new InvalidArgumentException('Event ID header does not match payload.');
+    // Kasera's header may omit evt_ while payload.id includes it. Compare the
+    // canonical suffix but retain payload.id for idempotency storage.
+    $payloadEventId = preg_replace('/^evt_/', '', $event['id']);
+    $headerEventId = preg_replace('/^evt_/', '', $eventIdHeader);
+    if ($payloadEventId === null || $headerEventId === null || !hash_equals($payloadEventId, $headerEventId)) throw new InvalidArgumentException('Event ID header does not match payload.');
     // Dashboard connectivity probes are signed events, not payments. Acknowledge
     // them after signature and event-ID validation without accessing the database.
     if (($event['type'] ?? null) === 'test.ping') {
@@ -40,7 +45,7 @@ try {
     if (!is_string($event['type'] ?? null) || !is_bool($event['livemode'] ?? null) || !is_string($data['payment_request_id'] ?? null) || !is_string($data['external_id'] ?? null) || !is_numeric($data['amount'] ?? null) || !is_string($data['status'] ?? null)) throw new InvalidArgumentException('Webhook payment mapping is incomplete.');
     if ($event['type'] === 'payment.paid') {
         if ($data['status'] !== 'succeeded') throw new InvalidArgumentException('Paid event has non-succeeded status.');
-        PaymentService::markPaid($eventIdHeader, $event);
+        PaymentService::markPaid($event['id'], $event);
     } elseif (in_array($event['type'], ['payment.expired', 'payment.failed'], true)) {
         PaymentService::markTerminal($data['external_id'], strtoupper(substr($event['type'], 8)));
     } else throw new InvalidArgumentException('Unsupported webhook event type.');
