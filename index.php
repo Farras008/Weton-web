@@ -465,22 +465,6 @@ if (false && $_SERVER["REQUEST_METHOD"] === "POST") {
                 <footer class="jodoh-source"><p>Sumber: Primbon Jawa, No. 22 dan No. 23 Perhitungan untuk suami istri (Pernikahan).</p><p>Perhitungan ini merupakan bagian dari tradisi Primbon Jawa dan digunakan sebagai bahan refleksi budaya. Hasil perhitungan bukan kepastian mengenai kecocokan, masa depan, atau keberlangsungan sebuah hubungan.</p></footer>
             </section>
 
-            <?php if ($selectedService === 'complete'): ?>
-            <section class="full-reading-cta" aria-labelledby="full-reading-title">
-                <p class="eyebrow">Pembacaan lengkap</p>
-                <h3 id="full-reading-title">Buka hasil wetonmu secara lengkap</h3>
-                <p>Selesaikan pembayaran QRIS untuk membuka pembacaan lengkap di halaman ini.</p>
-                <form method="post" action="/api/kasera/create-payment" class="payment-form" data-legacy-payment-form>
-                    <input type="hidden" name="csrf" value="<?= htmlspecialchars($paymentCsrf, ENT_QUOTES, 'UTF-8') ?>">
-                    <input type="hidden" name="product" value="weton_full">
-                    <input type="hidden" name="birth_date" value="<?= htmlspecialchars(sprintf('%04d-%02d-%02d', (int) $thn, (int) $bln, (int) $tgl), ENT_QUOTES, 'UTF-8') ?>">
-                    <input type="hidden" name="birth_time" value="<?= htmlspecialchars($waktuLahir, ENT_QUOTES, 'UTF-8') ?>">
-                    <label for="payment-email">Email</label>
-                    <div class="payment-form-row"><input type="email" id="payment-email" name="email" maxlength="254" autocomplete="email" required placeholder="nama@email.com"><button type="submit">Buka Hasil Lengkap — Rp5.000 <span class="button-arrow" aria-hidden="true">→</span></button></div>
-                </form>
-                <p class="payment-note" data-payment-message aria-live="polite">Hasil dasar di atas tetap dapat Anda baca gratis.</p>
-            </section>
-            <?php endif; ?>
             <?php endif; ?>
         </section>
     <?php endif; ?>
@@ -498,46 +482,13 @@ if (false && $_SERVER["REQUEST_METHOD"] === "POST") {
 </main>
 <footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav aria-label="Navigasi footer"><a href="#hitung-weton">Hitung Weton</a><a href="artikel.php">Artikel</a><a href="tentang.php">Tentang</a><a href="kebijakan-privasi.php">Kebijakan Privasi</a><a href="kontak.php">Kontak</a></nav></footer>
 
-<script>
-(() => {
-    const form = document.querySelector('[data-legacy-payment-form]');
-    if (!form) return;
-    const button = form.querySelector('button[type="submit"]');
-    const message = document.querySelector('[data-payment-message]');
-    let pollTimer;
-    const setMessage = (text) => { message.textContent = text; };
-    const stopPolling = () => { if (pollTimer) window.clearInterval(pollTimer); pollTimer = undefined; };
-    const checkPayment = async (invoice) => {
-        const response = await fetch('/api/kasera/payment-status?order=' + encodeURIComponent(invoice), {credentials: 'same-origin'});
-        if (!response.ok) throw new Error('Status payment tidak dapat diperiksa.');
-        const data = await response.json();
-        if (data.paid) { stopPolling(); window.location.assign(data.resultUrl); return; }
-        if (['FAILED', 'EXPIRED'].includes(data.status)) { stopPolling(); button.disabled = false; setMessage('Pembayaran belum diterima. Silakan coba lagi.'); }
-    };
-    form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        if (typeof window.loadJokulCheckout !== 'function') { setMessage('Checkout belum siap. Silakan muat ulang halaman.'); return; }
-        button.disabled = true; setMessage('Menyiapkan pembayaran QRIS…');
-        try {
-            const body = Object.fromEntries(new FormData(form));
-            const response = await fetch('/api/kasera/create-payment', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(body)});
-            const data = await response.json();
-            if (!response.ok || !data.success) throw new Error(data.message || 'Pembayaran belum dapat dibuat.');
-            window.loadJokulCheckout(data.paymentUrl);
-            setMessage('Selesaikan pembayaran QRIS di jendela DOKU. Kami akan membuka hasil setelah pembayaran diterima.');
-            const started = Date.now();
-            pollTimer = window.setInterval(async () => { try { await checkPayment(data.invoice); if (Date.now() - started > 15 * 60 * 1000) { stopPolling(); button.disabled = false; setMessage('Pembayaran belum diterima. Silakan selesaikan QRIS atau coba lagi.'); } } catch (_) {} }, 2500);
-        } catch (error) { button.disabled = false; setMessage(error.message || 'Pembayaran belum dapat dibuat. Silakan coba lagi.'); }
-    });
-})();
-</script>
 <div class="qris-modal" data-qris-modal hidden role="dialog" aria-modal="true" aria-labelledby="qris-title"><div class="qris-modal-card"><button type="button" class="qris-close" data-qris-close aria-label="Tutup">×</button><p class="eyebrow">Pembayaran aman</p><h2 id="qris-title">Scan QRIS untuk membuka laporan</h2><div data-qris-image class="qris-image" aria-label="Kode QRIS"></div><p>Nominal <strong data-qris-amount>Rp5.000</strong></p><p class="payment-note">Order: <span data-qris-order></span> · Berlaku <span data-qris-countdown></span></p><p data-qris-status aria-live="polite">Menunggu pembayaran…</p></div></div>
 <script>
 (() => {
  const form=document.querySelector('[data-kasera-payment-form]'); if(!form)return;
  const modal=document.querySelector('[data-qris-modal]'), image=document.querySelector('[data-qris-image]'), status=document.querySelector('[data-qris-status]'), close=document.querySelector('[data-qris-close]'); let poll,timer;
- const stop=()=>{clearInterval(poll);clearInterval(timer)}; close.onclick=()=>{stop();modal.hidden=true};
- form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button');b.disabled=true;const f=new FormData(form),d=String(f.get('tanggal')).padStart(2,'0'),m=String(f.get('bulan')).padStart(2,'0'),y=String(f.get('tahun'));if(!d||!m||!y||!f.get('waktu_lahir')){b.disabled=false;return;}try{const r=await fetch('/api/kasera/create-payment',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({csrf:f.get('csrf'),birth_date:y+'-'+m+'-'+d,birth_time:f.get('waktu_lahir')})}),data=await r.json();if(!r.ok||!data.success)throw Error(data.message||'Pembayaran belum dapat dibuat.');modal.hidden=false;document.querySelector('[data-qris-order]').textContent=data.orderId;image.replaceChildren();new QRCode(image,{text:data.qrString,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});const expiry=new Date(data.expiresAt);timer=setInterval(()=>{const s=Math.max(0,Math.floor((expiry-Date.now())/1000));document.querySelector('[data-qris-countdown]').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){stop();status.textContent='QRIS telah kedaluwarsa.';}},1000);poll=setInterval(async()=>{const s=await fetch('/api/kasera/payment-status?order='+encodeURIComponent(data.orderId),{credentials:'same-origin'}),x=await s.json();if(x.paid){stop();location.assign(x.resultUrl)}else if(['EXPIRED','FAILED'].includes(x.status)){stop();status.textContent='Pembayaran '+x.status.toLowerCase()+'.';b.disabled=false;}},2500);}catch(err){alert(err.message||'Pembayaran belum dapat dibuat.');b.disabled=false;}});
+ const stop=()=>{clearInterval(poll);clearInterval(timer)}; close.onclick=()=>{modal.hidden=true};
+ form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button');b.disabled=true;const f=new FormData(form),d=String(f.get('tanggal')).padStart(2,'0'),m=String(f.get('bulan')).padStart(2,'0'),y=String(f.get('tahun'));if(!d||!m||!y||!f.get('waktu_lahir')){b.disabled=false;return;}try{const r=await fetch('/api/kasera/create-payment',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({csrf:f.get('csrf'),birth_date:y+'-'+m+'-'+d,birth_time:f.get('waktu_lahir')})}),data=await r.json();if(!r.ok||!data.success)throw Error(data.message||'Pembayaran belum dapat dibuat.');modal.hidden=false;document.querySelector('[data-qris-order]').textContent=data.orderId;document.querySelector('[data-qris-amount]').textContent=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(data.amount);image.replaceChildren();if(!window.QRCode)throw Error('Perender QRIS belum siap. Muat ulang halaman.');new QRCode(image,{text:data.qrString,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});const expiry=new Date(data.expiresAt);if(Number.isNaN(expiry.getTime()))throw Error('Waktu kedaluwarsa QRIS tidak valid.');timer=setInterval(()=>{const s=Math.max(0,Math.floor((expiry-Date.now())/1000));document.querySelector('[data-qris-countdown]').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(timer);status.textContent='QRIS telah kedaluwarsa.';}},1000);poll=setInterval(async()=>{try{const s=await fetch('/api/kasera/payment-status?order='+encodeURIComponent(data.orderId),{credentials:'same-origin'});if(!s.ok)throw Error();const x=await s.json();if(x.paid){stop();location.assign(x.resultUrl)}else if(['EXPIRED','FAILED'].includes(x.status)){stop();status.textContent='Pembayaran '+x.status.toLowerCase()+'.';b.disabled=false;}}catch(_){status.textContent='Koneksi terputus; kami tetap memeriksa pembayaran.';}},2500);}catch(err){alert(err.message||'Pembayaran belum dapat dibuat.');b.disabled=false;}});
 })();
 </script>
 <script>

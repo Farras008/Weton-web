@@ -14,7 +14,7 @@ final class PaymentService
         $data['access_token'] = $accessToken; return $data;
     }
     public static function findByOrderId(string $orderId, bool $lock = false): ?array { $s=database()->prepare('SELECT * FROM payments WHERE merchant_order_id = ?'.($lock?' FOR UPDATE':'')); $s->execute([$orderId]); return $s->fetch() ?: null; }
-    public static function markProviderCreated(string $orderId, array $transaction): void { database()->prepare("UPDATE payments SET reference=?, provider_transaction_id=?, expires_at=?, payment_message=? WHERE merchant_order_id=? AND status='PENDING'")->execute([$transaction['id'],$transaction['id'],$transaction['expires_at'],'Menunggu pembayaran QRIS',$orderId]); }
+    public static function markProviderCreated(string $orderId, array $transaction): void { database()->prepare("UPDATE payments SET reference=?, provider_transaction_id=?, expires_at=?, payment_message=? WHERE merchant_order_id=? AND status='PENDING'")->execute([$transaction['id'],$transaction['id'],$transaction['expires_at_mysql'],'Menunggu pembayaran QRIS',$orderId]); }
     /** Idempotently processes only a verified Kasera payment.paid event. */
     public static function markPaid(string $eventId, array $event): void
     {

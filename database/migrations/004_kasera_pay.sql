@@ -1,5 +1,5 @@
--- Safe migration for a live DOKU-era installation. It retains historical data
--- and columns; new Kasera records do not use email or any DOKU fields.
+-- Safe migration for a live legacy installation. It retains historical data
+-- and columns; new Kasera records do not use email or legacy provider fields.
 ALTER TABLE payments MODIFY email VARCHAR(254) NULL;
 ALTER TABLE payments ADD COLUMN access_token_hash CHAR(64) NULL AFTER email;
 ALTER TABLE payments ADD COLUMN provider_transaction_id VARCHAR(100) NULL AFTER reference;
