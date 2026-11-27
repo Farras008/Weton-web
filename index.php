@@ -69,7 +69,9 @@ $bulanList = [
 
 $visitorCount = VisitorCounter::getCount();
 
-if (false && $_SERVER["REQUEST_METHOD"] === "POST") {
+// Paid report rendering reuses this complete, established report layout. Public
+// form submits remain AJAX-only and never render a report before payment.
+if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
     $tgl = trim($_POST["tanggal"] ?? "");
     $bln = trim($_POST["bulan"] ?? "");
     $thn = trim($_POST["tahun"] ?? "");
@@ -219,7 +221,7 @@ if (false && $_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
 
         <button type="submit">
-            Hitung Weton Lengkap — Rp5.000 <span class="button-arrow" aria-hidden="true">→</span>
+            Hitung Weton Lengkap — Rp2.000 <span class="button-arrow" aria-hidden="true">→</span>
         </button>
 
             </form>
@@ -482,7 +484,7 @@ if (false && $_SERVER["REQUEST_METHOD"] === "POST") {
 </main>
 <footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav aria-label="Navigasi footer"><a href="#hitung-weton">Hitung Weton</a><a href="artikel.php">Artikel</a><a href="tentang.php">Tentang</a><a href="kebijakan-privasi.php">Kebijakan Privasi</a><a href="kontak.php">Kontak</a></nav></footer>
 
-<div class="qris-modal" data-qris-modal hidden role="dialog" aria-modal="true" aria-labelledby="qris-title"><div class="qris-modal-card"><button type="button" class="qris-close" data-qris-close aria-label="Tutup">×</button><p class="eyebrow">Pembayaran aman</p><h2 id="qris-title">Scan QRIS untuk membuka laporan</h2><div data-qris-image class="qris-image" aria-label="Kode QRIS"></div><p>Nominal <strong data-qris-amount>Rp5.000</strong></p><p class="payment-note">Order: <span data-qris-order></span> · Berlaku <span data-qris-countdown></span></p><p data-qris-status aria-live="polite">Menunggu pembayaran…</p></div></div>
+<div class="qris-modal" data-qris-modal hidden role="dialog" aria-modal="true" aria-labelledby="qris-title"><div class="qris-modal-card"><button type="button" class="qris-close" data-qris-close aria-label="Tutup">×</button><p class="eyebrow">Pembayaran aman</p><h2 id="qris-title">Scan QRIS untuk membuka laporan</h2><div data-qris-image class="qris-image" aria-label="Kode QRIS"></div><p>Nominal <strong data-qris-amount>Rp2.000</strong></p><p class="payment-note">Order: <span data-qris-order></span> · Berlaku <span data-qris-countdown></span></p><p data-qris-status aria-live="polite">Menunggu pembayaran…</p></div></div>
 <script>
 (() => {
  const form=document.querySelector('[data-kasera-payment-form]'); if(!form)return;

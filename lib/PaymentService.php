@@ -26,7 +26,8 @@ final class PaymentDatabaseException extends RuntimeException
 
 final class PaymentService
 {
-    public const AMOUNT = 5000;
+    /** Price for new Kasera payment requests; historic orders keep their stored amount. */
+    public const AMOUNT = 2000;
     public static function create(string $birthDate, string $birthTime): array
     {
         $report = FullWetonReport::build($birthDate, $birthTime); $orderId = 'WETON-' . gmdate('Ymd') . '-' . strtoupper(bin2hex(random_bytes(6))); $accessToken = bin2hex(random_bytes(32)); $n = $report['neptu'];
