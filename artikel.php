@@ -9,9 +9,7 @@ if (!$isListing && $article === null) http_response_code(404);
 $pageTitle = $article ? $article['title'] . ' — Weton Online' : ($isListing ? 'Artikel Weton & Kalender Jawa — Weton Online' : 'Artikel tidak ditemukan — Weton Online');
 $description = $article['description'] ?? 'Kumpulan artikel dan panduan seputar weton, neptu, pasaran, dan kalender Jawa.';
 $canonical = $article ? 'https://weton.online' . ArticleData::canonicalPath($article['slug']) : 'https://weton.online/artikel.php';
-$scriptDirectory = str_replace('\\', '/', dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '/artikel.php')));
-$assetBase = rtrim($scriptDirectory, '/') . '/assets';
-if ($assetBase === '/assets') $assetBase = '/assets';
+$assetBase = '/assets';
 
 $structuredData = null;
 if ($article) {
