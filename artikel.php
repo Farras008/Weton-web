@@ -33,13 +33,14 @@ if ($article) {
     <link rel="canonical" href="<?= htmlspecialchars($canonical) ?>">
     <link rel="icon" type="image/png" href="<?= htmlspecialchars($assetBase) ?>/favicon.png">
     <link rel="stylesheet" href="<?= htmlspecialchars($assetBase) ?>/css/style.css">
+    <script defer src="/assets/js/script.js"></script>
     <?php if ($structuredData): ?><script type="application/ld+json"><?= json_encode($structuredData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script><?php endif; ?>
 </head>
 <body>
 <main class="site-shell">
     <header class="site-header">
         <a class="brand" href="index.php" aria-label="Weton Online, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a>
-        <nav class="site-nav" aria-label="Navigasi utama"><a href="index.php#hitung-weton">Hitung Weton</a><a href="artikel.php"<?= $isListing ? ' aria-current="page"' : '' ?>>Artikel</a><a href="tentang.php">Tentang</a><a href="kontak.php">Kontak</a></nav>
+        <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="index.php#hitung-weton">Home</a><a href="artikel.php"<?= $isListing ? ' aria-current="page"' : '' ?>>Artikel</a><a href="tentang.php">Tentang</a><a href="kebijakan-privasi.php">Privasi</a><a href="kontak.php">Kontak</a></nav>
     </header>
     <?php if ($isListing): ?>
         <article class="static-page article-list-page"><header class="page-hero"><p class="eyebrow">Perpustakaan Weton</p><h1>Artikel untuk memahami weton, pelan-pelan.</h1><p class="static-lead">Pilih topik yang ingin Anda baca. Daftar ini akan terus berkembang seiring artikel baru ditambahkan.</p></header><div class="page-divider"></div><div class="article-list" aria-label="Daftar artikel"><?php foreach (ArticleData::ARTICLES as $itemSlug => $item): ?><article class="article-list-item"><div><p class="guide-category"><?= htmlspecialchars($item['category']) ?></p><h2><a href="<?= htmlspecialchars(ArticleData::path($itemSlug)) ?>"><?= htmlspecialchars($item['title']) ?></a></h2><p><?= htmlspecialchars($item['description']) ?></p></div><footer><span><?= htmlspecialchars($item['reading_time']) ?></span><a href="<?= htmlspecialchars(ArticleData::path($itemSlug)) ?>">Baca <span aria-hidden="true">→</span></a></footer></article><?php endforeach; ?></div></article>

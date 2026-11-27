@@ -6,9 +6,9 @@
     <meta name="description" content="Kenali Weton Online, ruang digital untuk mempelajari weton, neptu, dan tradisi Primbon Jawa.">
     <link rel="canonical" href="https://weton.online/tentang.php">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6150985802567042" crossorigin="anonymous"></script>
-    <link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/css/style.css"><script defer src="/assets/js/script.js"></script>
 </head>
-<body><main class="site-shell"><header class="site-header"><a class="brand" href="index.php#hitung-weton"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><nav class="site-nav" aria-label="Navigasi utama"><a href="index.php#hitung-weton">Home</a><a href="tentang.php" aria-current="page">Tentang</a><a href="kebijakan-privasi.php">Privasi</a><a href="kontak.php">Kontak</a></nav></header>
+<body><main class="site-shell"><header class="site-header"><a class="brand" href="index.php#hitung-weton"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="index.php#hitung-weton">Home</a><a href="artikel.php">Artikel</a><a href="tentang.php" aria-current="page">Tentang</a><a href="kebijakan-privasi.php">Privasi</a><a href="kontak.php">Kontak</a></nav></header>
 <article class="static-page longform-page editorial-page about-page">
     <header class="page-hero"><p class="eyebrow">Tentang kami</p><h1>Mendekatkan tradisi weton kepada kehidupan hari ini.</h1><p class="static-lead">Weton Online adalah ruang digital untuk mengenal perpaduan hari, pasaran, dan neptu dalam kalender Jawa—dengan bahasa yang mudah dipahami dan tetap menghormati sumber tradisinya.</p></header>
     <div class="page-divider"></div>
