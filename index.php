@@ -16,7 +16,6 @@ require_once __DIR__ . "/lib/WatakBayi.php";
 require_once __DIR__ . "/lib/WatakBayiTanggal.php";
 require_once __DIR__ . "/lib/MarriageCalculator.php";
 require_once __DIR__ . "/lib/ServiceReading.php";
-require_once __DIR__ . "/lib/DokuCheckoutService.php";
 
 $hari = "";
 $pasaran = "";
@@ -43,7 +42,7 @@ $watakBayi = null;
 $watakBayiTanggal = null;
 $jodohRekomendasi = null;
 $serviceChosen = true;
-$selectedService = trim((string) ($_POST['service'] ?? $_GET['service'] ?? 'character'));
+$selectedService = 'complete';
 $serviceDefinitions = [
     'character' => ['title' => 'Cek Watak & Karakter', 'description' => 'Kenali karakter, kecenderungan sifat, kekuatan, dan sisi yang perlu dikembangkan berdasarkan wetonmu.', 'icon' => '◒'],
     'direction' => ['title' => 'Cek Arah Mata Angin Kejayaan', 'description' => 'Temukan arah yang dipercaya membawa peluang, keberuntungan, dan perkembangan terbaik berdasarkan wetonmu.', 'icon' => '✧'],
@@ -51,7 +50,6 @@ $serviceDefinitions = [
     'jodoh' => ['title' => 'Cek Jodoh', 'description' => 'Pelajari kecenderungan kecocokan pasangan dan dinamika hubungan berdasarkan weton.', 'icon' => '♡'],
     'complete' => ['title' => 'Cek Weton Lengkap', 'description' => 'Dapatkan pembacaan weton secara menyeluruh dengan seluruh analisis yang tersedia.', 'icon' => '✦'],
 ];
-if (!isset($serviceDefinitions[$selectedService])) $selectedService = 'character';
 $paymentCsrf = $_SESSION['payment_csrf'] ??= bin2hex(random_bytes(32));
 
 $bulanList = [
@@ -71,7 +69,7 @@ $bulanList = [
 
 $visitorCount = VisitorCounter::getCount();
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if (false && $_SERVER["REQUEST_METHOD"] === "POST") {
     $tgl = trim($_POST["tanggal"] ?? "");
     $bln = trim($_POST["bulan"] ?? "");
     $thn = trim($_POST["tahun"] ?? "");
@@ -150,7 +148,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6150985802567042" crossorigin="anonymous"></script>
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="stylesheet" href="assets/css/style.css?v=<?= urlencode((string) $stylesheetVersion) ?>">
-    <script src="<?= htmlspecialchars(DokuCheckoutService::checkoutScriptUrl(), ENT_QUOTES, 'UTF-8') ?>"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 </head>
 
@@ -163,14 +161,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <p class="eyebrow">Warisan kalender Jawa</p>
             <h1>Temukan <em>makna wetonmu</em></h1>
             <p class="intro">Kenali perpaduan hari dan pasaran Jawa yang menyertai perjalanan hidupmu.</p>
-            <div class="hero-links reading-picker" aria-label="Pilih pembacaan weton"><span class="reading-picker-label">Pilih pembacaan</span><div class="reading-choice-list"><a class="reading-choice reading-choice-complete<?= $selectedService === 'complete' ? ' is-active' : '' ?>" href="?service=complete#hitung-weton">Cek Weton Lengkap</a><?php foreach (['character', 'direction', 'rezeki', 'jodoh'] as $key): ?><a class="reading-choice<?= $selectedService === $key ? ' is-active' : '' ?>" href="?service=<?= urlencode($key) ?>#hitung-weton"><?= htmlspecialchars($serviceDefinitions[$key]['title']) ?></a><?php endforeach; ?></div></div>
+            <p class="heritage-note">Pembacaan weton lengkap dalam satu langkah sederhana.</p>
             <p class="heritage-note">Sebuah cara sederhana untuk terhubung dengan tradisi.</p>
             <p class="visitor-count">Sudah dicoba oleh <?= htmlspecialchars(number_format($visitorCount, 0, ",", ".")) ?> orang</p>
         </div>
         <?php if ($serviceChosen): ?><section class="calculator-card" id="hitung-weton" aria-labelledby="form-title">
             <div class="card-heading"><p class="eyebrow"><?= htmlspecialchars($serviceDefinitions[$selectedService]['title']) ?></p><h2 id="form-title">Mulai pembacaanmu</h2><p>Masukkan tanggal lahir dan waktu kelahiran. Satu data cukup untuk semua pembacaan.</p></div>
-            <form method="POST" action="#hasil">
-                <input type="hidden" name="service" value="<?= htmlspecialchars($selectedService, ENT_QUOTES, 'UTF-8') ?>">
+            <form method="POST" action="#hitung-weton" data-kasera-payment-form>
+                <input type="hidden" name="csrf" value="<?= htmlspecialchars($paymentCsrf, ENT_QUOTES, 'UTF-8') ?>">
                 <label for="tanggal">Tanggal lahir</label>
                 <div class="tanggal-group">
 
@@ -221,7 +219,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
 
         <button type="submit">
-            Lihat hasil weton <span class="button-arrow" aria-hidden="true">→</span>
+            Hitung Weton Lengkap — Rp5.000 <span class="button-arrow" aria-hidden="true">→</span>
         </button>
 
             </form>
@@ -472,7 +470,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <p class="eyebrow">Pembacaan lengkap</p>
                 <h3 id="full-reading-title">Buka hasil wetonmu secara lengkap</h3>
                 <p>Selesaikan pembayaran QRIS untuk membuka pembacaan lengkap di halaman ini.</p>
-                <form method="post" action="/api/doku/create-payment" class="payment-form" data-doku-payment-form>
+                <form method="post" action="/api/kasera/create-payment" class="payment-form" data-legacy-payment-form>
                     <input type="hidden" name="csrf" value="<?= htmlspecialchars($paymentCsrf, ENT_QUOTES, 'UTF-8') ?>">
                     <input type="hidden" name="product" value="weton_full">
                     <input type="hidden" name="birth_date" value="<?= htmlspecialchars(sprintf('%04d-%02d-%02d', (int) $thn, (int) $bln, (int) $tgl), ENT_QUOTES, 'UTF-8') ?>">
@@ -502,7 +500,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <script>
 (() => {
-    const form = document.querySelector('[data-doku-payment-form]');
+    const form = document.querySelector('[data-legacy-payment-form]');
     if (!form) return;
     const button = form.querySelector('button[type="submit"]');
     const message = document.querySelector('[data-payment-message]');
@@ -510,10 +508,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     const setMessage = (text) => { message.textContent = text; };
     const stopPolling = () => { if (pollTimer) window.clearInterval(pollTimer); pollTimer = undefined; };
     const checkPayment = async (invoice) => {
-        const response = await fetch('/api/doku/payment-status?invoice=' + encodeURIComponent(invoice), {credentials: 'same-origin'});
+        const response = await fetch('/api/kasera/payment-status?order=' + encodeURIComponent(invoice), {credentials: 'same-origin'});
         if (!response.ok) throw new Error('Status payment tidak dapat diperiksa.');
         const data = await response.json();
-        if (data.paid) { stopPolling(); window.location.assign('/payment/doku-result.php?invoice=' + encodeURIComponent(invoice)); return; }
+        if (data.paid) { stopPolling(); window.location.assign(data.resultUrl); return; }
         if (['FAILED', 'EXPIRED'].includes(data.status)) { stopPolling(); button.disabled = false; setMessage('Pembayaran belum diterima. Silakan coba lagi.'); }
     };
     form.addEventListener('submit', async (event) => {
@@ -522,7 +520,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         button.disabled = true; setMessage('Menyiapkan pembayaran QRIS…');
         try {
             const body = Object.fromEntries(new FormData(form));
-            const response = await fetch('/api/doku/create-payment', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(body)});
+            const response = await fetch('/api/kasera/create-payment', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(body)});
             const data = await response.json();
             if (!response.ok || !data.success) throw new Error(data.message || 'Pembayaran belum dapat dibuat.');
             window.loadJokulCheckout(data.paymentUrl);
@@ -531,6 +529,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             pollTimer = window.setInterval(async () => { try { await checkPayment(data.invoice); if (Date.now() - started > 15 * 60 * 1000) { stopPolling(); button.disabled = false; setMessage('Pembayaran belum diterima. Silakan selesaikan QRIS atau coba lagi.'); } } catch (_) {} }, 2500);
         } catch (error) { button.disabled = false; setMessage(error.message || 'Pembayaran belum dapat dibuat. Silakan coba lagi.'); }
     });
+})();
+</script>
+<div class="qris-modal" data-qris-modal hidden role="dialog" aria-modal="true" aria-labelledby="qris-title"><div class="qris-modal-card"><button type="button" class="qris-close" data-qris-close aria-label="Tutup">×</button><p class="eyebrow">Pembayaran aman</p><h2 id="qris-title">Scan QRIS untuk membuka laporan</h2><div data-qris-image class="qris-image" aria-label="Kode QRIS"></div><p>Nominal <strong data-qris-amount>Rp5.000</strong></p><p class="payment-note">Order: <span data-qris-order></span> · Berlaku <span data-qris-countdown></span></p><p data-qris-status aria-live="polite">Menunggu pembayaran…</p></div></div>
+<script>
+(() => {
+ const form=document.querySelector('[data-kasera-payment-form]'); if(!form)return;
+ const modal=document.querySelector('[data-qris-modal]'), image=document.querySelector('[data-qris-image]'), status=document.querySelector('[data-qris-status]'), close=document.querySelector('[data-qris-close]'); let poll,timer;
+ const stop=()=>{clearInterval(poll);clearInterval(timer)}; close.onclick=()=>{stop();modal.hidden=true};
+ form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button');b.disabled=true;const f=new FormData(form),d=String(f.get('tanggal')).padStart(2,'0'),m=String(f.get('bulan')).padStart(2,'0'),y=String(f.get('tahun'));if(!d||!m||!y||!f.get('waktu_lahir')){b.disabled=false;return;}try{const r=await fetch('/api/kasera/create-payment',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({csrf:f.get('csrf'),birth_date:y+'-'+m+'-'+d,birth_time:f.get('waktu_lahir')})}),data=await r.json();if(!r.ok||!data.success)throw Error(data.message||'Pembayaran belum dapat dibuat.');modal.hidden=false;document.querySelector('[data-qris-order]').textContent=data.orderId;image.replaceChildren();new QRCode(image,{text:data.qrString,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});const expiry=new Date(data.expiresAt);timer=setInterval(()=>{const s=Math.max(0,Math.floor((expiry-Date.now())/1000));document.querySelector('[data-qris-countdown]').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){stop();status.textContent='QRIS telah kedaluwarsa.';}},1000);poll=setInterval(async()=>{const s=await fetch('/api/kasera/payment-status?order='+encodeURIComponent(data.orderId),{credentials:'same-origin'}),x=await s.json();if(x.paid){stop();location.assign(x.resultUrl)}else if(['EXPIRED','FAILED'].includes(x.status)){stop();status.textContent='Pembayaran '+x.status.toLowerCase()+'.';b.disabled=false;}},2500);}catch(err){alert(err.message||'Pembayaran belum dapat dibuat.');b.disabled=false;}});
 })();
 </script>
 <script>

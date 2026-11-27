@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1);
+session_start(); require_once __DIR__.'/../lib/PaymentService.php'; require_once __DIR__.'/../lib/KaseraPayService.php';
+header('Content-Type: application/json; charset=utf-8');
+if($_SERVER['REQUEST_METHOD']!=='POST'){http_response_code(405);exit;}
+$input=json_decode((string)file_get_contents('php://input'),true); if(!is_array($input))$input=$_POST;
+if(!hash_equals($_SESSION['payment_csrf']??'',(string)($input['csrf']??''))){http_response_code(422);echo json_encode(['success'=>false,'message'=>'Permintaan tidak valid.']);exit;}
+try{$payment=PaymentService::create(trim((string)($input['birth_date']??'')),trim((string)($input['birth_time']??'')));$transaction=(new KaseraPayService())->createQris($payment);PaymentService::markProviderCreated($payment['merchant_order_id'],$transaction);$_SESSION['weton_access'][$payment['merchant_order_id']]=$payment['access_token'];echo json_encode(['success'=>true,'orderId'=>$payment['merchant_order_id'],'qrString'=>$transaction['payment']['qr_string'],'amount'=>PaymentService::AMOUNT,'expiresAt'=>$transaction['expires_at']]);}catch(Throwable $e){error_log('Kasera create failed: '.get_class($e));http_response_code(502);echo json_encode(['success'=>false,'message'=>'Pembayaran belum dapat dibuat. Silakan coba lagi.']);}

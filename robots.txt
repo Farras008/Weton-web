@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /api/doku/
-Disallow: /payment/doku-
-Disallow: /payment/retry_emails.php
-Disallow: /payment/test-email.php
+Disallow: /api/kasera/
+Disallow: /payment/kasera-
 
 Sitemap: https://weton.online/sitemap.xml

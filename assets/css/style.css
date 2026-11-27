@@ -395,6 +395,8 @@ button:hover { transform: translateY(-1px); }
 @media (max-width: 520px) { .service-grid { grid-template-columns: 1fr; } .service-card { min-height: 185px; } }
 @media (prefers-reduced-motion: reduce) { .service-card { transition: none; } .specific-services.is-open { animation: none; } }
 
+/* QRIS direct-payment modal. */
+.qris-modal[hidden]{display:none}.qris-modal{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:18px;background:rgba(5,28,23,.7)}.qris-modal-card{position:relative;width:min(100%,420px);padding:30px;text-align:center;background:#fffaf0;border:1px solid #e4c57e;border-radius:20px;box-shadow:0 25px 70px rgba(0,0,0,.35)}.qris-modal-card h2{font-size:27px}.qris-image{display:grid;min-height:260px;margin:20px auto;place-items:center;background:#fff;padding:10px;border-radius:10px}.qris-close{position:absolute;right:12px;top:8px;width:36px;height:36px;margin:0;padding:0;color:var(--forest);background:transparent;font-size:28px}
 /* The reading controls stay visible as a tidy, responsive service stack. */
 .reading-picker { display: block; max-width: 500px; }
 .reading-picker-label { display: block; margin-bottom: 10px; color: var(--gold-light); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
