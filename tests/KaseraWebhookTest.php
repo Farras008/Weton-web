@@ -5,6 +5,7 @@ $service = new KaseraPayService(); $body = '{"id":"evt_test","type":"payment.pai
 if (!$service->verifyWebhook($body, 't=' . $timestamp . ',v1=' . $signature)) throw new RuntimeException('Valid Kasera signature rejected.');
 if ($service->verifyWebhook($body, 't=' . $timestamp . ',v1=00' . substr($signature, 2))) throw new RuntimeException('Invalid Kasera signature accepted.');
 if ($service->verifyWebhook($body, 't=' . ($timestamp - 301) . ',v1=' . $signature)) throw new RuntimeException('Expired Kasera signature accepted.');
+if ($service->webhookVerificationError() !== 'timestamp_outside_tolerance') throw new RuntimeException('Expired webhook diagnostic missing.');
 if (!$service->verifyWebhook($body, 't=' . $timestamp . ',v1=deadbeef,v1=' . $signature)) throw new RuntimeException('Rotated v1 signature was rejected.');
 if ($service->toMysqlDateTime('2026-09-07T13:00:00+07:00') !== '2026-09-07 06:00:00') throw new RuntimeException('Kasera expiry was not normalized to UTC.');
 echo "Kasera webhook signature tests passed\n";
