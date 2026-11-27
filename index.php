@@ -226,7 +226,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
 
         <button type="submit">
-            Hitung Weton Lengkap — Rp2.000 <span class="button-arrow" aria-hidden="true">→</span>
+            Hitung Weton Lengkap <span class="button-arrow" aria-hidden="true">→</span>
         </button>
 
             </form>
