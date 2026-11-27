@@ -176,12 +176,14 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                 <div class="tanggal-group">
 
             <input
-                type="number"
+                type="text"
                 name="tanggal"
                 id="tanggal"
                 placeholder="17"
-                min="1"
-                max="31"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="2"
+                data-date-digits="2"
                 required
                 value="<?= htmlspecialchars((string) $tgl) ?>">
 
@@ -200,12 +202,14 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
             </select>
 
             <input
-                type="number"
+                type="text"
                 name="tahun"
                 aria-label="Tahun lahir"
                 placeholder="1998"
-                min="1900"
-                max="2100"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="4"
+                data-date-digits="4"
                 required
                 value="<?= htmlspecialchars((string) $thn) ?>">
 
@@ -490,8 +494,12 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
 (() => {
  const form=document.querySelector('[data-kasera-payment-form]'); if(!form)return;
  const modal=document.querySelector('[data-qris-modal]'), image=document.querySelector('[data-qris-image]'), status=document.querySelector('[data-qris-status]'), close=document.querySelector('[data-qris-close]'); let poll,timer;
+ const dateInputs=form.querySelectorAll('[data-date-digits]');
+ const limitNumeric=(input)=>{const value=input.value.replace(/\D/g,'').slice(0,Number(input.dataset.dateDigits));if(input.value!==value)input.value=value;};
+ dateInputs.forEach(input=>input.addEventListener('input',()=>limitNumeric(input)));
+ const validBirthDate=(day,month,year)=>{if(!/^\d{1,2}$/.test(day)||!/^\d{4}$/.test(year)||!/^\d{1,2}$/.test(month))return false;const d=Number(day),m=Number(month),y=Number(year);return y>=1900&&y<=2100&&m>=1&&m<=12&&d>=1&&d<=new Date(y,m,0).getDate();};
  const stop=()=>{clearInterval(poll);clearInterval(timer)}; close.onclick=()=>{modal.hidden=true};
- form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button');b.disabled=true;const f=new FormData(form),d=String(f.get('tanggal')).padStart(2,'0'),m=String(f.get('bulan')).padStart(2,'0'),y=String(f.get('tahun'));if(!d||!m||!y||!f.get('waktu_lahir')){b.disabled=false;return;}try{const r=await fetch('/api/kasera/create-payment',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({csrf:f.get('csrf'),birth_date:y+'-'+m+'-'+d,birth_time:f.get('waktu_lahir')})}),data=await r.json();if(!r.ok||!data.success)throw Error(data.message||'Pembayaran belum dapat dibuat.');modal.hidden=false;document.querySelector('[data-qris-order]').textContent=data.orderId;document.querySelector('[data-qris-amount]').textContent=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(data.amount);image.replaceChildren();if(!window.QRCode)throw Error('Perender QRIS belum siap. Muat ulang halaman.');new QRCode(image,{text:data.qrString,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});const expiry=new Date(data.expiresAt);if(Number.isNaN(expiry.getTime()))throw Error('Waktu kedaluwarsa QRIS tidak valid.');timer=setInterval(()=>{const s=Math.max(0,Math.floor((expiry-Date.now())/1000));document.querySelector('[data-qris-countdown]').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(timer);status.textContent='QRIS telah kedaluwarsa.';}},1000);poll=setInterval(async()=>{try{const s=await fetch('/api/kasera/payment-status?order='+encodeURIComponent(data.orderId),{credentials:'same-origin'});if(!s.ok)throw Error();const x=await s.json();if(x.paid){stop();location.assign(x.resultUrl)}else if(['EXPIRED','FAILED'].includes(x.status)){stop();status.textContent='Pembayaran '+x.status.toLowerCase()+'.';b.disabled=false;}}catch(_){status.textContent='Koneksi terputus; kami tetap memeriksa pembayaran.';}},2500);}catch(err){alert(err.message||'Pembayaran belum dapat dibuat.');b.disabled=false;}});
+ form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button');const f=new FormData(form),rawDay=String(f.get('tanggal')),rawMonth=String(f.get('bulan')),y=String(f.get('tahun'));if(!validBirthDate(rawDay,rawMonth,y)){form.querySelector('#tanggal').setCustomValidity('Masukkan tanggal lahir yang valid.');form.reportValidity();form.querySelector('#tanggal').setCustomValidity('');return;}b.disabled=true;const d=rawDay.padStart(2,'0'),m=rawMonth.padStart(2,'0');if(!f.get('waktu_lahir')){b.disabled=false;return;}try{const r=await fetch('/api/kasera/create-payment',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({csrf:f.get('csrf'),birth_date:y+'-'+m+'-'+d,birth_time:f.get('waktu_lahir')})}),data=await r.json();if(!r.ok||!data.success)throw Error(data.message||'Pembayaran belum dapat dibuat.');modal.hidden=false;document.querySelector('[data-qris-order]').textContent=data.orderId;document.querySelector('[data-qris-amount]').textContent=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(data.amount);image.replaceChildren();if(!window.QRCode)throw Error('Perender QRIS belum siap. Muat ulang halaman.');new QRCode(image,{text:data.qrString,width:260,height:260,correctLevel:QRCode.CorrectLevel.M});const expiry=new Date(data.expiresAt);if(Number.isNaN(expiry.getTime()))throw Error('Waktu kedaluwarsa QRIS tidak valid.');timer=setInterval(()=>{const s=Math.max(0,Math.floor((expiry-Date.now())/1000));document.querySelector('[data-qris-countdown]').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(timer);status.textContent='QRIS telah kedaluwarsa.';}},1000);poll=setInterval(async()=>{try{const s=await fetch('/api/kasera/payment-status?order='+encodeURIComponent(data.orderId),{credentials:'same-origin'});if(!s.ok)throw Error();const x=await s.json();if(x.paid){stop();location.assign(x.resultUrl)}else if(['EXPIRED','FAILED'].includes(x.status)){stop();status.textContent='Pembayaran '+x.status.toLowerCase()+'.';b.disabled=false;}}catch(_){status.textContent='Koneksi terputus; kami tetap memeriksa pembayaran.';}},2500);}catch(err){alert(err.message||'Pembayaran belum dapat dibuat.');b.disabled=false;}});
 })();
 </script>
 <script>
