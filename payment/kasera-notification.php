@@ -28,8 +28,15 @@ try {
     }
     $event = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
     $data = is_array($event) ? ($event['data'] ?? null) : null;
-    if (!is_array($event) || !is_array($data)) throw new InvalidArgumentException('Malformed webhook payload.');
+    if (!is_array($event)) throw new InvalidArgumentException('Malformed webhook payload.');
     if (!is_string($event['id'] ?? null) || $eventIdHeader === '' || !hash_equals($event['id'], $eventIdHeader)) throw new InvalidArgumentException('Event ID header does not match payload.');
+    // Dashboard connectivity probes are signed events, not payments. Acknowledge
+    // them after signature and event-ID validation without accessing the database.
+    if (($event['type'] ?? null) === 'test.ping') {
+        http_response_code(200);
+        exit;
+    }
+    if (!is_array($data)) throw new InvalidArgumentException('Malformed webhook payload.');
     if (!is_string($event['type'] ?? null) || !is_bool($event['livemode'] ?? null) || !is_string($data['payment_request_id'] ?? null) || !is_string($data['external_id'] ?? null) || !is_numeric($data['amount'] ?? null) || !is_string($data['status'] ?? null)) throw new InvalidArgumentException('Webhook payment mapping is incomplete.');
     if ($event['type'] === 'payment.paid') {
         if ($data['status'] !== 'succeeded') throw new InvalidArgumentException('Paid event has non-succeeded status.');
