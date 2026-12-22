@@ -7,7 +7,7 @@ $bagian = (string) ($_GET['bagian'] ?? '');
 $urls = [];
 
 if ($bagian === '') {
-    $sitemaps = array_merge(['utama', 'weton'], array_map('strval', BirthArticle::TAHUN_SITEMAP));
+    $sitemaps = array_merge(['utama', 'weton', 'budaya'], array_map('strval', BirthArticle::TAHUN_SITEMAP));
 } elseif ($bagian === 'utama') {
     $urls = [
         '/' => '2026-12-22',
@@ -20,6 +20,9 @@ if ($bagian === '') {
     foreach (ArticleData::ARTICLES as $slug => $article) $urls[ArticleData::canonicalPath($slug)] = $article['modified_at'];
 } elseif ($bagian === 'weton') {
     foreach (array_keys(ArtikelWatakWeton::DATA) as $weton) $urls[BirthArticle::wetonPath($weton)] = BirthArticle::DIPERBARUI;
+} elseif ($bagian === 'budaya') {
+    foreach (array_keys(ArticleData::TEMA) as $tema) $urls[ArticleData::temaPath($tema)] = '2026-12-22';
+    foreach (ArticleData::artikelTema() as $slug => $article) $urls[ArticleData::canonicalPath($slug)] = $article['modified_at'];
 } elseif (ctype_digit($bagian) && in_array((int) $bagian, BirthArticle::TAHUN_SITEMAP, true)) {
     $year = (int) $bagian;
     $urls[BirthArticle::yearPath($year)] = BirthArticle::DIPERBARUI;

@@ -506,3 +506,57 @@ button:hover { transform: translateY(-1px); }
 }
 .birth-article .detail-intro a, .birth-article .watak-kelahiran-intro a { color: #765a25; }
 .birth-dates li a { text-decoration: none; }
+
+/* Tabel, daftar, dan link di artikel panduan. */
+.article-page .page-callout p { color: #e4ecdf; }
+.article-page .article-body p a { color: #765a25; }
+.article-page .article-body ul { max-width: 670px; margin: 14px 0; padding-left: 20px; color: #4e6258; font-size: 16px; line-height: 1.85; }
+.article-table { max-width: 670px; margin: 18px 0; overflow-x: auto; }
+.article-table table { width: 100%; border-collapse: collapse; color: #40564b; font-size: 15px; }
+.article-table th, .article-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5d5b3; }
+.article-table th { color: #765a25; font-size: 13px; background: #f8efdc; }
+
+/* Artikel tema Primbon dan budaya Jawa. */
+.topic-icon { width: 44px; height: 44px; flex: none; }
+.topic-article .birth-breadcrumb { margin-bottom: 18px; }
+.topic-article .page-hero > .topic-icon { position: absolute; z-index: 1; right: 34px; top: 30px; width: 92px; height: 92px; color: #a67c2e; opacity: .55; }
+.topic-article .page-hero h1 { max-width: 600px; font-size: clamp(31px, 5vw, 50px); line-height: 1.12; overflow-wrap: break-word; }
+.article-toc { max-width: 720px; margin-top: 28px; padding: 24px 28px; background: #f8efdc; border: 1px solid #e5d5b3; border-radius: 12px; }
+.article-toc h2 { color: var(--forest); font-family: 'Playfair Display', Georgia, serif; font-size: 21px; }
+.article-toc ol { columns: 2; column-gap: 32px; margin-top: 12px; padding-left: 20px; color: #82672c; font-size: 14px; line-height: 1.5; }
+.article-toc li { padding: 4px 0; break-inside: avoid; }
+.article-toc a { color: #245342; text-underline-offset: 3px; }
+.topic-article .article-body { margin-top: 44px; }
+.topic-article .article-body section { scroll-margin-top: 20px; }
+.article-faq { display: grid; gap: 10px; max-width: 670px; margin-top: 18px; }
+.article-faq details { padding: 14px 18px; background: #f8efdc; border: 1px solid #e5d5b3; border-radius: 10px; }
+.article-faq summary { color: var(--forest); font-size: 16px; font-weight: 700; cursor: pointer; }
+.article-page .article-body .article-faq p { margin-top: 10px; font-size: 15px; }
+.article-page .article-body :is(td, li) a { color: #765a25; }
+.article-table tbody tr:nth-child(even) { background: #fcf6e9; }
+.article-table td:first-child { color: var(--forest); font-weight: 600; }
+.article-symbols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 670px; margin: 18px 0; }
+.article-symbols div { padding: 18px 20px; color: #fffaf0; background: linear-gradient(145deg, #1b5d4b, #092d25); border-radius: 12px; }
+.article-symbols dt { font-size: 12px; opacity: .88; }
+.article-symbols dd { margin: 4px 0 0; color: var(--gold-light); font-family: 'Playfair Display', Georgia, serif; font-size: 21px; line-height: 1.25; }
+.related-articles { max-width: 720px; margin-top: 42px; }
+.related-articles h2 { color: var(--forest); font-family: 'Playfair Display', Georgia, serif; font-size: 26px; }
+.related-articles div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.related-articles a, .topic-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; color: var(--forest); text-decoration: none; background: #fffdf7; border: 1px solid #e5d5b2; border-radius: 12px; }
+.related-articles a:hover, .topic-card:hover { border-color: #b18a3d; }
+.related-articles small, .topic-card small { color: #82672c; font-size: 12px; }
+.related-articles strong { font-size: 16px; line-height: 1.4; }
+.topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.topic-card .topic-icon { color: #a67c2e; }
+.topic-card strong { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; }
+.topic-card span { color: #4d6157; font-size: 14px; line-height: 1.55; }
+.topic-card small { margin-top: auto; }
+.news-thumb .topic-icon { align-self: center; color: var(--gold-light); }
+@media (max-width: 760px) {
+    .topic-article .page-hero > .topic-icon { right: 18px; top: 18px; width: 52px; height: 52px; }
+    .article-toc { padding: 20px; }
+    .article-toc ol { columns: 1; }
+    .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .topic-card { padding: 15px; }
+}
+@media (max-width: 480px) { .related-articles div, .topic-grid { grid-template-columns: minmax(0, 1fr); } }

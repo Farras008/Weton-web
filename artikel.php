@@ -10,13 +10,18 @@ $birthArticle = $birthDate === null ? null : BirthArticle::build($birthDate);
 $birthYear = $article === null ? BirthArticle::yearFromSlug($slug) : null;
 $birthMonth = $article === null ? BirthArticle::monthFromSlug($slug) : null;
 $wetonInduk = $article === null ? BirthArticle::wetonFromSlug($slug) : null;
-if (!$isListing && $article === null && $birthArticle === null && $birthYear === null && $birthMonth === null && $wetonInduk === null) http_response_code(404);
+$tema = $article === null ? ArticleData::temaFromSlug($slug) : null;
+if (!$isListing && $tema === null && $article === null && $birthArticle === null && $birthYear === null && $birthMonth === null && $wetonInduk === null) http_response_code(404);
 
 $pageTitle = $article ? $article['title'] . ' — Weton Online' : ($isListing ? 'Artikel Weton & Kalender Jawa — Weton Online' : 'Artikel tidak ditemukan — Weton Online');
 $description = $article['description'] ?? 'Kumpulan artikel dan panduan seputar weton, neptu, pasaran, dan kalender Jawa.';
 $canonical = $article ? 'https://weton.online' . ArticleData::canonicalPath($article['slug']) : 'https://weton.online' . ArticleData::listingPath();
 $assetBase = '/assets';
-if ($birthArticle) {
+if ($tema) {
+    $pageTitle = ArticleData::TEMA[$tema][0] . ': Kumpulan Artikel Primbon Jawa | Weton Online';
+    $description = ArticleData::TEMA[$tema][1] . '. Baca ' . count(ArticleData::tema($tema)) . ' artikelnya di Weton Online.';
+    $canonical = 'https://weton.online' . ArticleData::temaPath($tema);
+} elseif ($birthArticle) {
     $pageTitle = $birthArticle['title'] . ' | Weton Online';
     $description = $birthArticle['description'];
     $canonical = 'https://weton.online' . BirthArticle::path($birthDate);
@@ -53,7 +58,11 @@ if ($article) {
 
 // Jejak halaman untuk mesin pencari, sama dengan breadcrumb yang tampil.
 $jejak = null;
-if ($birthArticle) {
+if ($tema) {
+    $jejak = [[ArticleData::TEMA[$tema][0], ArticleData::temaPath($tema)]];
+} elseif (isset($article['tema'])) {
+    $jejak = [[$article['category'], ArticleData::temaPath($article['tema'])], [$article['title'], ArticleData::path($article['slug'])]];
+} elseif ($birthArticle) {
     [$y, $m] = [(int) $birthDate->format('Y'), (int) $birthDate->format('n')];
     $jejak = [['Weton ' . $y, BirthArticle::yearPath($y)], [BirthArticle::BULAN[$m], BirthArticle::monthPath($y, $m)], [$birthArticle['label'], BirthArticle::path($birthDate)]];
 } elseif ($birthMonth) {
@@ -90,6 +99,8 @@ if ($jejak !== null) {
     </header>
     <?php if ($isListing): ?>
         <?php require __DIR__ . '/templates/daftar-artikel.php'; ?>
+    <?php elseif ($tema): require __DIR__ . '/templates/daftar-tema.php'; ?>
+    <?php elseif (isset($article['tema'])): require __DIR__ . '/templates/artikel-tema.php'; ?>
     <?php elseif ($birthArticle): require __DIR__ . '/templates/artikel-tanggal.php'; ?>
     <?php elseif ($wetonInduk): require __DIR__ . '/templates/induk-weton.php'; ?>
     <?php elseif ($birthMonth): require __DIR__ . '/templates/daftar-bulan.php'; ?>
@@ -97,7 +108,7 @@ if ($jejak !== null) {
     <?php elseif (!$article): ?>
         <article class="static-page article-page"><p class="eyebrow">Artikel</p><h1>Artikel tidak ditemukan</h1><p class="static-lead">Artikel yang Anda cari belum tersedia atau tautannya sudah berubah.</p><a class="text-button" href="<?= ArticleData::listingPath() ?>">Lihat semua artikel <span aria-hidden="true">→</span></a></article>
     <?php else: ?>
-        <article class="static-page longform-page editorial-page article-page"><header class="page-hero"><p class="eyebrow"><?= htmlspecialchars($article['category']) ?></p><h1><?= htmlspecialchars($article['title']) ?></h1><p class="static-lead"><?= htmlspecialchars($article['intro']) ?></p><p class="article-meta"><?= htmlspecialchars($article['reading_time']) ?> · Weton Online</p></header><div class="page-divider"></div><div class="article-body"><?php foreach ($article['sections'] as [$heading, $paragraphs]): ?><section><h2><?= htmlspecialchars($heading) ?></h2><?php foreach ($paragraphs as $paragraph): ?><p><?= htmlspecialchars($paragraph) ?></p><?php endforeach; ?></section><?php endforeach; ?></div><aside class="article-disclaimer"><strong>Baca dengan bijak</strong><p>Informasi ini membahas tradisi Jawa sebagai bahan pengetahuan dan refleksi, bukan kepastian atau nasihat profesional.</p></aside><section class="page-callout"><h2>Ingin tahu wetonmu?</h2><p>Masukkan tanggal lahir untuk melihat hari, pasaran, dan neptu wetonmu.</p><a class="text-button" href="/#hitung-weton">Hitung Weton <span aria-hidden="true">→</span></a></section></article>
+        <article class="static-page longform-page editorial-page article-page"><header class="page-hero"><p class="eyebrow"><?= htmlspecialchars($article['category']) ?></p><h1><?= htmlspecialchars($article['title']) ?></h1><p class="static-lead"><?= htmlspecialchars($article['intro']) ?></p><p class="article-meta"><?= htmlspecialchars($article['reading_time']) ?> · Weton Online</p></header><div class="page-divider"></div><div class="article-body"><?php foreach ($article['sections'] as [$heading, $paragraphs]): ?><section><h2><?= htmlspecialchars($heading) ?></h2><?php foreach ($paragraphs as $paragraph): ?><?= ArticleData::render($paragraph) ?><?php endforeach; ?></section><?php endforeach; ?></div><aside class="article-disclaimer"><strong>Baca dengan bijak</strong><p>Informasi ini membahas tradisi Jawa sebagai bahan pengetahuan dan refleksi, bukan kepastian atau nasihat profesional.</p></aside><section class="page-callout"><h2>Ingin tahu wetonmu?</h2><p>Masukkan tanggal lahir untuk melihat hari, pasaran, dan neptu wetonmu.</p><a class="text-button" href="/#hitung-weton">Hitung Weton <span aria-hidden="true">→</span></a></section></article>
     <?php endif; ?>
 </main>
 <footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav><a href="<?= ArticleData::listingPath() ?>">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Kebijakan Privasi</a></nav></footer>
