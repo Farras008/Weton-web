@@ -8,7 +8,8 @@ $article = $isListing ? null : ArticleData::find($slug);
 $birthDate = $article === null ? BirthArticle::dateFromSlug($slug) : null;
 $birthArticle = $birthDate === null ? null : BirthArticle::build($birthDate);
 $birthYear = $article === null ? BirthArticle::yearFromSlug($slug) : null;
-if (!$isListing && $article === null && $birthArticle === null && $birthYear === null) http_response_code(404);
+$birthMonth = $article === null ? BirthArticle::monthFromSlug($slug) : null;
+if (!$isListing && $article === null && $birthArticle === null && $birthYear === null && $birthMonth === null) http_response_code(404);
 
 $pageTitle = $article ? $article['title'] . ' — Weton Online' : ($isListing ? 'Artikel Weton & Kalender Jawa — Weton Online' : 'Artikel tidak ditemukan — Weton Online');
 $description = $article['description'] ?? 'Kumpulan artikel dan panduan seputar weton, neptu, pasaran, dan kalender Jawa.';
@@ -18,6 +19,11 @@ if ($birthArticle) {
     $pageTitle = $birthArticle['title'] . ' | Weton Online';
     $description = $birthArticle['description'];
     $canonical = 'https://weton.online' . BirthArticle::path($birthDate);
+} elseif ($birthMonth) {
+    $namaBulan = BirthArticle::BULAN[$birthMonth[1]] . ' ' . $birthMonth[0];
+    $pageTitle = 'Weton ' . $namaBulan . ': Artikel Tiap Tanggal Lahir | Weton Online';
+    $description = 'Kumpulan artikel weton kelahiran ' . $namaBulan . '. Pilih tanggal lahirmu untuk membaca neptu, watak, dan jadwal wetonan.';
+    $canonical = 'https://weton.online' . BirthArticle::monthPath(...$birthMonth);
 } elseif ($birthYear) {
     $pageTitle = 'Weton Kelahiran Tahun ' . $birthYear . ' Lengkap per Tanggal | Weton Online';
     $description = 'Daftar weton kelahiran tahun ' . $birthYear . ' dari Januari sampai Desember. Pilih tanggal lahirmu untuk melihat neptu dan watak kelahiran.';
@@ -58,8 +64,9 @@ if ($article) {
         <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/#hitung-weton">Home</a><a href="/cek-kecocokan-jodoh.php">Cek Kecocokan Jodoh</a><a href="<?= ArticleData::listingPath() ?>"<?= $isListing ? ' aria-current="page"' : '' ?>>Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav>
     </header>
     <?php if ($isListing): ?>
-        <article class="static-page article-list-page"><header class="page-hero"><p class="eyebrow">Perpustakaan Weton</p><h1>Artikel untuk memahami weton, pelan-pelan.</h1><p class="static-lead">Pilih topik yang ingin Anda baca. Daftar ini akan terus berkembang seiring artikel baru ditambahkan.</p></header><div class="page-divider"></div><div class="article-list" aria-label="Daftar artikel"><?php foreach (ArticleData::ARTICLES as $itemSlug => $item): ?><article class="article-list-item"><div><p class="guide-category"><?= htmlspecialchars($item['category']) ?></p><h2><a href="<?= htmlspecialchars(ArticleData::path($itemSlug)) ?>"><?= htmlspecialchars($item['title']) ?></a></h2><p><?= htmlspecialchars($item['description']) ?></p></div><footer><span><?= htmlspecialchars($item['reading_time']) ?></span><a href="<?= htmlspecialchars(ArticleData::path($itemSlug)) ?>">Baca <span aria-hidden="true">→</span></a></footer></article><?php endforeach; ?></div><section class="birth-year-links"><h2>Weton menurut tanggal lahir</h2><p>Cari artikel untuk tanggal lahirmu, lengkap dengan neptu dan wataknya.</p><nav class="birth-months" aria-label="Weton menurut tahun lahir"><?php foreach (BirthArticle::TAHUN_TERBIT as $year): ?><a href="<?= BirthArticle::yearPath($year) ?>">Tahun <?= $year ?></a><?php endforeach; ?></nav></section></article>
+        <?php require __DIR__ . '/templates/daftar-artikel.php'; ?>
     <?php elseif ($birthArticle): require __DIR__ . '/templates/artikel-tanggal.php'; ?>
+    <?php elseif ($birthMonth): require __DIR__ . '/templates/daftar-bulan.php'; ?>
     <?php elseif ($birthYear): require __DIR__ . '/templates/daftar-tanggal.php'; ?>
     <?php elseif (!$article): ?>
         <article class="static-page article-page"><p class="eyebrow">Artikel</p><h1>Artikel tidak ditemukan</h1><p class="static-lead">Artikel yang Anda cari belum tersedia atau tautannya sudah berubah.</p><a class="text-button" href="<?= ArticleData::listingPath() ?>">Lihat semua artikel <span aria-hidden="true">→</span></a></article>

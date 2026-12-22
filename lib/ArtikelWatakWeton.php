@@ -311,7 +311,7 @@ final class ArtikelWatakWeton
         ],
         'Sabtu Wage' => [
             'ringkas' => 'Wataknya keras dan mudah tersulut, tetapi marahnya cepat reda.',
-            'kuat' => 'kejujuran perasaan yang tidak disimpan lama', 'ujian' => 'reaksi yang terlalu cepat',
+            'kuat' => 'perasaan yang jujur dan tidak pendendam', 'ujian' => 'reaksi yang terlalu cepat',
             'uraian' => [
                 'Sabtu Wage digambarkan berwatak kaku dan pelupa. Kalau tidak senang, ia mudah marah, tetapi hanya sebentar.',
                 'Sisi baiknya, orang seperti ini jarang menyimpan dendam. Apa yang dirasakan langsung terlihat, lalu selesai. Orang terdekat biasanya tahu bahwa ia akan segera kembali seperti biasa.',

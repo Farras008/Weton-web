@@ -9,10 +9,10 @@ $watakTanggal = $birthArticle['tanggal'];
 $malam = $birthArticle['malam'];
 ?>
 <article class="weton-detail birth-article">
-    <nav class="birth-breadcrumb" aria-label="Lokasi halaman"><a href="/">Home</a> / <a href="<?= ArticleData::listingPath() ?>">Artikel</a> / <a href="<?= BirthArticle::yearPath((int) $birthArticle['date']->format('Y')) ?>">Weton <?= $birthArticle['date']->format('Y') ?></a></nav>
+    <nav class="birth-breadcrumb" aria-label="Lokasi halaman"><a href="/">Home</a> / <a href="<?= ArticleData::listingPath() ?>">Artikel</a> / <a href="<?= BirthArticle::yearPath((int) $birthArticle['date']->format('Y')) ?>">Weton <?= $birthArticle['date']->format('Y') ?></a> / <a href="<?= BirthArticle::monthPath((int) $birthArticle['date']->format('Y'), (int) $birthArticle['date']->format('n')) ?>"><?= BirthArticle::BULAN[(int) $birthArticle['date']->format('n')] ?></a></nav>
     <header class="detail-intro">
         <p class="eyebrow">Weton kelahiran</p>
-        <h1>Weton <?= $e($label) ?>: <?= $e($n['weton']) ?></h1>
+        <h1><?= $e($birthArticle['title']) ?></h1>
         <p>Orang yang lahir pada <?= $e($label) ?> sebelum pukul 18.00 memiliki weton <strong><?= $e($n['weton']) ?></strong> dengan neptu <strong><?= $n['totalNeptu'] ?></strong>. <?= $e($watak['ringkas']) ?> Begitulah gambaran singkatnya dalam Primbon Jawa. Berikut penjelasan lengkapnya, mulai dari hitungan neptu sampai jadwal wetonannya.</p>
     </header>
 

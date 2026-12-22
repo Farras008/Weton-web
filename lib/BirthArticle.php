@@ -17,6 +17,8 @@ final class BirthArticle
     /** Tahun yang sudah terbit. Untuk membuka semuanya: range(1990, 2010). */
     public const TAHUN_TERBIT = [1998];
 
+    public const WAKTU_BACA = '4 menit baca';
+
     public const TERBIT = '2026-12-22';
 
     public const BULAN = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -75,10 +77,75 @@ final class BirthArticle
         return hitungNeptu(Hari::get($day), Pasaran::get($day));
     }
 
+    /** Judul bergaya berita. Tanggal dan weton selalu disebut; polanya bergantian menurut urutan hari. */
     public static function title(DateTimeImmutable $date): string
     {
         $neptu = self::neptu($date);
-        return 'Weton ' . self::label($date) . ': ' . $neptu['weton'] . ', Neptu ' . $neptu['totalNeptu'];
+        $label = self::label($date);
+        $nama = $neptu['weton'];
+        $kuat = self::judul(ArtikelWatakWeton::get($nama)['kuat']);
+        // Digeser tiap lima hari supaya satu pasaran tidak selalu mendapat pola judul yang sama.
+        $n = (int) $date->format('z');
+        return match (($n + intdiv($n, 5)) % 5) {
+            0 => "Lahir $label? Wetonmu $nama, Begini Wataknya Menurut Primbon",
+            1 => "Weton $label Jatuh pada $nama, Dikenal dengan $kuat",
+            2 => "Kelahiran $label Ternyata $nama, Ini Kekuatan dan Hal yang Perlu Dijaga",
+            3 => "Watak $nama $label: Unggul Berkat $kuat",
+            4 => "Arti Lahir $label: $nama Neptu {$neptu['totalNeptu']} dan Jadwal Wetonannya",
+        };
+    }
+
+    public static function excerpt(DateTimeImmutable $date): string
+    {
+        $tanggal = ArtikelWatakTanggal::get((int) $date->format('j'));
+        $text = ArtikelWatakWeton::get(self::neptu($date)['weton'])['ringkas'];
+        return $tanggal === null ? $text : $text . ' Tanggal ' . $date->format('j') . ': ' . lcfirst($tanggal['ringkas']);
+    }
+
+    private static function judul(string $text): string
+    {
+        $kecil = ['dan', 'di', 'dari', 'yang', 'saat', 'pada', 'dalam', 'lewat', 'untuk', 'sejak'];
+        return implode(' ', array_map(static fn(string $w): string => in_array($w, $kecil, true) ? $w : ucfirst($w), explode(' ', $text)));
+    }
+
+    public static function monthPath(int $year, int $month): string
+    {
+        return '/artikel/weton-' . strtolower(self::BULAN[$month]) . '-' . $year . '/';
+    }
+
+    /** @return array{int, int}|null tahun dan bulan */
+    public static function monthFromSlug(string $slug): ?array
+    {
+        if (!preg_match('/^weton-([a-z]+)-(\d{4})$/D', $slug, $m)) return null;
+        $month = array_search(ucfirst($m[1]), self::BULAN, true);
+        return $month !== false && in_array((int) $m[2], self::TAHUN_TERBIT, true) ? [(int) $m[2], $month] : null;
+    }
+
+    /** @return list<DateTimeImmutable> */
+    public static function datesInMonth(int $year, int $month): array
+    {
+        $first = new DateTimeImmutable(sprintf('%04d-%02d-01', $year, $month));
+        $dates = [];
+        for ($i = 0; $i < (int) $first->format('t'); $i++) $dates[] = $first->modify("+$i days");
+        return $dates;
+    }
+
+    /**
+     * Artikel yang tanggal lahirnya paling dekat dengan hari ini, sehingga daftar berganti tiap hari.
+     * @return list<DateTimeImmutable>
+     */
+    public static function feed(DateTimeImmutable $today, int $limit): array
+    {
+        $dates = [];
+        for ($i = 0; count($dates) < $limit && $i < 366; $i++) {
+            $day = $today->modify("+$i days");
+            foreach (self::TAHUN_TERBIT as $year) {
+                if (count($dates) < $limit && checkdate((int) $day->format('n'), (int) $day->format('j'), $year)) {
+                    $dates[] = new DateTimeImmutable($year . $day->format('-m-d'));
+                }
+            }
+        }
+        return $dates;
     }
 
     public static function build(DateTimeImmutable $date): array

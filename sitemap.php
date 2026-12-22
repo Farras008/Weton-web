@@ -22,6 +22,9 @@ echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
 <?php endforeach; ?>
 <?php foreach (BirthArticle::TAHUN_TERBIT as $year): ?>
   <url><loc><?= $baseUrl . BirthArticle::yearPath($year) ?></loc><lastmod><?= BirthArticle::TERBIT ?></lastmod></url>
+<?php foreach (array_keys(BirthArticle::BULAN) as $month): ?>
+  <url><loc><?= $baseUrl . BirthArticle::monthPath($year, $month) ?></loc><lastmod><?= BirthArticle::TERBIT ?></lastmod></url>
+<?php endforeach; ?>
 <?php foreach (BirthArticle::datesInYear($year) as $date): ?>
   <url><loc><?= $baseUrl . BirthArticle::path($date) ?></loc><lastmod><?= BirthArticle::TERBIT ?></lastmod></url>
 <?php endforeach; ?>
