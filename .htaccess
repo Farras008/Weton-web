@@ -5,14 +5,30 @@ RewriteRule ^(config|data|database|lib|templates|tests|tools)(/|$) - [F,L,NC]
 RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
 RewriteRule \.(md|sql|log|sh|ya?ml)$ - [F,L,NC]
 
+# Satu alamat resmi: https://weton.online. API, pembayaran, dan verifikasi SSL
+# tidak dialihkan supaya permintaan POST dari Kasera tidak hilang.
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{REQUEST_URI} !^/(api|payment|\.well-known)/
+RewriteCond %{HTTP_HOST} ^www\.weton\.online$ [NC,OR]
+RewriteCond %{HTTPS}#%{HTTP:X-Forwarded-Proto} ^off#(http)?$ [NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?weton\.online$ [NC]
+RewriteRule ^(.*)$ https://weton.online/$1 [R=301,L,NE]
+
+RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^artikel$ /artikel/ [R=301,L]
+RewriteRule ^artikel/([a-z0-9-]+)$ /artikel/$1/ [R=301,L]
+
 # DOKU Checkout API endpoints. Keep these public paths stable: they are used in
 # DOKU Dashboard notification settings and the browser checkout flow.
 RewriteRule ^api/kasera/create-payment/?$ payment/kasera-create.php [L,QSA]
 RewriteRule ^api/kasera/notification/?$ payment/kasera-notification.php [L,QSA]
 RewriteRule ^api/kasera/payment-status/?$ payment/kasera-status.php [L,QSA]
 
-# Endpoint sitemap standar; isinya dibangkitkan dari halaman dan artikel aktif.
+# Endpoint sitemap standar: satu indeks, lalu satu sitemap per kelompok.
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^sitemap-([a-z0-9]+)\.xml$ sitemap.php?bagian=$1 [L]
 
 # Pertahankan URL artikel lama agar pengunjung dan mesin pencari diarahkan ke
 # URL kanonis yang lebih mudah dibaca.

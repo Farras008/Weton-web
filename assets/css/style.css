@@ -504,3 +504,5 @@ button:hover { transform: translateY(-1px); }
     .news-list :is(h2, h3) { font-size: 17px; }
     .news-list .news-excerpt { display: none; }
 }
+.birth-article .detail-intro a, .birth-article .watak-kelahiran-intro a { color: #765a25; }
+.birth-dates li a { text-decoration: none; }

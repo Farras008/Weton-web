@@ -5,6 +5,8 @@ require_once __DIR__ . '/Pasaran.php';
 require_once __DIR__ . '/NeptuCalculator.php';
 require_once __DIR__ . '/ArtikelWatakWeton.php';
 require_once __DIR__ . '/ArtikelWatakTanggal.php';
+require_once __DIR__ . '/ArtikelIndukWeton.php';
+require_once __DIR__ . '/KalenderJawa.php';
 
 /**
  * Artikel per tanggal lahir, dibangkitkan dari satu template.
@@ -20,6 +22,12 @@ final class BirthArticle
     public const WAKTU_BACA = '4 menit baca';
 
     public const TERBIT = '2026-12-22';
+
+    /** Tanggal perubahan isi terakhir. Ubah hanya kalau isi artikelnya memang berubah. */
+    public const DIPERBARUI = '2026-12-22';
+
+    /** Tahun yang diajukan lewat sitemap. Tambah bertahap sesuai hasil di Search Console. */
+    public const TAHUN_SITEMAP = [1998];
 
     public const BULAN = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
@@ -100,6 +108,42 @@ final class BirthArticle
         $tanggal = ArtikelWatakTanggal::get((int) $date->format('j'));
         $text = ArtikelWatakWeton::get(self::neptu($date)['weton'])['ringkas'];
         return $tanggal === null ? $text : $text . ' Tanggal ' . $date->format('j') . ': ' . lcfirst($tanggal['ringkas']);
+    }
+
+    public static function wetonPath(string $weton): string
+    {
+        return '/artikel/weton-' . str_replace(' ', '-', strtolower($weton)) . '/';
+    }
+
+    public static function wetonFromSlug(string $slug): ?string
+    {
+        if (!preg_match('/^weton-([a-z]+)-([a-z]+)$/D', $slug, $m)) return null;
+        $weton = ucfirst($m[1]) . ' ' . ucfirst($m[2]);
+        return isset(ArtikelWatakWeton::DATA[$weton]) ? $weton : null;
+    }
+
+    public static function judulInduk(string $weton): string
+    {
+        return 'Weton ' . $weton . ': Neptu, Watak, dan Daftar Tanggal Lahir';
+    }
+
+    public static function neptuWeton(string $weton): array
+    {
+        return hitungNeptu(...explode(' ', $weton));
+    }
+
+    /** @return list<DateTimeImmutable> kemunculan weton mulai tanggal yang diberikan */
+    public static function wetonBerikutnya(string $weton, DateTimeImmutable $mulai, int $jumlah): array
+    {
+        while (self::neptu($mulai)['weton'] !== $weton) $mulai = $mulai->modify('+1 day');
+        return array_map(static fn(int $i): DateTimeImmutable => $mulai->modify('+' . (35 * $i) . ' days'), range(0, $jumlah - 1));
+    }
+
+    /** @return list<DateTimeImmutable> */
+    public static function tanggalWeton(string $weton, int $year): array
+    {
+        $dates = self::wetonBerikutnya($weton, new DateTimeImmutable($year . '-01-01'), 11);
+        return array_values(array_filter($dates, static fn(DateTimeImmutable $d): bool => (int) $d->format('Y') === $year));
     }
 
     private static function judul(string $text): string
@@ -187,6 +231,7 @@ final class BirthArticle
             'weton' => $weton,
             'tanggal' => $tanggal,
             'perpaduan' => self::perpaduan($date, $neptu['weton'], $weton, $tanggal),
+            'jawa' => KalenderJawa::get($date),
             'hariKe' => (int) $date->format('z') + 1,
             'wetonan' => $wetonan,
             'ulangTahun' => $ulangTahun,

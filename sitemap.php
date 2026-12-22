@@ -2,31 +2,42 @@
 require_once __DIR__ . '/lib/ArticleData.php';
 require_once __DIR__ . '/lib/BirthArticle.php';
 
-header('Content-Type: application/xml; charset=UTF-8');
 $baseUrl = 'https://weton.online';
-$pages = [
-    '/' => '2026-08-17',
-    '/artikel/' => '2026-08-17',
-    '/tentang.php' => '2026-08-17',
-    '/kebijakan-privasi.php' => '2026-08-17',
-    '/kontak.php' => '2026-08-17',
-];
-echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
-?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<?php foreach ($pages as $path => $modifiedAt): ?>
-  <url><loc><?= htmlspecialchars($baseUrl . $path, ENT_XML1, 'UTF-8') ?></loc><lastmod><?= $modifiedAt ?></lastmod></url>
-<?php endforeach; ?>
-<?php foreach (ArticleData::ARTICLES as $slug => $article): ?>
-  <url><loc><?= htmlspecialchars($baseUrl . ArticleData::canonicalPath($slug), ENT_XML1, 'UTF-8') ?></loc><lastmod><?= htmlspecialchars($article['modified_at'], ENT_XML1, 'UTF-8') ?></lastmod></url>
-<?php endforeach; ?>
-<?php foreach (BirthArticle::TAHUN_TERBIT as $year): ?>
-  <url><loc><?= $baseUrl . BirthArticle::yearPath($year) ?></loc><lastmod><?= BirthArticle::TERBIT ?></lastmod></url>
-<?php foreach (array_keys(BirthArticle::BULAN) as $month): ?>
-  <url><loc><?= $baseUrl . BirthArticle::monthPath($year, $month) ?></loc><lastmod><?= BirthArticle::TERBIT ?></lastmod></url>
-<?php endforeach; ?>
-<?php foreach (BirthArticle::datesInYear($year) as $date): ?>
-  <url><loc><?= $baseUrl . BirthArticle::path($date) ?></loc><lastmod><?= BirthArticle::TERBIT ?></lastmod></url>
-<?php endforeach; ?>
-<?php endforeach; ?>
-</urlset>
+$bagian = (string) ($_GET['bagian'] ?? '');
+$urls = [];
+
+if ($bagian === '') {
+    $sitemaps = array_merge(['utama', 'weton'], array_map('strval', BirthArticle::TAHUN_SITEMAP));
+} elseif ($bagian === 'utama') {
+    $urls = [
+        '/' => '2026-12-22',
+        '/cek-kecocokan-jodoh.php' => '2026-12-22',
+        '/artikel/' => BirthArticle::DIPERBARUI,
+        '/tentang.php' => '2026-08-17',
+        '/kebijakan-privasi.php' => '2026-08-17',
+        '/kontak.php' => '2026-08-17',
+    ];
+    foreach (ArticleData::ARTICLES as $slug => $article) $urls[ArticleData::canonicalPath($slug)] = $article['modified_at'];
+} elseif ($bagian === 'weton') {
+    foreach (array_keys(ArtikelWatakWeton::DATA) as $weton) $urls[BirthArticle::wetonPath($weton)] = BirthArticle::DIPERBARUI;
+} elseif (ctype_digit($bagian) && in_array((int) $bagian, BirthArticle::TAHUN_SITEMAP, true)) {
+    $year = (int) $bagian;
+    $urls[BirthArticle::yearPath($year)] = BirthArticle::DIPERBARUI;
+    foreach (array_keys(BirthArticle::BULAN) as $month) $urls[BirthArticle::monthPath($year, $month)] = BirthArticle::DIPERBARUI;
+    foreach (BirthArticle::datesInYear($year) as $date) $urls[BirthArticle::path($date)] = BirthArticle::DIPERBARUI;
+} else {
+    http_response_code(404);
+    exit;
+}
+
+header('Content-Type: application/xml; charset=UTF-8');
+echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+if ($bagian === '') {
+    echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($sitemaps as $nama) echo "  <sitemap><loc>$baseUrl/sitemap-$nama.xml</loc></sitemap>\n";
+    echo "</sitemapindex>\n";
+} else {
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($urls as $path => $modified) echo '  <url><loc>' . htmlspecialchars($baseUrl . $path, ENT_XML1, 'UTF-8') . "</loc><lastmod>$modified</lastmod></url>\n";
+    echo "</urlset>\n";
+}

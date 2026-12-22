@@ -7,13 +7,14 @@ $tgl = $birthArticle['date']->format('j');
 $watak = $birthArticle['weton'];
 $watakTanggal = $birthArticle['tanggal'];
 $malam = $birthArticle['malam'];
+$jawa = $birthArticle['jawa'];
 ?>
 <article class="weton-detail birth-article">
     <nav class="birth-breadcrumb" aria-label="Lokasi halaman"><a href="/">Home</a> / <a href="<?= ArticleData::listingPath() ?>">Artikel</a> / <a href="<?= BirthArticle::yearPath((int) $birthArticle['date']->format('Y')) ?>">Weton <?= $birthArticle['date']->format('Y') ?></a> / <a href="<?= BirthArticle::monthPath((int) $birthArticle['date']->format('Y'), (int) $birthArticle['date']->format('n')) ?>"><?= BirthArticle::BULAN[(int) $birthArticle['date']->format('n')] ?></a></nav>
     <header class="detail-intro">
         <p class="eyebrow">Weton kelahiran</p>
         <h1><?= $e($birthArticle['title']) ?></h1>
-        <p>Orang yang lahir pada <?= $e($label) ?> sebelum pukul 18.00 memiliki weton <strong><?= $e($n['weton']) ?></strong> dengan neptu <strong><?= $n['totalNeptu'] ?></strong>. <?= $e($watak['ringkas']) ?> Begitulah gambaran singkatnya dalam Primbon Jawa. Berikut penjelasan lengkapnya, mulai dari hitungan neptu sampai jadwal wetonannya.</p>
+        <p>Orang yang lahir pada <?= $e($label) ?> sebelum pukul 18.00 memiliki weton <a href="<?= BirthArticle::wetonPath($n['weton']) ?>"><strong><?= $e($n['weton']) ?></strong></a> dengan neptu <strong><?= $n['totalNeptu'] ?></strong>. <?= $e($watak['ringkas']) ?> Begitulah gambaran singkatnya dalam Primbon Jawa. Berikut penjelasan lengkapnya, mulai dari hitungan neptu sampai jadwal wetonannya.</p>
     </header>
 
     <div class="detail-grid">
@@ -29,8 +30,8 @@ $malam = $birthArticle['malam'];
         <section class="kejayaan-card" aria-labelledby="fakta-title">
             <h2 id="fakta-title">Fakta tanggal</h2>
             <p class="arah-value"><?= $e($n['hari']) ?>, <?= $e($label) ?></p>
-            <p class="kejayaan-copy">Ini adalah hari ke-<?= $birthArticle['hariKe'] ?> pada tahun <?= $birthArticle['date']->format('Y') ?>, dengan pasaran <?= $e($n['pasaran']) ?>.</p>
-            <div class="arah-chips"><span>Hari: <?= $e($n['hari']) ?></span><span>Pasaran: <?= $e($n['pasaran']) ?></span></div>
+            <p class="kejayaan-copy">Ini adalah hari ke-<?= $birthArticle['hariKe'] ?> pada tahun <?= $birthArticle['date']->format('Y') ?>, dengan pasaran <?= $e($n['pasaran']) ?>. Dalam kalender Jawa, tanggalnya <?= $e($jawa['tanggal'] . ' ' . $jawa['bulan'] . ' ' . $jawa['tahun']) ?>, tahun <?= $e($jawa['namaTahun']) ?>.</p>
+            <div class="arah-chips"><span>Hari: <?= $e($n['hari']) ?></span><span>Pasaran: <?= $e($n['pasaran']) ?></span><span>Wuku: <?= $e($jawa['wuku']) ?></span></div>
         </section>
     </div>
     <div class="birth-prose">
@@ -39,7 +40,7 @@ $malam = $birthArticle['malam'];
     </div>
 
     <section class="watak-kelahiran-section" aria-labelledby="watak-title">
-        <div class="watak-kelahiran-intro"><p class="eyebrow">Primbon Jawa No. 100</p><h2 id="watak-title">Watak kelahiran <?= $e($n['weton']) ?></h2><p>Gambaran sifat menurut hari dan pasaran kelahiran.</p></div>
+        <div class="watak-kelahiran-intro"><p class="eyebrow">Primbon Jawa No. 100</p><h2 id="watak-title">Watak kelahiran <?= $e($n['weton']) ?></h2><p>Gambaran sifat menurut hari dan pasaran kelahiran. Baca juga <a href="<?= BirthArticle::wetonPath($n['weton']) ?>">pembahasan weton <?= $e($n['weton']) ?></a>.</p></div>
         <article class="watak-kelahiran-card">
             <div class="weton-name"><p>Weton kelahiran</p><h3><?= $e($n['weton']) ?></h3></div>
             <div class="watak-kelahiran-body">

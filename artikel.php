@@ -9,7 +9,8 @@ $birthDate = $article === null ? BirthArticle::dateFromSlug($slug) : null;
 $birthArticle = $birthDate === null ? null : BirthArticle::build($birthDate);
 $birthYear = $article === null ? BirthArticle::yearFromSlug($slug) : null;
 $birthMonth = $article === null ? BirthArticle::monthFromSlug($slug) : null;
-if (!$isListing && $article === null && $birthArticle === null && $birthYear === null && $birthMonth === null) http_response_code(404);
+$wetonInduk = $article === null ? BirthArticle::wetonFromSlug($slug) : null;
+if (!$isListing && $article === null && $birthArticle === null && $birthYear === null && $birthMonth === null && $wetonInduk === null) http_response_code(404);
 
 $pageTitle = $article ? $article['title'] . ' — Weton Online' : ($isListing ? 'Artikel Weton & Kalender Jawa — Weton Online' : 'Artikel tidak ditemukan — Weton Online');
 $description = $article['description'] ?? 'Kumpulan artikel dan panduan seputar weton, neptu, pasaran, dan kalender Jawa.';
@@ -19,6 +20,10 @@ if ($birthArticle) {
     $pageTitle = $birthArticle['title'] . ' | Weton Online';
     $description = $birthArticle['description'];
     $canonical = 'https://weton.online' . BirthArticle::path($birthDate);
+} elseif ($wetonInduk) {
+    $pageTitle = BirthArticle::judulInduk($wetonInduk) . ' | Weton Online';
+    $description = 'Weton ' . $wetonInduk . ' punya neptu ' . BirthArticle::neptuWeton($wetonInduk)['totalNeptu'] . '. ' . ArtikelWatakWeton::get($wetonInduk)['ringkas'] . ' Lihat juga jadwal dan daftar tanggal lahirnya.';
+    $canonical = 'https://weton.online' . BirthArticle::wetonPath($wetonInduk);
 } elseif ($birthMonth) {
     $namaBulan = BirthArticle::BULAN[$birthMonth[1]] . ' ' . $birthMonth[0];
     $pageTitle = 'Weton ' . $namaBulan . ': Artikel Tiap Tanggal Lahir | Weton Online';
@@ -34,7 +39,9 @@ $structuredData = null;
 if ($article) {
     $structuredData = ['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $article['title'], 'description' => $article['description'], 'mainEntityOfPage' => $canonical, 'datePublished' => $article['published_at'], 'dateModified' => $article['modified_at'], 'inLanguage' => 'id-ID', 'author' => ['@type' => 'Organization', 'name' => 'Weton Online'], 'publisher' => ['@type' => 'Organization', 'name' => 'Weton Online']];
 } elseif ($birthArticle) {
-    $structuredData = ['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $birthArticle['title'], 'description' => $description, 'mainEntityOfPage' => $canonical, 'datePublished' => BirthArticle::TERBIT, 'dateModified' => BirthArticle::TERBIT, 'inLanguage' => 'id-ID', 'author' => ['@type' => 'Organization', 'name' => 'Weton Online'], 'publisher' => ['@type' => 'Organization', 'name' => 'Weton Online']];
+    $structuredData = ['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $birthArticle['title'], 'description' => $description, 'mainEntityOfPage' => $canonical, 'datePublished' => BirthArticle::TERBIT, 'dateModified' => BirthArticle::DIPERBARUI, 'inLanguage' => 'id-ID', 'author' => ['@type' => 'Organization', 'name' => 'Weton Online'], 'publisher' => ['@type' => 'Organization', 'name' => 'Weton Online']];
+} elseif ($wetonInduk) {
+    $structuredData = ['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => BirthArticle::judulInduk($wetonInduk), 'description' => $description, 'mainEntityOfPage' => $canonical, 'datePublished' => BirthArticle::DIPERBARUI, 'dateModified' => BirthArticle::DIPERBARUI, 'inLanguage' => 'id-ID', 'author' => ['@type' => 'Organization', 'name' => 'Weton Online'], 'publisher' => ['@type' => 'Organization', 'name' => 'Weton Online']];
 } elseif ($isListing) {
     $items = [];
     $position = 1;
@@ -42,6 +49,24 @@ if ($article) {
         $items[] = ['@type' => 'ListItem', 'position' => $position++, 'url' => 'https://weton.online' . ArticleData::canonicalPath($itemSlug), 'name' => $item['title']];
     }
     $structuredData = ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => 'Artikel Weton & Kalender Jawa', 'mainEntity' => ['@type' => 'ItemList', 'itemListElement' => $items]];
+}
+
+// Jejak halaman untuk mesin pencari, sama dengan breadcrumb yang tampil.
+$jejak = null;
+if ($birthArticle) {
+    [$y, $m] = [(int) $birthDate->format('Y'), (int) $birthDate->format('n')];
+    $jejak = [['Weton ' . $y, BirthArticle::yearPath($y)], [BirthArticle::BULAN[$m], BirthArticle::monthPath($y, $m)], [$birthArticle['label'], BirthArticle::path($birthDate)]];
+} elseif ($birthMonth) {
+    $jejak = [['Weton ' . $birthMonth[0], BirthArticle::yearPath($birthMonth[0])], [BirthArticle::BULAN[$birthMonth[1]], BirthArticle::monthPath(...$birthMonth)]];
+} elseif ($birthYear) {
+    $jejak = [['Weton ' . $birthYear, BirthArticle::yearPath($birthYear)]];
+} elseif ($wetonInduk) {
+    $jejak = [['Weton ' . $wetonInduk, BirthArticle::wetonPath($wetonInduk)]];
+}
+if ($jejak !== null) {
+    $jejak = array_merge([['Home', '/'], ['Artikel', ArticleData::listingPath()]], $jejak);
+    $breadcrumb = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array_map(static fn(int $i, array $j): array => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $j[0], 'item' => 'https://weton.online' . $j[1]], array_keys($jejak), $jejak)];
+    $structuredData = $structuredData === null ? $breadcrumb : [$structuredData, $breadcrumb];
 }
 ?>
 <!doctype html>
@@ -66,6 +91,7 @@ if ($article) {
     <?php if ($isListing): ?>
         <?php require __DIR__ . '/templates/daftar-artikel.php'; ?>
     <?php elseif ($birthArticle): require __DIR__ . '/templates/artikel-tanggal.php'; ?>
+    <?php elseif ($wetonInduk): require __DIR__ . '/templates/induk-weton.php'; ?>
     <?php elseif ($birthMonth): require __DIR__ . '/templates/daftar-bulan.php'; ?>
     <?php elseif ($birthYear): require __DIR__ . '/templates/daftar-tanggal.php'; ?>
     <?php elseif (!$article): ?>

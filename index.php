@@ -483,7 +483,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                 <article class="guide-card"><p class="guide-category"><?= htmlspecialchars($article['category']) ?></p><h3><a href="<?= htmlspecialchars(ArticleData::path($slug)) ?>"><?= htmlspecialchars($article['title']) ?></a></h3><p><?= htmlspecialchars($article['description']) ?></p><footer><span><?= htmlspecialchars($article['reading_time']) ?></span><a href="<?= htmlspecialchars(ArticleData::path($slug)) ?>" aria-label="Baca <?= htmlspecialchars($article['title']) ?>">Baca artikel <span aria-hidden="true">→</span></a></footer></article>
             <?php endforeach; ?>
         </div>
-        <p class="guide-note">Artikel baru akan terus ditambahkan. Mulai dari panduan dasar, lalu gunakan kalkulator saat Anda siap mengetahui weton kelahiran.</p>
+        <p class="guide-note">Artikel baru akan terus ditambahkan. Mulai dari panduan dasar, baca <a href="/artikel/">artikel weton menurut tanggal lahir</a>, lalu gunakan kalkulator saat Anda siap mengetahui weton kelahiran.</p>
     </section>
     <?php endif; ?>
 </main>
