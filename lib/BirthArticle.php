@@ -1,0 +1,147 @@
+<?php
+
+require_once __DIR__ . '/Hari.php';
+require_once __DIR__ . '/Pasaran.php';
+require_once __DIR__ . '/NeptuCalculator.php';
+require_once __DIR__ . '/ArtikelWatakWeton.php';
+require_once __DIR__ . '/ArtikelWatakTanggal.php';
+
+/**
+ * Artikel per tanggal lahir, dibangkitkan dari satu template.
+ *
+ * Artikel gratis sengaja dibatasi pada tiga metode: neptu, watak weton (No. 100),
+ * dan watak tanggal lahir (No. 101). Bagian lain hanya ada di laporan berbayar.
+ */
+final class BirthArticle
+{
+    /** Tahun yang sudah terbit. Untuk membuka semuanya: range(1990, 2010). */
+    public const TAHUN_TERBIT = [1998];
+
+    public const TERBIT = '2026-12-22';
+
+    public const BULAN = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    public static function slug(DateTimeImmutable $date): string
+    {
+        return 'weton-' . $date->format('j') . '-' . strtolower(self::BULAN[(int) $date->format('n')]) . '-' . $date->format('Y');
+    }
+
+    public static function path(DateTimeImmutable $date): string
+    {
+        return '/artikel/' . self::slug($date) . '/';
+    }
+
+    public static function yearPath(int $year): string
+    {
+        return '/artikel/weton-kelahiran-' . $year . '/';
+    }
+
+    public static function label(DateTimeImmutable $date): string
+    {
+        return $date->format('j') . ' ' . self::BULAN[(int) $date->format('n')] . ' ' . $date->format('Y');
+    }
+
+    public static function isPublished(DateTimeImmutable $date): bool
+    {
+        return in_array((int) $date->format('Y'), self::TAHUN_TERBIT, true);
+    }
+
+    public static function dateFromSlug(string $slug): ?DateTimeImmutable
+    {
+        if (!preg_match('/^weton-([1-9]\d?)-([a-z]+)-(\d{4})$/D', $slug, $m)) return null;
+        $month = array_search(ucfirst($m[2]), self::BULAN, true);
+        if ($month === false || !checkdate($month, (int) $m[1], (int) $m[3])) return null;
+        $date = new DateTimeImmutable(sprintf('%s-%02d-%02d', $m[3], $month, $m[1]));
+        return self::isPublished($date) ? $date : null;
+    }
+
+    public static function yearFromSlug(string $slug): ?int
+    {
+        if (!preg_match('/^weton-kelahiran-(\d{4})$/D', $slug, $m)) return null;
+        return in_array((int) $m[1], self::TAHUN_TERBIT, true) ? (int) $m[1] : null;
+    }
+
+    /** @return iterable<DateTimeImmutable> */
+    public static function datesInYear(int $year): iterable
+    {
+        for ($date = new DateTimeImmutable($year . '-01-01'); (int) $date->format('Y') === $year; $date = $date->modify('+1 day')) {
+            yield $date;
+        }
+    }
+
+    public static function neptu(DateTimeImmutable $date): array
+    {
+        $day = $date->format('Y-m-d');
+        return hitungNeptu(Hari::get($day), Pasaran::get($day));
+    }
+
+    public static function title(DateTimeImmutable $date): string
+    {
+        $neptu = self::neptu($date);
+        return 'Weton ' . self::label($date) . ': ' . $neptu['weton'] . ', Neptu ' . $neptu['totalNeptu'];
+    }
+
+    public static function build(DateTimeImmutable $date): array
+    {
+        $neptu = self::neptu($date);
+        $weton = ArtikelWatakWeton::get($neptu['weton']);
+        $tanggal = ArtikelWatakTanggal::get((int) $date->format('j'));
+        $label = self::label($date);
+        $malam = $date->modify('+1 day');
+
+        // Weton berulang tepat 35 hari sekali.
+        $wetonan = [];
+        for ($i = 1; $i <= 10; $i++) $wetonan[] = $date->modify('+' . (35 * $i) . ' days');
+
+        $ulangTahun = [];
+        for ($year = (int) $date->format('Y') + 1; $year <= (int) $date->format('Y') + 80 && count($ulangTahun) < 5; $year++) {
+            if (!checkdate((int) $date->format('n'), (int) $date->format('j'), $year)) continue;
+            $birthday = $date->setDate($year, (int) $date->format('n'), (int) $date->format('j'));
+            if (self::neptu($birthday)['weton'] === $neptu['weton']) {
+                $ulangTahun[] = ['date' => $birthday, 'usia' => $year - (int) $date->format('Y')];
+            }
+        }
+
+        return [
+            'date' => $date,
+            'label' => $label,
+            'title' => self::title($date),
+            'description' => 'Lahir ' . $label . '? Wetonmu ' . $neptu['weton'] . ' dengan neptu ' . $neptu['totalNeptu'] . '. Baca watak kelahiran, arti tanggal lahir, dan jadwal wetonanmu.',
+            'neptu' => $neptu,
+            'weton' => $weton,
+            'tanggal' => $tanggal,
+            'perpaduan' => self::perpaduan($date, $neptu['weton'], $weton, $tanggal),
+            'hariKe' => (int) $date->format('z') + 1,
+            'wetonan' => $wetonan,
+            'ulangTahun' => $ulangTahun,
+            'malam' => ['date' => $malam, 'neptu' => self::neptu($malam)],
+            'sebelum' => $date->modify('-1 day'),
+            'sesudah' => $malam,
+        ];
+    }
+
+    /** @return list<string> */
+    private static function perpaduan(DateTimeImmutable $date, string $nama, array $weton, ?array $tanggal): array
+    {
+        $tgl = $date->format('j');
+        if ($tanggal === null) {
+            return [
+                'Karena tanggal 31 tidak dibahas dalam Primbon, gambaran untuk kelahiran ini bertumpu pada wetonnya, yaitu ' . $nama . '. Bekal utamanya adalah ' . $weton['kuat'] . '.',
+                'Hal yang perlu dijaga adalah ' . $weton['ujian'] . '. Keduanya sebaiknya dibaca bersama, karena kekuatan dan kelemahan sering berasal dari sifat yang sama.',
+            ];
+        }
+
+        $pembuka = [
+            "Weton $nama membawa {$weton['kuat']}, sedangkan tanggal $tgl menambahkan {$tanggal['kuat']}. Kalau keduanya dipakai bersama, hasilnya bisa menjadi bekal yang kuat untuk bekerja maupun bergaul.",
+            "Ada dua bekal yang bertemu pada kelahiran ini: {$weton['kuat']} dari $nama, dan {$tanggal['kuat']} dari tanggal $tgl. Yang satu bisa menguatkan yang lain, terutama saat menghadapi pilihan penting.",
+            "Kalau dua bacaan tadi digabung, terlihat pribadi dengan {$weton['kuat']} sekaligus {$tanggal['kuat']}. Tidak semua orang yang lahir sebagai $nama punya tambahan ini, karena tanggal lahirnya berbeda-beda.",
+        ];
+        $penutup = [
+            "Sisi yang perlu dijaga juga ada dua, yaitu {$weton['ujian']} dan {$tanggal['ujian']}. Tidak perlu diperbaiki sekaligus. Pilih satu yang paling terasa, lalu latih pelan-pelan.",
+            "Sebagai penyeimbang, perhatikan {$weton['ujian']} serta {$tanggal['ujian']}. Dengan menyadarinya lebih awal, dua hal ini bisa berubah menjadi pelajaran, bukan hambatan.",
+            "Tantangannya ada pada {$weton['ujian']} dan {$tanggal['ujian']}. Orang terdekat biasanya lebih dulu melihatnya, jadi tidak ada salahnya bertanya kepada mereka.",
+        ];
+        $n = (int) $date->format('z');
+        return [$pembuka[$n % 3], $penutup[intdiv($n, 3) % 3]];
+    }
+}

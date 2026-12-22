@@ -9,5 +9,11 @@ RewriteRule ^api/kasera/payment-status/?$ payment/kasera-status.php [L,QSA]
 # Endpoint sitemap standar; isinya dibangkitkan dari halaman dan artikel aktif.
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
+# Pertahankan URL artikel lama agar pengunjung dan mesin pencari diarahkan ke
+# URL kanonis yang lebih mudah dibaca.
+RewriteCond %{THE_REQUEST} \s/+artikel\.php\?slug=([a-z0-9-]+) [NC]
+RewriteRule ^artikel\.php$ /artikel/%1/? [R=301,L,NE]
+
 # URL artikel yang singkat dan konsisten untuk pembaca maupun mesin pencari.
+RewriteRule ^artikel/?$ artikel.php [L,QSA]
 RewriteRule ^artikel/([a-z0-9-]+)/?$ artikel.php?slug=$1 [L,QSA]

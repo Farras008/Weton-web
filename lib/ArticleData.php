@@ -88,11 +88,16 @@ class ArticleData
 
     public static function path(string $slug): string
     {
-        return 'artikel.php?slug=' . rawurlencode($slug);
+        return '/artikel/' . rawurlencode($slug) . '/';
     }
 
     public static function canonicalPath(string $slug): string
     {
-        return '/' . self::path($slug);
+        return self::path($slug);
+    }
+
+    public static function listingPath(): string
+    {
+        return '/artikel/';
     }
 }

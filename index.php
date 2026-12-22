@@ -158,7 +158,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
 
 <main class="site-shell">
-<header class="site-header"><a class="brand" href="index.php" aria-label="Weton Jawa, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav site-nav-home" id="main-navigation" aria-label="Navigasi utama"><a href="#hitung-weton" aria-current="page">Home</a><a href="artikel.php">Artikel</a><a href="tentang.php">Tentang</a><a href="kebijakan-privasi.php">Privasi</a><a href="kontak.php">Kontak</a></nav></header>
+<header class="site-header"><a class="brand" href="index.php" aria-label="Weton Jawa, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav site-nav-home" id="main-navigation" aria-label="Navigasi utama"><a href="#hitung-weton" aria-current="page">Home</a><a href="cek-kecocokan-jodoh.php">Cek Kecocokan Jodoh</a><a href="/artikel/">Artikel</a><a href="tentang.php">Tentang</a><a href="kebijakan-privasi.php">Privasi</a><a href="kontak.php">Kontak</a></nav></header>
     <section class="hero">
         <div class="hero-copy">
             <p class="eyebrow">Warisan kalender Jawa</p>
@@ -487,7 +487,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
     </section>
     <?php endif; ?>
 </main>
-<footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav aria-label="Navigasi footer"><a href="#hitung-weton">Hitung Weton</a><a href="artikel.php">Artikel</a><a href="tentang.php">Tentang</a><a href="kebijakan-privasi.php">Kebijakan Privasi</a><a href="kontak.php">Kontak</a></nav></footer>
+<footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav aria-label="Navigasi footer"><a href="#hitung-weton">Hitung Weton</a><a href="/artikel/">Artikel</a><a href="tentang.php">Tentang</a><a href="kebijakan-privasi.php">Kebijakan Privasi</a><a href="kontak.php">Kontak</a></nav></footer>
 
 <div class="qris-modal" data-qris-modal hidden role="dialog" aria-modal="true" aria-labelledby="qris-title"><div class="qris-modal-card"><button type="button" class="qris-close" data-qris-close aria-label="Tutup">×</button><p class="eyebrow">Pembayaran aman</p><h2 id="qris-title">Scan QRIS untuk membuka laporan</h2><div data-qris-image class="qris-image" aria-label="Kode QRIS"></div><p>Nominal <strong data-qris-amount>Rp2.000</strong></p><button type="button" class="qris-paid-button" data-qris-paid>Saya Sudah Bayar</button><p class="payment-note">Order: <span data-qris-order></span> · Berlaku <span data-qris-countdown></span></p><p data-qris-status aria-live="polite">Menunggu pembayaran…</p></div></div>
 <script>
