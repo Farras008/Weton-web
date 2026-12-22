@@ -20,8 +20,11 @@ for ($year = 1990; $year <= 2010; $year++) {
 }
 check(count($titles) === $count, 'Setiap artikel harus punya judul berbeda.');
 check(BirthArticle::monthFromSlug('weton-agustus-1998') === [1998, 8] && BirthArticle::monthFromSlug('weton-kelahiran-1998') === null, 'Slug bulan salah.');
-$feed = BirthArticle::feed(new DateTimeImmutable('2028-02-29'), 13);
-check(count($feed) === 13 && $feed[0]->format('Y-m-d') === '1998-03-01', 'Daftar terbaru salah pada 29 Februari.');
+check(BirthArticle::TAHUN_TERBIT === range(1990, 2010), 'Tahun terbit harus 1990 sampai 2010.');
+foreach (['2027-02-28', '2028-02-29', '2026-12-31'] as $today) {
+    $feed = array_map(static fn($d) => $d->format('m-d'), BirthArticle::feed(new DateTimeImmutable($today), 13));
+    check(count(array_unique($feed)) === 13 && $feed[0] === substr($today, 5), 'Daftar terbaru salah pada ' . $today);
+}
 check($count === 7670, 'Jumlah tanggal harus 7670.');
 
 foreach (BirthArticle::TAHUN_TERBIT as $year) {

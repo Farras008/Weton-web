@@ -1,5 +1,10 @@
 RewriteEngine On
 
+# File internal tidak boleh dibuka dari web. PHP tetap bisa memuatnya lewat require.
+RewriteRule ^(config|data|database|lib|templates|tests|tools)(/|$) - [F,L,NC]
+RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+RewriteRule \.(md|sql|log|sh|ya?ml)$ - [F,L,NC]
+
 # DOKU Checkout API endpoints. Keep these public paths stable: they are used in
 # DOKU Dashboard notification settings and the browser checkout flow.
 RewriteRule ^api/kasera/create-payment/?$ payment/kasera-create.php [L,QSA]

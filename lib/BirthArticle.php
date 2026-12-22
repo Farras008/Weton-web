@@ -14,8 +14,8 @@ require_once __DIR__ . '/ArtikelWatakTanggal.php';
  */
 final class BirthArticle
 {
-    /** Tahun yang sudah terbit. Untuk membuka semuanya: range(1990, 2010). */
-    public const TAHUN_TERBIT = [1998];
+    /** Tahun yang sudah terbit. */
+    public const TAHUN_TERBIT = [1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010];
 
     public const WAKTU_BACA = '4 menit baca';
 
@@ -86,7 +86,7 @@ final class BirthArticle
         $kuat = self::judul(ArtikelWatakWeton::get($nama)['kuat']);
         // Digeser tiap lima hari supaya satu pasaran tidak selalu mendapat pola judul yang sama.
         $n = (int) $date->format('z');
-        return match (($n + intdiv($n, 5)) % 5) {
+        return match ((self::variasi($date) + intdiv($n, 5)) % 5) {
             0 => "Lahir $label? Wetonmu $nama, Begini Wataknya Menurut Primbon",
             1 => "Weton $label Jatuh pada $nama, Dikenal dengan $kuat",
             2 => "Kelahiran $label Ternyata $nama, Ini Kekuatan dan Hal yang Perlu Dijaga",
@@ -131,21 +131,30 @@ final class BirthArticle
     }
 
     /**
-     * Artikel yang tanggal lahirnya paling dekat dengan hari ini, sehingga daftar berganti tiap hari.
+     * Satu artikel per hari mulai hari ini, dengan tahun lahir yang bergantian,
+     * sehingga daftar berganti tiap hari dan tidak berisi tanggal yang sama.
      * @return list<DateTimeImmutable>
      */
     public static function feed(DateTimeImmutable $today, int $limit): array
     {
+        $jumlah = count(self::TAHUN_TERBIT);
         $dates = [];
         for ($i = 0; count($dates) < $limit && $i < 366; $i++) {
             $day = $today->modify("+$i days");
-            foreach (self::TAHUN_TERBIT as $year) {
-                if (count($dates) < $limit && checkdate((int) $day->format('n'), (int) $day->format('j'), $year)) {
-                    $dates[] = new DateTimeImmutable($year . $day->format('-m-d'));
-                }
+            for ($j = 0; $j < $jumlah; $j++) {
+                $year = self::TAHUN_TERBIT[((int) $day->format('z') * 8 + $j) % $jumlah];
+                if (!checkdate((int) $day->format('n'), (int) $day->format('j'), $year)) continue;
+                $dates[] = new DateTimeImmutable($year . $day->format('-m-d'));
+                break;
             }
         }
         return $dates;
+    }
+
+    /** Penentu variasi kalimat: berbeda menurut hari dan tahun, dan tetap untuk tiap tanggal. */
+    private static function variasi(DateTimeImmutable $date): int
+    {
+        return (int) $date->format('z') + (int) $date->format('Y') - 1998 + 45;
     }
 
     public static function build(DateTimeImmutable $date): array
@@ -208,7 +217,7 @@ final class BirthArticle
             "Sebagai penyeimbang, perhatikan {$weton['ujian']} serta {$tanggal['ujian']}. Dengan menyadarinya lebih awal, dua hal ini bisa berubah menjadi pelajaran, bukan hambatan.",
             "Tantangannya ada pada {$weton['ujian']} dan {$tanggal['ujian']}. Orang terdekat biasanya lebih dulu melihatnya, jadi tidak ada salahnya bertanya kepada mereka.",
         ];
-        $n = (int) $date->format('z');
+        $n = self::variasi($date);
         return [$pembuka[$n % 3], $penutup[intdiv($n, 3) % 3]];
     }
 }
