@@ -2,6 +2,10 @@
 require_once __DIR__ . '/../lib/ArticleData.php';
 require_once __DIR__ . '/../lib/ArtikelHitung.php';
 function pastikan(bool $ok, string $pesan): void { if (!$ok) throw new RuntimeException($pesan); }
+$tabelPertama = static function (array $sections): array {
+    foreach ($sections as [, $blok]) foreach ($blok as $b) if (isset($b['tabel'])) return $b['tabel'][1];
+    return [];
+};
 $semua = ArticleData::artikelTema();
 pastikan(count($semua) === array_sum(array_map(static fn(string $t): int => count(ArticleData::tema($t)), array_keys(ArticleData::TEMA))), 'Ada alamat artikel ganda.');
 pastikan(!array_intersect_key($semua, ArticleData::ARTICLES), 'Alamat bentrok dengan panduan.');
@@ -12,6 +16,9 @@ foreach ($semua as $slug => $a) {
     $html = '';
     foreach ($a['sections'] as [$judul, $blok]) { pastikan($blok !== [], "Bagian kosong di $slug: $judul"); foreach ($blok as $b) $html .= ArticleData::render($b); }
     pastikan(!str_contains($html, ']('), 'Link tidak terbaca di ' . $slug);
+    pastikan(substr_count($html, 'article-quote') === 1, 'Ungkapan belum ada: ' . $slug);
+    pastikan(count(preg_split('/\s+/', trim(strip_tags(str_replace('<', ' <', $html))))) >= 600, 'Artikel terlalu pendek: ' . $slug);
+    pastikan(count(array_unique(array_column($a['sections'], 0))) === count($a['sections']), 'Judul bagian ganda: ' . $slug);
     preg_match_all('~href="([^"]+)"~', $html, $m);
     foreach (array_unique($m[1]) as $u) {
         $s = preg_match('~^/artikel/([a-z0-9-]*)/$~', $u, $x) ? $x[1] : null;
@@ -37,5 +44,5 @@ $geblag = BirthArticle::wetonBerikutnya('Jumat Kliwon', $kini, 1)[0];
 $baris = [];
 foreach ($semua['selamatan-orang-meninggal']['sections'] as [$j, $blok]) if (str_starts_with($j, 'Contoh')) $baris = $blok[0]['tabel'][1];
 foreach ([3, 7, 40, 100, 354, 1000] as $i => $n) pastikan(BirthArticle::neptu($geblag->modify('+' . ($n - 1) . ' days'))['weton'] === $baris[$i][1], 'Selamatan salah: ' . $n);
-foreach ($semua['arah-rumah-menurut-weton']['sections'][0][1][0]['tabel'][1] as [$n, , $w]) foreach (explode(', ', $w) as $x) pastikan(BirthArticle::neptuWeton($x)['totalNeptu'] === (int) $n, 'Neptu arah rumah salah: ' . $x);
+foreach ($tabelPertama($semua['arah-rumah-menurut-weton']['sections']) as [$n, , $w]) foreach (explode(', ', $w) as $x) pastikan(BirthArticle::neptuWeton($x)['totalNeptu'] === (int) $n, 'Neptu arah rumah salah: ' . $x);
 echo count($semua) . " artikel tema passed\n";

@@ -4,12 +4,26 @@ return [
   [
     'title' => 'Arti Gerhana dan Gempa Bumi Menurut Primbon Jawa',
     'description' => 'Arti gerhana matahari, gerhana bulan, dan gempa bumi menurut bulan Jawa dalam Primbon, serta penjelasan ilmiahnya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Ketika bumi bergoyang atau matahari menggelap, orang zaman dulu mencari penjelasan pada bulan Jawa saat kejadian.',
     'sections' => 
     [
+      [
+        'Bulan digigit raksasa',
+        [
+          'Warna bulan berubah merah tembaga, lalu gelap merayap dari tepinya. Dari ujung desa terdengar lesung dipukul, disusul kentongan, panci, dan teriakan anak-anak. Semua orang membuat keributan sebisanya. Mereka sedang menolong bulan yang ditelan Batara Kala.',
+          'Beberapa saat kemudian cahaya kembali sedikit demi sedikit. Orang bersorak. Usaha mereka berhasil, setidaknya menurut cerita, dan malam itu seluruh kampung merasa pernah menyelamatkan langit bersama-sama.',
+          [
+            'kutip' => 
+            [
+              'Manungsa mung sakdrema nglakoni',
+              'Manusia hanya sekadar menjalani. Rasa rendah hati di hadapan kekuatan alam.',
+            ],
+          ],
+        ],
+      ],
       [
         'Gerhana menurut bulan Jawa',
         [
@@ -167,18 +181,61 @@ return [
           ],
         ],
       ],
+      [
+        'Kala Rahu dan setetes air kehidupan',
+        [
+          'Kisahnya bermula ketika para dewa meminum air kehidupan. Seorang raksasa menyamar dan ikut mengantre. Matahari dan bulan mengenali penyamarannya, lalu melapor kepada Batara Wisnu. Leher raksasa itu dipenggal tepat ketika air sampai di tenggorokan.',
+          'Tubuhnya jatuh ke bumi dan dalam cerita Jawa berubah menjadi lesung. Kepalanya sudah tersentuh air keabadian, sehingga terus hidup dan melayang di langit dengan dendam. Sesekali ia berhasil menelan matahari atau bulan. Karena lehernya terputus, keduanya selalu keluar lagi.',
+          'Sekarang kita mengerti mengapa lesung yang dipukul. Orang memukul tubuh si raksasa supaya kepalanya kesakitan. Penjelasannya memang tidak sesuai astronomi, tetapi sebagai cerita ia tersusun rapi: ada sebab, ada pelaku, dan ada peran untuk seluruh warga.',
+        ],
+      ],
+      [
+        'Bumi yang bergerak dan rasa takut yang diwariskan',
+        [
+          'Gempa lebih menakutkan karena tidak bisa dilihat datangnya. Orang Jawa menyebutnya lindhu. Sebagian mengaitkannya dengan makhluk besar yang menyangga bumi dan sedang mengubah posisi tidurnya. Setelah guncangan, mereka mencari catatan bulan untuk memperkirakan apa yang akan menyusul.',
+          'Isi catatannya memperlihatkan kekhawatiran yang nyata. Harga pangan, penyakit, orang berpindah tempat. Setelah bencana besar, hal-hal itu memang sering terjadi karena rumah rusak dan panen terganggu.',
+          'Leluhur kita mencoba mengubah rasa takut menjadi pengetahuan dengan alat yang mereka miliki. Kita bisa meneruskannya dengan alat yang lebih baik: rumah yang lebih kuat, jalur keluar yang dihafal anak, dan nomor keluarga yang disepakati sebagai titik kabar.',
+        ],
+      ],
+      [
+        'Tanya jawab',
+        [
+          [
+            'tanya' => 
+            [
+              'Apakah gerhana berbahaya bagi ibu hamil?' => 'Tidak ada bukti medisnya. Yang perlu dijaga adalah mata saat melihat gerhana matahari.',
+              'Bisakah gempa diramalkan dari bulan Jawa?' => 'Tidak. Waktu terjadinya gempa belum bisa diramalkan dengan cara apa pun.',
+              'Kenapa orang memukul lesung saat gerhana?' => 'Dalam cerita rakyat, lesung adalah tubuh raksasa yang menelan bulan, sehingga dipukul agar bulan dilepaskan.',
+            ],
+          ],
+        ],
+      ],
     ],
   ],
   'tanda-cuaca-menurut-orang-jawa' => 
   [
     'title' => 'Membaca Awan dan Tanda Hujan ala Orang Jawa Zaman Dulu',
     'description' => 'Cara orang Jawa membaca awan merah, kabut pagi, dan mendung untuk menebak hujan, serta mana yang sejalan dengan ilmu cuaca.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Sebelum ada aplikasi cuaca, petani dan nelayan membaca langit. Sebagian pengamatan mereka masih masuk akal sampai sekarang.',
     'sections' => 
     [
+      [
+        'Kakek menunjuk langit, bukan ponsel',
+        [
+          '"Sedhela maneh udan," kata kakek. Sebentar lagi hujan. Kamu membuka aplikasi cuaca yang menampilkan gambar matahari cerah. Sepuluh menit kemudian, jemuran harus diselamatkan sambil berlari, dan kakek duduk di teras dengan senyum yang tidak perlu dijelaskan.',
+          'Bagaimana ia bisa tahu? Ia melihat semut memindahkan telur, merasakan angin yang tiba-tiba berhenti, dan mencium udara yang berat. Tidak ada keajaiban di sana. Ada tujuh puluh tahun yang dihabiskan di bawah langit yang sama.',
+          [
+            'kutip' => 
+            [
+              'Ngelmu titen',
+              'Pengetahuan yang lahir dari kebiasaan mengamati dan mengingat kejadian yang berulang.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tabel membaca langit',
         [
@@ -269,18 +326,61 @@ return [
           'Kalau mendengar guruh, artinya petir sudah cukup dekat untuk menyambar. Masuklah ke bangunan atau mobil. Jangan berteduh di bawah pohon, dan jauhi sawah terbuka, kolam, serta tiang logam.',
         ],
       ],
+      [
+        'Mangsa, bintang, dan suara serangga',
+        [
+          'Orang dulu memperhatikan banyak hal sekaligus. Bunga randu yang merekah menandai kemarau. Suara garengpung yang nyaring dihubungkan dengan pergantian musim. Laron keluar berkerumun setelah hujan pertama, dan anak-anak menyiapkan baskom di bawah lampu.',
+          'Bintang juga dibaca. Rasi Waluku atau Orion membantu petani memperkirakan waktu membajak. Nelayan mengenal arah lewat bintang selatan yang disebut Gubug Penceng. Langit malam bekerja sebagai kompas dan kalender bagi mereka.',
+          'Pengetahuan itu diwariskan sambil bekerja. Seorang ayah menunjuk awan, anaknya mengingat, lalu bertahun-tahun kemudian ia menunjuk awan serupa kepada anaknya sendiri.',
+        ],
+      ],
+      [
+        'Pawang hujan dan harapan supaya langit bersabar',
+        [
+          'Ketika hajatan digelar, orang tidak hanya membaca langit, mereka juga mencoba membujuknya. Pawang hujan duduk dengan dupa. Seseorang menancapkan cabai dan bawang merah pada lidi, lalu menaruhnya di atap atau halaman. Sebagian ibu melempar pakaian dalam ke genting, walau enggan mengaku kalau ditanya.',
+          'Tidak ada penelitian yang membuktikan cara-cara tersebut dapat memindahkan hujan. Kita tetap bisa memahami perasaannya. Tenda sudah dibayar, makanan sudah dimasak, dan satu-satunya hal yang tidak bisa diatur adalah awan.',
+          'Siapkan terpal, saluran air, dan rencana cadangan. Setelah semuanya siap, berdoalah dengan cara yang kamu yakini. Kalau hujan tetap turun, orang tua akan berkata bahwa itu berkah. Mereka mungkin mengatakannya untuk menghiburmu, dan hiburan juga dibutuhkan pada hari besar.',
+        ],
+      ],
+      [
+        'Tanya jawab',
+        [
+          [
+            'tanya' => 
+            [
+              'Apakah awan merah pasti berarti hujan?' => 'Tidak. Warna langit dipengaruhi uap air, debu, dan sudut matahari. Lihat juga awan gelap dan arah angin.',
+              'Apa tanda hujan yang paling bisa dipercaya?' => 'Awan gelap yang menjulang tinggi, angin dingin yang datang mendadak, dan suara guruh.',
+              'Apakah pawang hujan terbukti berhasil?' => 'Belum ada bukti ilmiahnya. Prakiraan BMKG dan persiapan tenda lebih bisa diandalkan.',
+            ],
+          ],
+        ],
+      ],
     ],
   ],
   'arti-kedatangan-tamu-menurut-primbon' => 
   [
     'title' => 'Arti Kedatangan Tamu Menurut Hari dan Arah Datangnya',
     'description' => 'Arti kedatangan tamu menurut hari, arah, dan jam dalam Primbon Jawa, dilengkapi nilai budaya menjamu tamu orang Jawa.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Tamu membawa kabar, rezeki, atau persoalan. Primbon mencoba menebaknya dari hari dan arah kedatangan.',
     'sections' => 
     [
+      [
+        'Sandal asing di depan pintu',
+        [
+          'Kamu pulang sekolah dan melihat sandal yang tidak dikenal di teras. Langkahmu otomatis memelan. Dari dalam terdengar suara tawa yang terlalu sopan, dan ibu memberi isyarat agar lewat pintu belakang untuk membuat teh. Siapa yang datang? Mau apa?',
+          'Setiap tamu membawa cerita yang belum terbuka. Primbon mencoba mengintipnya lewat hari, jam, serta arah. Orang dulu memang sering harus menebak karena tamu yang baik tidak langsung menyebutkan maksudnya.',
+          [
+            'kutip' => 
+            [
+              'Ana rembug dirembug',
+              'Ada persoalan, mari dibicarakan. Semangat yang sering menyertai orang bertamu.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tamu menurut hari dan arah',
         [
@@ -426,6 +526,35 @@ return [
         [
           'Tidak adil mencurigai seseorang hanya karena ia datang dari barat pada hari Senin. Tabel ini paling baik dinikmati sebagai cerita lama.',
           'Untuk keamanan, pakai cara yang nyata. Kenali siapa yang datang, tanyakan identitas petugas, dan jangan memberikan data pribadi atau uang kepada orang yang belum jelas.',
+        ],
+      ],
+      [
+        'Kata "mboten wonten napa-napa" dan artinya',
+        [
+          'Percakapan bertamu punya urutan yang khas. Orang menanyakan kesehatan, panen, dan sekolah anak-anak. Teh dituang, kue ditawarkan tiga kali, ditolak dua kali, lalu diambil. Ketika tuan rumah bertanya ada keperluan apa, tamu menjawab tidak ada apa-apa.',
+          'Setengah jam kemudian, barulah keperluannya muncul di antara cerita lain. Ia ingin meminjam uang, menanyakan anak gadis tuan rumah, atau mencari pekerjaan untuk keponakannya. Orang yang terbiasa akan menangkap isyarat lebih awal dan membuka jalan supaya tamu tidak malu.',
+          'Tabel dalam Primbon mirip bantuan membaca isyarat itu. Meminta nasihat, meminjam, menyimpan rahasia, atau melamar, semuanya memang alasan orang datang mengetuk pintu.',
+        ],
+      ],
+      [
+        'Rumah yang dikenang karena tehnya',
+        [
+          'Ada rumah yang selalu ramai meskipun kursinya sudah robek. Pemiliknya tidak kaya, suguhannya kadang hanya kerupuk. Orang datang karena di sana mereka didengarkan. Setelah pemiliknya meninggal, tetangga masih menyebut rumah itu dengan namanya.',
+          'Kesibukan membuat bertamu terasa mengganggu. Kita memilih mengirim gambar bunga pada hari raya. Tidak salah, tetapi ada hal yang hanya bisa diketahui ketika duduk berhadapan: tangan yang mulai gemetar, dinding yang lembap, atau suami istri yang tidak lagi saling memandang.',
+          'Minggu ini pilih satu rumah untuk didatangi. Beri kabar lebih dulu, bawa pisang, dan pulang sebelum tuan rumah lelah. Jangan khawatir apakah kamu datang dari timur atau barat.',
+        ],
+      ],
+      [
+        'Tanya jawab',
+        [
+          [
+            'tanya' => 
+            [
+              'Hari apa yang baik untuk bertamu?' => 'Dari Minggu sampai Kamis, kitab menilai tamu dari timur membawa kebaikan. Dalam praktiknya, pilih waktu yang nyaman bagi tuan rumah.',
+              'Apakah tamu malam hari pertanda buruk?' => 'Tabel ini tidak membahas malam. Yang penting, kenali tamunya sebelum membuka pintu.',
+              'Bagaimana menolak tamu dengan sopan?' => 'Jelaskan bahwa waktunya belum tepat, lalu tawarkan hari lain yang pasti.',
+            ],
+          ],
         ],
       ],
     ],

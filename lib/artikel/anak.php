@@ -4,12 +4,26 @@ return [
   [
     'title' => 'Selamatan Kehamilan Adat Jawa dari Bulan ke-1 sampai ke-9',
     'description' => 'Urutan selamatan ibu hamil adat Jawa dari satu sampai sembilan bulan, makanan yang disajikan, dan maknanya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Sembilan bulan terasa panjang bagi calon ibu. Orang Jawa mengisinya dengan doa dan makanan yang berbeda pada setiap tahap.',
     'sections' => 
     [
+      [
+        '"Amit-amit jabang bayi"',
+        [
+          'Calon ibu mengusap perutnya setiap kali melihat sesuatu yang mengerikan. "Amit-amit jabang bayi," katanya cepat. Suaminya yang hendak membunuh ular di kebun tiba-tiba ragu, lalu memilih mengusirnya. Sejak kabar kehamilan terdengar, seisi rumah berubah lebih lembut.',
+          'Di Jawa, menunggu bayi adalah pekerjaan bersama. Ibu mengandung, suami menjaga ucapan, nenek mengatur menu, dan tetangga menitipkan doa lewat makanan. Setiap bulan punya hidangan, sehingga kehamilan terasa seperti perjalanan dengan tempat singgah.',
+          [
+            'kutip' => 
+            [
+              'Anak polah, bapa kepradhah',
+              'Anak bertingkah, orang tua ikut menanggung. Ikatan itu bahkan sudah dimulai sejak anak berada di kandungan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tabel selamatan dari bulan ke bulan',
         [
@@ -108,6 +122,22 @@ return [
         ],
       ],
       [
+        'Pantangan yang diwariskan nenek',
+        [
+          'Daftar larangan bagi ibu hamil bisa sangat panjang. Jangan duduk di depan pintu karena persalinan dikhawatirkan sulit. Jangan makan pisang dempet karena bayinya bisa kembar. Jangan melilitkan handuk di leher karena tali pusar akan ikut melilit. Suami dilarang menyakiti hewan supaya anaknya tidak lahir dengan cacat.',
+          'Ilmu kesehatan tidak menemukan hubungan sebab-akibat itu. Kelainan bawaan dan lilitan tali pusar punya penjelasan lain, dan ibu tidak boleh disalahkan ketika hal tersebut terjadi. Bagian ini penting. Pantangan yang diucapkan sebagai tuduhan bisa melukai perempuan yang sudah berjuang keras.',
+          'Sebagian larangan mengandung kepedulian dalam bentuk cerita. Duduk di pintu mengganggu lalu lintas dan mudah masuk angin. Menahan diri dari kekerasan membuat calon ayah belajar lembut. Ambil perhatiannya, lepaskan ancamannya.',
+        ],
+      ],
+      [
+        'Makanan sebagai surat kepada anak yang belum lahir',
+        [
+          'Perhatikan nama hidangannya. Bulus angrem menggambarkan kura-kura mengeram. Bubur procot berharap bayi keluar lancar. Apem kocor diguyur juruh manis. Orang dulu mungkin tidak menulis buku harian kehamilan, tetapi mereka memasaknya.',
+          'Seorang calon kakek yang biasanya pendiam bisa ikut menyalakan tungku. Ia tidak mengatakan bahwa ia khawatir. Ia hanya memastikan kayunya kering supaya bubur cepat matang. Bayi itu lahir ke dalam keluarga yang sudah lama sibuk untuknya.',
+          'Kamu dapat membuat versi kecilnya. Setiap bulan, tulis satu kalimat untuk calon anak dan simpan bersama foto pemeriksaan. Tambahkan nama makanan yang dimasak hari itu. Kelak ia akan tahu bahwa sebelum punya nama, ia sudah punya tempat di meja makan.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -126,12 +156,26 @@ return [
   [
     'title' => 'Tingkeban atau Mitoni: Urutan Acara Tujuh Bulanan dan Maknanya',
     'description' => 'Tata cara tingkeban atau mitoni adat Jawa: siraman, ganti tujuh kain, kelapa gading bergambar, hari baik, dan maknanya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Mitoni berasal dari pitu, tujuh. Acara ini diadakan ketika kandungan berusia tujuh bulan, terutama pada kehamilan pertama.',
     'sections' => 
     [
+      [
+        '"Durung pantes!"',
+        [
+          'Kain pertama dililitkan, dan para tamu berseru kompak, "Durung pantes!" Belum pantas. Kain kedua lebih indah, jawabannya sama. Calon ibu tertawa sambil memegang pinggangnya yang pegal. Baru pada kain ketujuh, kain lurik yang sederhana, semua orang berkata bahwa inilah yang pantas.',
+          'Tingkeban penuh permainan, tetapi suasananya sering membuat orang terdiam di tengah tawa. Dua bulan lagi seseorang akan memanggil perempuan itu ibu.',
+          [
+            'kutip' => 
+            [
+              'Lanang arep, wadon arep, waton slamet',
+              'Laki-laki mau, perempuan mau, asalkan selamat. Doa yang menerima anak sebelum tahu siapa dirinya.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan diadakan?',
         [
@@ -225,6 +269,22 @@ return [
         ],
       ],
       [
+        'Kisah Niken Satingkeb',
+        [
+          'Tradisi ini dihubungkan dengan pasangan bernama Ki Sadiya dan Niken Satingkeb pada masa Prabu Jayabaya di Kediri. Mereka dikaruniai anak sampai sembilan kali, tetapi tidak satu pun berumur panjang. Berbagai nasihat sudah dijalani. Mereka lalu menghadap raja memohon petunjuk.',
+          'Sang raja meminta Niken mandi pada hari tertentu, memakai pakaian bersih, berdoa, dan menjatuhkan kelapa gading melalui kainnya. Setelah menjalankannya, ia mengandung lagi, dan anaknya bertahan hidup. Nama Satingkeb kemudian dikenang dalam kata tingkeban.',
+          'Kita tidak bisa memastikan sejarahnya. Dukanya tetap terasa nyata. Pada zaman ketika kematian bayi sering terjadi, setiap kehamilan membawa cemas bersama harapan. Upacara memberi tangan orang tua sesuatu untuk dikerjakan ketika hatinya takut.',
+        ],
+      ],
+      [
+        'Kelapa yang dibelah satu kali',
+        [
+          'Dalam sebagian acara, calon ayah membelah kelapa gading dengan sekali tebas. Orang menebak dari hasilnya. Kalau terbelah rata, bayinya disebut perempuan. Kalau airnya memancar atau belahannya miring, laki-laki. Tebakan ini selalu ramai, dan setelah bayi lahir hampir semua orang mengaku sudah tahu sejak awal.',
+          'Tokoh wayang pada kelapa memberi harapan yang lebih panjang. Kamajaya dan Ratih dikenang karena kesetiaannya. Panji dan Candrakirana berpisah, menyamar, lalu saling menemukan kembali. Orang tua menitipkan ketabahan itu kepada anak yang belum membuka mata.',
+          'Biarkan calon ibu menentukan batas acaranya. Kalau ia lelah pada kain keempat, tamu bisa berseru "sudah pantas" lebih cepat. Doa tidak berkurang karena tiga lembar kain tetap berada di lemari.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -243,12 +303,26 @@ return [
   [
     'title' => 'Brokohan: Selamatan Pertama Setelah Bayi Lahir',
     'description' => 'Arti brokohan dalam tradisi Jawa, waktu pelaksanaan, isi hidangan, jumlah telur menurut neptu, dan maknanya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Tangis pertama bayi disambut dengan syukur. Di Jawa, rasa syukur itu diwujudkan lewat brokohan.',
     'sections' => 
     [
+      [
+        'Kabar yang berlari dari rumah ke rumah',
+        [
+          '"Wis lair!" Sudah lahir! Seorang anak berlari mengabarkannya sepanjang gang. Pintu dapur dibuka, telur dihitung, dan seseorang mencari kelapa. Di kamar, ibu baru saja memejamkan mata setelah berjam-jam berjuang. Ayah duduk di dekatnya, belum berani menggendong terlalu lama.',
+          'Brokohan dimulai dari kegembiraan yang tidak sempat dirapikan. Tikar mungkin belum lurus dan gula merah terpaksa meminjam tetangga. Orang datang karena sebuah nyawa baru telah selamat menyeberang.',
+          [
+            'kutip' => 
+            [
+              'Anak nggawa rejekine dhewe-dhewe',
+              'Setiap anak membawa rezekinya sendiri. Ungkapan ini menguatkan orang tua, dan tetap perlu ditemani perencanaan yang bertanggung jawab.',
+            ],
+          ],
+        ],
+      ],
       [
         'Arti brokohan',
         [
@@ -400,6 +474,22 @@ return [
         ],
       ],
       [
+        'Dukun bayi dan pengetahuan di ujung jari',
+        [
+          'Sebelum bidan mudah dijumpai, dukun bayi menemani persalinan. Ia dipanggil tengah malam, berjalan membawa lampu, lalu menyuruh orang merebus air. Setelah bayi lahir, ia masih datang selama berhari-hari untuk memijat ibu dan memandikan si kecil. Keluarga menghormatinya seperti kerabat.',
+          'Pengalamannya besar, tetapi alatnya terbatas. Banyak ibu dan bayi tidak tertolong ketika terjadi perdarahan atau infeksi. Sekarang di banyak daerah dukun bayi bermitra dengan bidan. Tenaga kesehatan menangani persalinan, sedangkan dukun bayi menemani dan merawat sesuai adat.',
+          'Kerja sama itu memperlihatkan jalan yang baik. Pengetahuan baru menyelamatkan, kebiasaan lama menghangatkan.',
+        ],
+      ],
+      [
+        'Telur yang jumlahnya bercerita',
+        [
+          'Bayangkan seorang anak menemukan catatan bahwa brokohannya memakai empat belas telur. Ia bertanya kenapa bukan sepuluh. Dari situ ia mengenal Jumat Kliwon, neptu, dan cerita hujan pada malam kelahirannya. Hitungan kecil membuka ingatan keluarga.',
+          'Pada banyak kebudayaan, orang menyambut bayi dengan makanan yang dibagi. Jawa memilih telur, gula, kelapa, dan dawet karena bahan itu ada di sekitar rumah. Kemewahannya terletak pada kedatangan orang.',
+          'Catat siapa saja yang datang pada hari pertama anakmu. Nama tetangga, isi doanya, dan cuaca di luar. Kamu mungkin akan terlalu lelah untuk mengingatnya nanti, jadi mintalah seorang saudara menulisnya.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -418,12 +508,26 @@ return [
   [
     'title' => 'Menanam Ari-Ari Bayi Menurut Adat Jawa: Tata Cara dan Maknanya',
     'description' => 'Cara menanam ari-ari bayi menurut adat Jawa, perlengkapan, makna lampu, orang yang menguburkan, dan cara yang higienis.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Bagi orang Jawa, ari-ari adalah saudara yang menemani bayi selama di kandungan. Karena itu, ia dikuburkan dengan hormat.',
     'sections' => 
     [
+      [
+        'Lampu kecil di samping pintu',
+        [
+          'Malam sudah larut, tetapi sebuah lampu tetap menyala di dekat tanah. Cahayanya kuning, dilindungi kurungan ayam, dan gerimis tidak sampai memadamkannya. Orang yang lewat langsung mengerti. Di rumah itu ada bayi yang baru lahir.',
+          'Di bawah lampu tersebut terkubur ari-ari. Bagi orang luar, mungkin ia hanya sisa persalinan. Seorang ayah Jawa membawanya dengan kedua tangan, seolah sedang mengantar kerabat yang tugasnya telah selesai.',
+          [
+            'kutip' => 
+            [
+              'Sedulur papat, lima pancer',
+              'Empat saudara dan yang kelima berada di tengah. Gambaran tentang manusia yang tidak lahir sendirian.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kakang kawah, adi ari-ari',
         [
@@ -513,18 +617,61 @@ return [
           'Tradisi berikutnya adalah menjaga bayi pada [malam-malam pertamanya](/artikel/godaan-terhadap-bayi-menurut-tradisi-jawa/).',
         ],
       ],
+      [
+        'Empat saudara yang ikut datang',
+        [
+          'Dalam pandangan Jawa, bayi ditemani kakang kawah, adi ari-ari, darah, dan tali pusar. Si bayi menjadi pancer, pusatnya. Tembang Kidung Rumeksa ing Wengi yang dikaitkan dengan Sunan Kalijaga juga dikenal dalam suasana doa penjagaan malam. Orang tua menidurkan anak sambil memohon perlindungan.',
+          'Sebagian orang membaca sedulur papat sebagai pendamping gaib. Sebagian lain menafsirkannya sebagai dorongan dalam diri manusia, seperti amarah, keinginan, dan ketenangan, yang harus dikenali serta dituntun. Kedua tafsir bertemu pada satu nasihat: jangan melupakan apa yang membawamu sampai ke dunia.',
+          'Kenyataan tubuhnya pun mengagumkan. Plasenta mengantar oksigen dan makanan selama berbulan-bulan, lalu keluar setelah bayi mampu bernapas sendiri. Tidak berlebihan kalau orang ingin berterima kasih.',
+        ],
+      ],
+      [
+        'Halaman tempat orang berasal',
+        [
+          'Ada orang tua yang berkata kepada anaknya di perantauan, "Ari-arimu ditanam di sini." Kalimat itu bekerja seperti tali panjang. Sejauh apa pun anak pergi, sebidang tanah di dekat pintu tetap mengenalnya.',
+          'Bagi keluarga yang tidak punya halaman, hubungan itu bisa dibuat dengan cara lain. Tanam pohon di rumah nenek, simpan foto pintu tempat bayi pertama kali pulang, atau catat alamat lengkap rumah pertamanya. Anak membutuhkan cerita tentang asalnya, dan cerita bisa tumbuh di mana saja.',
+          'Ayah yang mengerjakan penguburan juga mendapat kesempatan berharga. Beberapa menit ia sendirian bersama tanah, lampu, dan tanggung jawab baru. Banyak laki-laki mulai merasa menjadi ayah pada saat itu.',
+        ],
+      ],
+      [
+        'Tanya jawab',
+        [
+          [
+            'tanya' => 
+            [
+              'Berapa lama lampu dinyalakan?' => 'Kebiasaan umum menyebut 35 hari atau satu selapan. Gunakan lampu listrik kecil yang aman dari air.',
+              'Apakah ari-ari harus dicuci?' => 'Menurut adat, ya. Pakai sarung tangan dan air mengalir, lalu cuci tangan dengan sabun.',
+              'Bagaimana kalau lupa memberi perlengkapannya?' => 'Tidak apa-apa. Yang utama adalah menguburkannya dengan bersih dan layak.',
+            ],
+          ],
+        ],
+      ],
     ],
   ],
   'sepasaran-dan-selapanan-bayi' => 
   [
     'title' => 'Sepasaran dan Selapanan Bayi: Beda, Waktu, dan Tata Caranya',
     'description' => 'Beda sepasaran dan selapanan bayi, cara menghitung hari ke-5 dan ke-35, hidangan, cukur rambut, dan maknanya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Keduanya selamatan untuk bayi, tetapi waktunya berbeda. Sepasaran pada hari kelima, selapanan pada hari ke-35.',
     'sections' => 
     [
+      [
+        'Bapak-bapak yang begadang untuk bayi',
+        [
+          'Kartu dibagikan, kopi dituang, dan pukul satu malam teras itu masih ramai. Di dalam rumah, bayi yang menjadi alasan acara justru tidur nyenyak. Kebiasaan begadang menemani keluarga yang baru punya bayi dikenal sebagai jagong bayi atau lek-lekan.',
+          'Beberapa orang datang setiap malam sampai sepasaran. Mereka mungkin tidak banyak membicarakan bayi. Kehadirannya memberi tahu ayah yang baru bahwa ia dikelilingi orang.',
+          [
+            'kutip' => 
+            [
+              'Saiyeg saeka kapti',
+              'Bersatu dalam satu kehendak. Semangat gotong royong yang terasa ketika tetangga ikut menemani keluarga dengan bayi baru.',
+            ],
+          ],
+        ],
+      ],
       [
         'Perbedaan utama',
         [
@@ -646,6 +793,22 @@ return [
         ],
       ],
       [
+        'Tembang di tengah malam',
+        [
+          'Di beberapa tempat, jagong bayi diisi dengan macapatan. Orang bergiliran melagukan bait-bait dari serat lama. Tembang macapat sering dijelaskan sebagai perjalanan hidup: Maskumambang untuk janin yang masih mengapung, Mijil untuk kelahiran, Kinanthi untuk masa dituntun, lalu Sinom untuk usia muda.',
+          'Bayi yang baru berumur beberapa hari tentu belum mengerti. Orang dewasa di sekelilingnya yang sedang diingatkan. Suatu hari anak ini akan dituntun, jatuh cinta, bekerja keras, menua, dan menutup perjalanan. Semua tahap itu dinyanyikan sebelum ia bisa mengangkat kepala.',
+          'Kepercayaan lama juga menyebut begadang sebagai cara menjaga bayi dari gangguan. Kisahnya ada di [godaan terhadap bayi](/artikel/godaan-terhadap-bayi-menurut-tradisi-jawa/). Menjaga bersama membuat orang tua bisa bergantian tidur, dan itu hadiah yang sangat nyata.',
+        ],
+      ],
+      [
+        'Tiga puluh lima hari yang mengubah rumah',
+        [
+          'Selapan pertama terasa aneh. Hari berjalan lambat, tetapi minggu berlalu cepat. Jam tidur berantakan, cucian menumpuk, dan setiap tangisan terdengar seperti pertanyaan yang belum ada jawabannya. Ketika selapanan tiba, orang tua sebenarnya ikut merayakan ketahanannya sendiri.',
+          'Potongan rambut bayi yang halus menandai batas kecil. Ia sudah menempuh satu putaran weton di dunia, bertemu lagi dengan hari dan pasaran kelahirannya. Neptu yang sama kembali, sedangkan wajahnya sudah berubah.',
+          'Ambil foto di tempat yang sama setiap 35 hari. Tujuh foto kemudian, kamu akan sampai pada tedak siten. Pertumbuhan yang tidak terasa dari hari ke hari akan terlihat jelas dalam deretan gambar itu.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -664,12 +827,26 @@ return [
   [
     'title' => 'Tedak Siten: Urutan Upacara Turun Tanah dan Maknanya',
     'description' => 'Urutan tedak siten atau turun tanah adat Jawa: jadah tujuh warna, tangga tebu, kurungan, benda pilihan, dan maknanya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Untuk pertama kali, kaki kecil itu menyentuh bumi. Orang Jawa merayakannya dengan tedak siten.',
     'sections' => 
     [
+      [
+        'Telapak kaki yang belum pernah menyentuh tanah',
+        [
+          'Ibunya menurunkan si kecil perlahan. Jari-jari kakinya mengerut ketika menyentuh jadah yang lengket. Ia mengangkat satu kaki, mengernyit, lalu melihat wajah orang-orang yang bersorak. Tujuh warna terbentang di depannya, dan ia belum tahu bahwa keluarganya sedang membayangkan seluruh hidupnya.',
+          'Bagi orang dewasa, turun ke tanah adalah perkara biasa. Tedak siten mengajak semua orang mengingat bahwa langkah pertama pernah terasa luar biasa.',
+          [
+            'kutip' => 
+            [
+              'Ibu bumi, bapa angkasa',
+              'Bumi adalah ibu, langit adalah bapak. Manusia berdiri di antara keduanya dan menerima kehidupan dari keduanya.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan tedak siten?',
         [
@@ -771,18 +948,61 @@ return [
           'Kalau anak belum bisa berdiri pada usia ini, tidak apa-apa. Gendong saja. Perkembangan setiap bayi berbeda, dan bidan atau dokter anak bisa membantu kalau ada yang dikhawatirkan.',
         ],
       ],
+      [
+        'Bumi sebagai ibu yang menerima',
+        [
+          'Orang Jawa dulu tidak tergesa-gesa menurunkan bayi ke tanah. Rumah berlantai tanah menyimpan kotoran, cacing, dan udara lembap. Selama berbulan-bulan bayi digendong atau dibaringkan di amben. Ketika badannya lebih kuat, barulah ia diperkenalkan kepada bumi dengan doa.',
+          'Penghormatan kepada tanah tampak dalam banyak kebiasaan. Orang mengucapkan permisi sebelum membuka lahan. Petani mengadakan sedekah bumi. Di ujung hidup, manusia kembali dibaringkan di tanah yang sama. Tedak siten terjadi di awal lingkaran itu.',
+          'Kita yang tinggal di lantai keramik mungkin jarang menyentuh tanah. Setelah upacara, biarkan anak merasakan rumput, pasir, dan air di bawah pengawasan. Ia akan belajar bahwa dunia mempunyai banyak rasa.',
+        ],
+      ],
+      [
+        'Kurungan yang kemudian dibuka',
+        [
+          'Bayi dimasukkan ke dalam kurungan ayam yang dihias bunga dan pita. Ia duduk di antara buku, uang, dan mainan. Semua orang menahan napas ketika tangannya bergerak. Kakek berharap buku, paman menyoraki bola, dan si anak sering kali memilih pita kurungannya sendiri.',
+          'Kurungan bisa dibaca sebagai batas yang diberikan masyarakat: aturan, tata krama, dan harapan keluarga. Batas melindungi anak ketika ia masih kecil. Pada akhir acara kurungan diangkat, dan bagian ini sering luput diceritakan. Orang tua yang baik tahu kapan harus membukanya.',
+          'Simpan benda yang dipilih anakmu, lalu ceritakan ketika ia besar. Kalau ia memilih alat tulis tetapi kelak menjadi juru masak, kalian akan tertawa bersama. Hidup memang jarang menuruti isi bokor.',
+        ],
+      ],
+      [
+        'Tanya jawab',
+        [
+          [
+            'tanya' => 
+            [
+              'Umur berapa tedak siten dilakukan?' => 'Pada usia tujuh lapan atau 245 hari, sekitar delapan bulan.',
+              'Apakah harus ada tujuh jadah?' => 'Menurut adat, tujuh warna. Versi sederhana dengan kain atau kertas berwarna juga banyak dipakai.',
+              'Bagaimana kalau anak menangis?' => 'Hentikan sebentar, gendong, dan lanjutkan kalau ia tenang. Kenyamanan anak lebih utama daripada urutan acara.',
+            ],
+          ],
+        ],
+      ],
     ],
   ],
   'memilih-nama-bayi-menurut-primbon' => 
   [
     'title' => 'Memilih Nama Bayi Menurut Primbon: Neptu Huruf dan Weton',
     'description' => 'Cara memilih nama bayi menurut Primbon Jawa dengan neptu weton dan aksara Jawa, lengkap dengan tabel nilai dan contoh.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Orang Jawa menyebut nama sebagai doa. Primbon menambahkan satu hal lagi, yaitu menghitung nilai aksaranya.',
     'sections' => 
     [
+      [
+        'Nama yang dipanggil dari ujung sawah',
+        [
+          '"Legimaaan! Paijooo!" Suara ibu terdengar sampai ujung sawah ketika matahari mulai turun. Dari nama itu saja, orang bisa menebak sesuatu. Legiman mungkin lahir pada pasaran Legi. Paijo sering dihubungkan dengan Pahing. Ponirah dengan Pon, Wagiman dengan Wage. Hari kelahiran disimpan di dalam panggilan.',
+          'Orang tua mereka tidak membuka daftar seribu nama. Mereka melihat kalender, menimbang doa, lalu memilih kata yang mudah diteriakkan.',
+          [
+            'kutip' => 
+            [
+              'Asma kinarya japa',
+              'Nama dijadikan doa. Setiap kali anak dipanggil, harapan orang tuanya ikut diucapkan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Rumus dasarnya',
         [
@@ -958,6 +1178,35 @@ return [
             ],
           ],
           'Nama biasanya diumumkan saat [sepasaran](/artikel/sepasaran-dan-selapanan-bayi/).',
+        ],
+      ],
+      [
+        'Nama yang berubah bersama hidup',
+        [
+          'Seorang laki-laki Jawa dulu bisa memiliki lebih dari satu nama. Nama kecil dipakai sejak bayi. Setelah menikah, ia menerima jeneng tuwa, nama tua yang menandai kedewasaannya. Abdi dalem mendapat nama baru dari keraton sesuai pekerjaannya. Hidup berubah, dan nama ikut mengakuinya.',
+          'Kebiasaan mengganti nama anak yang sakit berangkat dari pandangan serupa. Orang percaya nama yang tidak cocok membuat badan terbebani. Ada keluarga yang bahkan pura-pura membuang bayinya lalu meminta tetangga menemukannya, supaya nasib buruk kehilangan jejak. Di balik sandiwara itu terdapat orang tua yang kehabisan cara dan sangat takut kehilangan.',
+          'Kita sekarang punya dokter dan obat. Rasa takut orang tua tidak berubah banyak. Karena itu, ketika mendengar cerita ganti nama, dengarkan dulu kasih sayang di baliknya.',
+        ],
+      ],
+      [
+        'Mengucapkan nama sebagai latihan memanggil',
+        [
+          'Coba panggil calon nama dari kamar lain. Ucapkan dengan nada lembut, lalu dengan nada ketika anak hampir menyentuh kompor. Bayangkan namanya dibaca guru, dipanggil perawat, dan ditulis di undangan pernikahan. Nama akan bekerja di banyak tempat sepanjang puluhan tahun.',
+          'Hitungan neptu bisa menjadi permainan yang menyenangkan bersama kakek dan nenek. Kalau hasilnya tidak habis dibagi lima, kamu tidak perlu mengganti nama yang sudah kalian cintai. Sampaikan arti namanya, dan biarkan mereka mengucapkannya beberapa kali.',
+          'Setelah nama dipilih, tulis alasannya dalam satu halaman. Seorang remaja yang suatu hari bertanya "kenapa namaku begini?" sebenarnya sedang bertanya apakah kedatangannya pernah ditunggu. Surat itu akan menjawabnya.',
+        ],
+      ],
+      [
+        'Tanya jawab',
+        [
+          [
+            'tanya' => 
+            [
+              'Apakah nama yang tidak cocok neptunya membawa sial?' => 'Tidak ada bukti. Hitungan ini adalah tradisi yang boleh dipakai atau dilewati.',
+              'Apakah nilai aksara sama di semua Primbon?' => 'Tidak. Setiap kitab bisa memakai nilai berbeda, sehingga hasilnya juga bisa berbeda.',
+              'Kapan nama bayi diumumkan?' => 'Di Jawa sering pada sepasaran, hari kelima. Banyak keluarga Muslim memilih hari ketujuh.',
+            ],
+          ],
         ],
       ],
     ],

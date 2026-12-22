@@ -4,12 +4,26 @@ return [
   [
     'title' => 'Arti Kedutan Menurut Primbon Jawa dari Kepala sampai Kaki',
     'description' => 'Daftar arti kedutan menurut Primbon Jawa dari kepala, wajah, tangan, badan, sampai kaki, serta penjelasan medisnya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Kedutan datang tanpa permisi. Orang Jawa menyebutnya keduten dan memberi arti pada setiap tempat munculnya.',
     'sections' => 
     [
+      [
+        '"Mripatku keduten, ana apa ya?"',
+        [
+          'Pertanyaan itu biasa muncul di sela menyapu halaman. Seorang ibu berhenti, menekan ujung kelopaknya, lalu bertanya kepada tetangga di seberang pagar. Jawabannya cepat sekali datang, seolah semua orang menyimpan kamus kecil di kepala. "Kiwa apa tengen?" Kiri atau kanan?',
+          'Percakapan berlanjut ke cerita lain: kedutan minggu lalu yang ternyata disusul kiriman beras dari saudara, atau kedutan yang tidak menghasilkan apa-apa selain kantuk. Orang tertawa, pekerjaan diteruskan. Begitulah keduten hidup di tengah keseharian, lebih sering sebagai pembuka obrolan daripada ramalan yang serius.',
+          [
+            'kutip' => 
+            [
+              'Kridhaning ati ora bisa mbedhah kuthaning pesthi',
+              'Gerak hati manusia tidak mampu menembus benteng takdir. Pengingat bahwa tanda dan keinginan tetap punya batas.',
+            ],
+          ],
+        ],
+      ],
       [
         'Apa itu keduten?',
         [
@@ -139,6 +153,22 @@ return [
         ],
       ],
       [
+        'Tubuh sebagai alam kecil',
+        [
+          'Orang Jawa mengenal pandangan tentang jagad gedhe dan jagad cilik. Alam semesta adalah jagad besar, sedangkan manusia merupakan jagad kecil. Keduanya dianggap saling berhubungan. Kalau langit memberi tanda lewat awan, tubuh pun dipercaya memberi tanda lewat kedutan, debaran, atau rasa panas.',
+          'Pandangan itu membuat orang memperhatikan badannya. Mereka tahu mana pegal karena mencangkul dan mana gerakan kecil yang muncul sendiri. Tidak ada jam pintar yang menghitung detak jantung, jadi rasa menjadi alat ukurnya.',
+          'Banyak bangsa punya kebiasaan serupa. Di India dan Tiongkok, orang juga menafsirkan kedutan menurut letaknya. Manusia di mana-mana tampaknya sulit membiarkan sesuatu yang aneh lewat tanpa cerita.',
+        ],
+      ],
+      [
+        'Mengapa tafsirnya terasa sering cocok?',
+        [
+          'Coba bayangkan sepuluh kali kedutan dalam setahun. Sembilan di antaranya berlalu tanpa kejadian. Satu kali, paman datang membawa uang. Yang satu itu akan diceritakan bertahun-tahun, sementara sembilan lainnya tidak pernah disebut.',
+          'Ingatan kita memang menyukai kisah yang lengkap. Hal ini tidak membuat tradisi keduten menjadi bodoh. Kita hanya perlu tahu cara kerjanya agar tidak mengambil keputusan besar karena kelopak mata bergerak.',
+          'Pakai tafsir yang baik sebagai dorongan. Kedutan yang berarti bertemu saudara bisa menjadi alasan menelepon kakak. Kedutan yang berarti pertengkaran bisa mengingatkanmu untuk berbicara lebih pelan sore ini.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -157,12 +187,26 @@ return [
   [
     'title' => 'Arti Kedutan Mata Kanan dan Kiri, Atas dan Bawah',
     'description' => 'Arti kedutan mata kanan atas, kanan bawah, kiri atas, dan kiri bawah menurut Primbon Jawa, plus penyebab medisnya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Kedutan mata paling sering membuat orang penasaran. Letaknya hanya berbeda sedikit, tetapi artinya bisa jauh berbeda.',
     'sections' => 
     [
+      [
+        'Mata yang tidak mau diam sebelum rapat',
+        [
+          'Lima menit lagi rapat dimulai. Kamu bercermin di toilet kantor dan yakin semua orang akan melihat kelopak matamu melompat-lompat. Padahal dari jarak satu meter saja gerakan itu hampir tidak tampak. Rasanya besar bagi pemiliknya, tetapi nyaris tidak ada bagi orang lain.',
+          'Mungkin karena itulah kedutan mata terasa pribadi, seperti kabar yang hanya dikirim kepadamu. Orang zaman dulu mempunyai jawaban untuk rasa penasaran itu: tentukan letaknya, lalu cari artinya.',
+          [
+            'kutip' => 
+            [
+              'Urip iku mung sawang sinawang',
+              'Hidup hanya soal saling memandang. Apa yang tampak bahagia dari jauh belum tentu begitu di dalamnya.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tabel arti kedutan mata',
         [
@@ -266,6 +310,22 @@ return [
         ],
       ],
       [
+        'Mata dalam kepercayaan orang dulu',
+        [
+          'Mata mendapat tempat khusus dalam cerita Jawa. Orang yang matanya teduh dianggap sabar. Tatapan yang terlalu tajam bisa membuat bayi rewel, dan sebagian keluarga menyebutnya sawan. Bayi yang baru dipandangi banyak tamu kemudian menangis sering dibasuh wajahnya atau didoakan.',
+          'Di beberapa daerah, orang menempelkan sobekan kertas basah atau potongan kecil daun sirih pada kelopak yang berkedut. Anak-anak melihatnya dan bertanya sambil tertawa. Kebiasaan itu memberi beban ringan pada kulit serta memaksa pemiliknya beristirahat sejenak.',
+          'Kalau dipikirkan, inti nasihatnya masih masuk akal. Berhentilah melihat, pejamkan mata, dan beri waktu.',
+        ],
+      ],
+      [
+        'Air mata yang jatuh dari sudut yang sama',
+        [
+          'Beberapa letak mata dihubungkan dengan menangis. Orang Jawa punya kepekaan pada jenis tangis. Ada tangis karena kehilangan, tangis haru saat anak wisuda, dan tangis yang ditahan di dapur supaya tidak terlihat. Kitab tidak merinci mana yang akan datang.',
+          'Kamu bisa membaca tafsir itu sebagai pertanyaan yang lembut. Sudah berapa lama kamu menahan sesuatu? Ada orang yang baru menyadari lelahnya ketika tubuh memberi tanda lebih dulu.',
+          'Malam ini, letakkan ponsel di ruangan lain satu jam sebelum tidur. Kalau besok matamu tenang, kamu sudah mendapat jawaban yang berguna. Kalau uang benar-benar datang, anggap saja bonus untuk membeli es dawet.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -284,12 +344,26 @@ return [
   [
     'title' => 'Arti Kedutan Bibir, Pipi, Hidung, Dagu, dan Telinga',
     'description' => 'Arti kedutan bibir atas, bibir bawah, pipi, hidung, dagu, dan telinga menurut Primbon Jawa, kanan maupun kiri.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Kedutan di wajah banyak dihubungkan dengan percakapan, makanan, dan pertemuan.',
     'sections' => 
     [
+      [
+        'Bibir yang bergerak sebelum ada kata',
+        [
+          'Di meja makan, bibir atasmu berkedut dan nenek langsung melirik. "Arep mangan enak," katanya sambil menyodorkan tempe yang baru diangkat. Tafsirnya terbukti dalam tiga detik karena beliau sendiri yang mewujudkannya.',
+          'Wajah adalah bagian tubuh yang paling banyak bertemu orang. Dengan bibir kita menyapa, dengan telinga kita mendengar, dengan dahi kita menunjukkan bingung. Tidak aneh kalau artinya dalam Primbon juga berputar di sekitar pergaulan.',
+          [
+            'kutip' => 
+            [
+              'Tumbak cucukan',
+              'Sebutan bagi orang yang suka mengadu dan menyebarkan cerita. Pengingat yang cocok bagi tafsir bibir yang banyak berisi percakapan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kedutan bibir',
         [
@@ -397,6 +471,22 @@ return [
         ],
       ],
       [
+        'Meja makan, gunjingan, dan pertengkaran',
+        [
+          'Tafsir bibir memperlihatkan suasana desa dengan jelas. Orang makan bersama, lalu obrolan bergeser kepada tetangga. Mula-mula hanya kabar. Setelah itu muncul dugaan. Ketika ceritanya sampai ke telinga orang yang dibicarakan, pertengkaran pun lahir.',
+          'Orang Jawa menyebut kebiasaan membicarakan orang sebagai ngrasani. Kata dasarnya rasa. Pelakunya mungkin merasa hanya berbagi perasaan, sementara orang yang dibicarakan merasakan akibatnya. Primbon menempatkan makanan dan perselisihan pada bibir yang sama, dan penempatan itu terasa sangat jujur.',
+          'Lain kali percakapan mulai mengarah ke sana, kamu bisa mencoba satu kalimat: "Mungkin ada yang tidak kita tahu." Biasanya suasana langsung berubah.',
+        ],
+      ],
+      [
+        'Pipi, dagu, dan cara orang membaca raut',
+        [
+          'Pada zaman ketika surat jarang dikirim, orang membaca kabar dari raut muka. Utusan yang datang dengan dagu terangkat membawa berita baik. Penjual yang pipinya menegang sedang menyembunyikan harga sebenarnya. Kemampuan membaca wajah membantu orang bertahan dalam jual beli dan hubungan keluarga.',
+          'Seni itu masih kita pakai. Kamu tahu temanmu sedang sedih meskipun ia menulis "aku tidak apa-apa". Kedutan di wajah mungkin tidak membawa pesan dari luar, tetapi ekspresi orang di depanmu membawa banyak pesan yang nyata.',
+          'Jadi, setelah mencari arti kedutan di pipimu, angkat kepala sebentar. Lihat wajah orang rumah. Siapa yang hari ini tampak lebih lelah daripada biasanya?',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -415,12 +505,26 @@ return [
   [
     'title' => 'Arti Kedutan Tangan, Telapak, dan Jari Menurut Primbon',
     'description' => 'Arti kedutan telapak tangan, lengan, siku, ibu jari, telunjuk, jari manis, dan kelingking menurut Primbon Jawa.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Kedutan di tangan paling sering dihubungkan dengan uang. Memang lewat tanganlah orang bekerja.',
     'sections' => 
     [
+      [
+        'Telapak tangan pedagang pasar',
+        [
+          'Pukul lima pagi, seorang pedagang sayur menggosok telapak tangan kirinya. Berkedut. Ia tersenyum sendiri, merapikan ikatan bayam, dan menata cabai yang paling merah di depan. Ketika pembeli pertama datang, ia menyerahkan uang itu ke atas dagangan sambil berucap, "Penglaris, penglaris."',
+          'Orang pasar mengenal banyak tanda baik. Pembeli pertama jangan sampai pergi tanpa membeli. Uang pertama diusapkan ke barang. Kedutan di telapak menambah satu alasan lagi untuk memulai hari dengan semangat.',
+          [
+            'kutip' => 
+            [
+              'Ora obah, ora mamah',
+              'Tidak bergerak, tidak mengunyah. Orang perlu bekerja supaya bisa makan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kedutan telapak dan lengan',
         [
@@ -546,6 +650,21 @@ return [
         ],
       ],
       [
+        'Tangan yang menyimpan riwayat kerja',
+        [
+          'Lihat tangan orang tua di desa. Ada kapalan dari cangkul, bekas luka sabit, dan kuku yang menguning karena tanah. Tangan itu menggendong anak, memotong padi, lalu membalik lembar kitab pada malam hari. Riwayat hidup seseorang bisa dibaca di sana tanpa perlu ramalan.',
+          'Dalam budaya Jawa, tangan juga mengenal tata krama. Memberi dan menerima dilakukan dengan tangan kanan. Menunjuk orang yang lebih tua memakai ibu jari, bukan telunjuk. Anak kecil yang salah menunjuk akan ditegur pelan.',
+          'Dengan latar seperti ini, arti malu pada telunjuk kiri terasa punya hubungan. Telunjuk memang jari yang paling mudah menyinggung orang. Ibu jari, yang dipakai untuk mempersilakan, mendapat arti yang jauh lebih manis.',
+        ],
+      ],
+      [
+        'Rezeki yang dijemput dengan sepuluh jari',
+        [
+          'Kedutan bernilai uang mudah membuat orang berharap datangnya kiriman mendadak. Orang tua dulu biasanya menambahkan kalimat "nek digoleki", kalau dicari. Rezeki sudah disediakan, dan tangan tetap harus bekerja mengambilnya.',
+          'Coba lakukan satu hal dengan tanganmu setelah membaca ini. Balas pesan calon pelanggan, rapikan meja kerja, atau perbaiki barang yang bisa dijual lagi. Kedutan akan hilang dalam beberapa menit. Pekerjaan kecil yang selesai akan tetap ada sampai besok.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -564,12 +683,26 @@ return [
   [
     'title' => 'Arti Kedutan Kaki, Paha, Perut, dan Punggung',
     'description' => 'Arti kedutan kaki, betis, lutut, paha, perut, pinggang, dada, dan punggung menurut Primbon Jawa, kanan dan kiri.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Kedutan di kaki sering dibaca sebagai tanda perjalanan, sedangkan perut dihubungkan dengan rezeki.',
     'sections' => 
     [
+      [
+        'Kaki yang sudah gelisah sebelum berangkat',
+        [
+          'Tas belum dikemas, tiket belum dibeli, tetapi tulang keringmu berkedut sejak sore. "Sikilmu kepengin lunga," kata bapak dari kursinya. Kakimu ingin pergi. Seakan-akan kaki punya rencana yang belum sempat diberitahukan kepada kepala.',
+          'Tafsir kedutan kaki memang penuh perjalanan. Ada bepergian, dipanggil orang, sampai bertemu saudara. Badan bagian tengah punya urusan lain, yaitu perut yang kenyang dan hati yang dipertemukan dengan kekasih.',
+          [
+            'kutip' => 
+            [
+              'Kebat kliwat, gancang pincang',
+              'Terlalu cepat bisa terlewat, terlalu tergesa bisa pincang. Nasihat untuk melangkah dengan perhitungan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kedutan kaki',
         [
@@ -718,6 +851,28 @@ return [
         ],
       ],
       [
+        'Ketika semua perjalanan ditempuh dengan kaki',
+        [
+          'Orang dulu berjalan ke pasar beberapa pasaran sekali, membawa gula jawa atau ayam di pundak. Mereka berangkat sebelum subuh dan beristirahat di bawah pohon asam. Jarak diukur dengan cara yang akrab: sepenginangan, selama orang mengunyah sirih, atau sampai nasi matang.',
+          'Kaki menentukan apakah keluarga bisa makan. Karena itulah banyak kepercayaan menempel padanya. Orang mencuci kaki sebelum tidur, melangkah dengan kaki kanan ketika keluar rumah, dan memijatnya dengan minyak kelapa selepas panen. Kaki yang bergerak sendiri dianggap sudah tahu jalan yang akan dilaluinya.',
+        ],
+      ],
+      [
+        'Pundak, tempat orang menaruh tanggungan',
+        [
+          'Pikulan bambu meninggalkan bekas di pundak. Pada zaman orang membawa padi, air, dan dagangan dengan cara itu, pundak yang kuat berarti dapur yang tetap mengepul. Bahasa kita masih menyimpan gambarannya lewat ungkapan memikul tanggung jawab.',
+          'Primbon menghubungkan pundak kiri dengan penghormatan, sedangkan bahu kanan dengan perselisihan. Keduanya memang sering datang bersama. Orang yang dipercaya mengurus banyak hal akan dihormati, dan pada saat yang sama lebih sering berbeda pendapat dengan orang lain. Kalau pundakmu terasa berat minggu ini, coba lihat beban mana yang bisa dibagi.',
+        ],
+      ],
+      [
+        'Perut sebagai pusat rasa cukup',
+        [
+          'Orang Jawa menyebut kesabaran sebagai jembar segarane, luas lautnya. Bagian tengah tubuh dianggap menyimpan ketenangan sekaligus kecemasan, dan pengalaman kita membenarkannya: perut ikut mulas menjelang ujian.',
+          'Tafsir banyak rezeki pada perut menggambarkan cita-cita yang sederhana. Orang tidak bermimpi menjadi terkenal. Mereka ingin beras tersedia sampai panen berikutnya dan anak-anak tidur tanpa menangis karena lapar.',
+          'Kalau malam ini perutmu kenyang dan kakimu bisa diluruskan, sebagian dari doa itu sudah terpenuhi. Beri kabar kepada saudara yang lama tidak kamu kunjungi. Mungkin kakimu memang ingin diajak ke sana.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -736,12 +891,26 @@ return [
   [
     'title' => 'Arti Letak Tahi Lalat Menurut Primbon Jawa: Panduan Lengkap',
     'description' => 'Arti letak tahi lalat atau andeng-andeng menurut Primbon Jawa dari kepala sampai kaki, nama kunonya, dan catatan kesehatan.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Dalam Primbon, tahi lalat disebut andeng-andeng. Setiap letak punya nama, dan setiap nama punya gambaran watak.',
     'sections' => 
     [
+      [
+        'Titik kecil yang selalu disebut ibu',
+        [
+          '"Kalau hilang di pasar, ibu tinggal cari anak yang punya tahi lalat di dagu." Kalimat itu diucapkan sambil tertawa, tetapi kamu mengingatnya sampai dewasa. Titik kecil yang tidak pernah kamu pilih ternyata menjadi tanda pengenal pertama yang dihafal orang yang menyayangimu.',
+          'Primbon melangkah lebih jauh. Ia memberi nama pada setiap titik. Letak yang biasa saja berubah menjadi Srituwuh, Pulungsih, atau Sitaresmi, seolah tubuh manusia adalah peta dengan nama-nama desa.',
+          [
+            'kutip' => 
+            [
+              'Cuplak andheng-andheng',
+              'Awal sebuah ungkapan Jawa: tahi lalat yang tidak pada tempatnya akan disingkirkan. Dahulu dipakai untuk menyindir orang yang mengganggu ketenteraman.',
+            ],
+          ],
+        ],
+      ],
       [
         'Seni membaca andeng-andeng',
         [
@@ -892,6 +1061,22 @@ return [
         ],
       ],
       [
+        'Nama indah untuk setiap letak',
+        [
+          'Srituwuh tersusun dari kata Sri yang dekat dengan kemakmuran dan tuwuh yang berarti tumbuh. Reksamulya bisa dibaca sebagai menjaga kemuliaan. Sitaresmi mengingatkan pada keindahan bulan. Penyusun kitab memilih kata yang enak diucapkan, sehingga pembaca lebih mudah mengingat dan mungkin lebih mudah menerima dirinya.',
+          'Ilmu membaca ciri tubuh dikenal luas pada masa lalu. Orang memakainya untuk mengenali kuda, burung, bahkan calon prajurit. Dalam cerita, seorang tokoh kadang ditemukan kembali setelah bertahun-tahun lewat tanda di tubuhnya. Dewi Sinta mengenali Watugunung dari bekas luka di kepala.',
+          'Tanda tubuh berarti asal-usul. Ia membantu orang berkata, "Kamu benar-benar anakku."',
+        ],
+      ],
+      [
+        'Belajar ramah kepada kulit sendiri',
+        [
+          'Banyak remaja membenci titik di wajahnya. Mereka menutupinya dengan bedak, menghindari foto dari sisi tertentu, dan mengira semua orang memperhatikannya. Padahal orang yang menyayangi mereka sering mengingat titik itu dengan hangat.',
+          'Kalau kamu menemukan nama Primbon untuk tahi lalatmu, simpan sebagai cerita. Kalau gambarnya kurang enak dibaca, ingat bahwa penyusun kitab belum pernah bertemu denganmu. Sifatmu tumbuh dari pilihan yang kamu ulang setiap hari.',
+          'Periksalah bentuknya untuk kesehatan, lalu biarkan ia tinggal. Suatu hari mungkin ada cucu yang menekan titik itu dengan jari kecilnya dan bertanya, "Ini apa, Mbah?"',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -910,12 +1095,26 @@ return [
   [
     'title' => 'Arti Tahi Lalat di Wajah: Bibir, Hidung, Pipi, Alis, dan Dagu',
     'description' => 'Arti tahi lalat di bibir atas, bibir bawah, hidung, pipi, mata, alis, dahi, dagu, dan telinga menurut Primbon Jawa.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Tahi lalat di wajah mudah dilihat orang. Karena itu, artinya paling sering ditanyakan.',
     'sections' => 
     [
+      [
+        'Foto lama dan titik di atas bibir',
+        [
+          'Dalam foto pernikahan hitam putih, nenek tersenyum tipis. Tahi lalat di atas bibirnya terlihat jelas meskipun kertasnya sudah bergaris. Kakek konon jatuh cinta kepada senyum itu di sebuah pasar malam. Puluhan tahun kemudian, cicitnya lahir dengan titik di tempat yang hampir sama, dan seluruh keluarga berseru seperti mendapat kabar dari masa lalu.',
+          'Wajah menyimpan warisan. Karena mudah terlihat, tahi lalat di sana juga paling sering ditebak artinya oleh orang yang baru dikenal.',
+          [
+            'kutip' => 
+            [
+              'Tak kenal maka tak sayang',
+              'Peribahasa Indonesia yang mengingatkan bahwa rupa hanya perkenalan pertama.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tabel tahi lalat di wajah',
         [
@@ -1038,6 +1237,22 @@ return [
         ],
       ],
       [
+        'Kecantikan menurut mata orang dulu',
+        [
+          'Tembang dan cerita Jawa menggambarkan orang cantik dengan perumpamaan alam. Alisnya nanggal sepisan, seperti bulan tanggal satu. Dagunya nyawang madu, bentuknya mengingatkan pada sarang lebah yang menggantung. Pipinya nduren sajuring, seperti sebagian buah durian. Orang modern bisa tersenyum membacanya, tetapi perhatian mereka kepada bentuk sangat teliti.',
+          'Dalam paes pengantin Yogyakarta, dahi dihiasi lengkungan hitam bertepi emas. Setiap lekuk punya nama dan makna. Perias bekerja dengan tangan tenang karena sedikit goyangan mengubah wajah pengantin. Titik dan garis kecil diperlakukan sebagai bahasa.',
+          'Tahi lalat menjadi hiasan yang ditulis alam sendiri. Tidak ada perias yang bisa mengulangnya persis sama.',
+        ],
+      ],
+      [
+        'Menilai orang dari titiknya',
+        [
+          'Orang dengan tahi lalat di bibir sering digoda cerewet. Sekali dua kali terasa lucu. Kalau diulang bertahun-tahun, ia bisa mulai ragu untuk berbicara. Candaan tentang tubuh memang perlu melihat wajah orang yang menerimanya.',
+          'Primbon malah memberi arti baik pada letak tersebut. Kamu bisa memakai tafsir itu untuk membalas godaan dengan ringan: "Menurut kitab, ini tanda pandai cari rezeki."',
+          'Ketika berhadapan dengan orang baru, beri kesempatan bibirnya berbicara sebelum kamu menilai titik di atasnya. Dengarkan apakah ia menepati janji, bagaimana ia menyebut orang yang tidak hadir, dan cara ia meminta maaf. Watak lebih banyak terbaca di sana.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -1056,12 +1271,26 @@ return [
   [
     'title' => 'Arti Tahi Lalat di Tangan, Leher, Dada, dan Punggung',
     'description' => 'Arti tahi lalat di telapak tangan, jari, lengan, leher, pundak, dada, perut, dan punggung menurut Primbon Jawa.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Tahi lalat di tangan banyak dihubungkan dengan cara seseorang bekerja dan mengatur harta.',
     'sections' => 
     [
+      [
+        'Yang hanya diketahui orang terdekat',
+        [
+          'Ada tahi lalat yang dilihat semua orang, dan ada yang hanya diketahui segelintir orang. Titik di punggung, misalnya, sering ditemukan pertama kali oleh ibu saat memandikan, oleh tukang pijat, atau oleh pasangan. Kamu sendiri mungkin baru mengetahuinya dari foto liburan.',
+          'Primbon menghubungkan punggung dengan kemampuan menjaga rahasia. Titik yang tersembunyi dipakai untuk menggambarkan orang yang pandai menyimpan. Ada rasa jenaka sekaligus cermat dalam hubungan itu.',
+          [
+            'kutip' => 
+            [
+              'Dudu sanak dudu kadang, yen mati melu kelangan',
+              'Bukan saudara, tetapi ikut kehilangan ketika ia tiada. Tentang orang dekat yang mengenal kita melebihi kerabat.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tahi lalat di tangan',
         [
@@ -1192,6 +1421,21 @@ return [
         ],
       ],
       [
+        'Tangan yang boros dan tangan yang menyimpan',
+        [
+          'Dua titik yang berdekatan bisa punya arti yang jauh berbeda. Punggung tangan menggenggam erat harta, pergelangan membiarkannya mengalir. Orang tua dulu mungkin memakai tafsir ini untuk menasihati anak yang baru menerima upah pertama. Lebih mudah menerima nasihat dari sebuah titik daripada dari omelan.',
+          'Kita bisa membayangkan percakapannya. "Tanganmu ini Brasta, Le. Kalau dapat uang, titipkan separuh ke ibumu." Anak itu menggerutu, lalu menurut. Beberapa tahun kemudian ia membeli kambing dari simpanan tersebut dan percaya bahwa Primbon benar.',
+          'Siapa yang sebenarnya bekerja di sana? Nasihat ibu, kebiasaan menabung, dan seorang anak yang mau mendengarkan.',
+        ],
+      ],
+      [
+        'Pundak yang memikul',
+        [
+          'Orang Jawa menyukai kata mikul. Petani memikul gabah dengan bambu, anak memikul nama baik orang tua, pemimpin memikul tanggung jawab. Pundak kanan dalam daftar tahi lalat dihubungkan dengan orang yang memikirkan rencananya lebih dulu. Seorang pemikul memang harus menghitung keseimbangan sebelum mengangkat beban.',
+          'Kamu mungkin memikul sesuatu yang tidak terlihat orang: biaya sekolah adik, rahasia keluarga, atau pekerjaan yang ditinggalkan rekan. Pindahkan bebannya sesekali. Pemikul yang berpengalaman pun menukar pundak kanan dan kiri di tengah jalan, lalu berhenti untuk minum.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -1210,12 +1454,26 @@ return [
   [
     'title' => 'Arti Tahi Lalat di Kaki dan Tanda Lahir (Toh) Menurut Primbon',
     'description' => 'Arti tahi lalat di telapak kaki, betis, lutut, tumit, dan jari kaki serta makna toh atau tanda lahir dalam Primbon Jawa.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Tahi lalat di telapak kaki sering disebut pertanda suka merantau. Kitab Primbon punya cerita yang sedikit berbeda.',
     'sections' => 
     [
+      [
+        '"Pantes ora betah ning omah"',
+        [
+          'Pantas tidak betah di rumah. Begitu komentar bibi ketika melihat tahi lalat di telapak kakimu. Kamu yang baru pulang setelah tiga tahun merantau hanya bisa tertawa. Lucu juga membayangkan bahwa semua tiket bus, kamar kontrakan, dan nasi bungkus itu sudah ditulis di telapak kaki sejak lahir.',
+          'Kitab ternyata tidak menulis demikian. Meski begitu, kepercayaan tentang kaki dan perantauan bertahan kuat, karena ia menghibur orang yang ditinggalkan.',
+          [
+            'kutip' => 
+            [
+              'Setinggi-tinggi bangau terbang, surutnya ke kubangan juga',
+              'Peribahasa Indonesia tentang perantau yang akhirnya kembali ke tempat asal.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tabel tahi lalat di kaki',
         [
@@ -1340,6 +1598,22 @@ return [
         ],
       ],
       [
+        'Toh sebagai tanda yang dikenang',
+        [
+          'Dalam cerita rakyat, tanda lahir sering membuka rahasia. Seorang pangeran yang dibesarkan petani dikenali karena bercak di lengannya. Anak yang terpisah saat perang kembali kepada ibunya lewat tanda di kaki. Pendengar menahan napas pada bagian itu karena semua orang tahu rasanya ingin ditemukan.',
+          'Kepercayaan lain lebih berat. Tanda lahir dihubungkan dengan gerhana, dengan ibu yang memegang perutnya ketika kaget, atau dengan keinginan makan yang tidak terpenuhi. Banyak ibu kemudian memikul rasa bersalah yang tidak perlu. Kalau kamu seorang ibu yang pernah mendengar komentar seperti itu, kamu boleh meletakkannya sekarang.',
+          'Tanda lahir terbentuk tanpa meminta izin siapa pun. Anakmu tidak perlu belajar malu dari orang dewasa di sekitarnya.',
+        ],
+      ],
+      [
+        'Jejak kaki yang pulang',
+        [
+          'Merantau dalam budaya Jawa berisi dua gerakan: pergi mencari penghidupan, lalu pulang membawa kabar. Orang tua melepas anaknya dengan bekal nasi dan doa, kemudian menghitung hari sampai Lebaran. Kaki yang jauh tetap terikat pada halaman tertentu.',
+          'Tahi lalat Ancala di lutut menggambarkan orang yang tahan menderita. Sifat itu tidak dimiliki letak tertentu. Ia tumbuh ketika seseorang berjalan pulang dalam hujan karena ongkosnya dikirim ke rumah.',
+          'Malam ini, bersihkan kakimu sebelum tidur. Periksa kulitnya, lalu pijat sebentar. Kaki itu sudah membawamu melewati banyak tempat, dan jarang sekali mendapat ucapan terima kasih.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -1358,12 +1632,26 @@ return [
   [
     'title' => 'Arti Telinga Berdenging Kanan dan Kiri Berdasarkan Jam',
     'description' => 'Arti telinga berdenging kanan dan kiri menurut Primbon Jawa berdasarkan jam pagi, siang, sore, dan malam.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Dalam Primbon, denging di telinga dibaca dari dua hal: sisi telinga dan jam kejadiannya.',
     'sections' => 
     [
+      [
+        'Nging, lalu semua orang diam',
+        [
+          'Obrolan di teras berhenti karena seseorang mengangkat tangan. "Sik, kupingku ngiiing." Sebentar, telingaku berdenging. Orang di sekitarnya otomatis melihat jam. Kiri atau kanan? Pukul berapa? Ada yang menebak seseorang sedang membicarakannya, ada pula yang menyuruhnya menggigit kerah baju supaya si penggunjing menggigit lidahnya sendiri.',
+          'Bunyinya sudah hilang sebelum mereka selesai berdebat. Yang tersisa adalah tawa dan daftar nama orang yang mungkin sedang rindu.',
+          [
+            'kutip' => 
+            [
+              'Ana catur mungkur',
+              'Ada pergunjingan, berpalinglah. Sikap yang berguna ketika kabar burung sampai ke telinga.',
+            ],
+          ],
+        ],
+      ],
       [
         'Telinga berdenging pagi sampai siang',
         [
@@ -1569,18 +1857,55 @@ return [
           'Pendengaran yang hilang tiba-tiba adalah keadaan darurat. Segera periksa pada hari yang sama.',
         ],
       ],
+      [
+        'Mengapa jamnya begitu rinci?',
+        [
+          'Tabel telinga berdenging membagi satu hari menjadi 24 bagian. Bayangkan penyusunnya mencatat arti untuk pukul dua pagi maupun pukul empat sore. Di masa sebelum jam dinding dimiliki semua rumah, orang menandai waktu lewat ayam berkokok, azan, posisi bayangan, atau suara kentongan peronda.',
+          'Rincian seperti itu membuat orang merasa tidak ada waktu yang sepenuhnya kosong. Malam punya pesan, begitu juga siang. Mereka hidup di dunia yang seolah terus berbicara, dan telinga menjadi salah satu tempat pesan itu masuk.',
+          'Sebagian besar isi pesannya sangat manusiawi. Tamu datang, saudara menempuh perjalanan, seseorang mengajak makan. Orang dulu menunggu orang lain, sama seperti kita menunggu titik tiga bergerak di layar percakapan.',
+        ],
+      ],
+      [
+        'Titik rindu di telinga',
+        [
+          'Cerita tentang telinga yang berbunyi karena seseorang mengingat kita terasa manis bagi keluarga yang berjauhan. Dulu seorang anak pergi merantau, dan suratnya baru tiba berminggu-minggu kemudian. Ibu di rumah tidak tahu apakah anaknya sehat. Denging sebentar saat mencuci beras bisa ia terima sebagai kabar.',
+          'Tentu bunyi itu tidak membuktikan apa pun. Namun, kita bisa memahami mengapa ia ingin mempercayainya. Kalau telingamu berdenging dan satu nama langsung muncul di kepala, barangkali kamulah yang sedang rindu. Telepon saja orangnya.',
+        ],
+      ],
+      [
+        'Belajar mendengar yang penting',
+        [
+          'Senja, saat kedua telinga sama-sama berarti untung, adalah waktu orang kembali ke rumah. Lampu dinyalakan, anak dipanggil masuk, dan nasi mulai ditanak. Keuntungan terbesar pada jam itu mungkin memang bisa duduk bersama keluarga.',
+          'Dunia sekarang jauh lebih bising. Musik keras lewat penyuara telinga, mesin, dan kendaraan membuat pendengaran cepat lelah. Turunkan volumenya, lalu beri jeda sunyi setiap hari.',
+          'Dalam kesunyian itu kamu bisa mendengar suara lain yang sering tertutup: pintu kamar adik yang ditutup lebih keras daripada biasanya, atau ayah yang batuk sejak kemarin. Tanda seperti ini pantas ditanggapi hari ini juga.',
+        ],
+      ],
     ],
   ],
   'arti-telinga-dan-wajah-panas' => 
   [
     'title' => 'Arti Telinga Panas dan Muka Panas Menurut Primbon Jawa',
     'description' => 'Arti telinga panas sebelah kanan dan kiri serta muka terasa panas menurut Primbon Jawa, lengkap berdasarkan jam.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Telinga tiba-tiba panas, padahal tidak sedang marah. Orang Jawa biasanya langsung bertanya: jam berapa tadi?',
     'sections' => 
     [
+      [
+        'Daun telinga yang tiba-tiba memerah',
+        [
+          'Kamu sedang melipat baju. Tidak ada yang marah, cuaca juga biasa. Tiba-tiba telinga kananmu terasa panas seperti baru dijewer. Kata pertama yang muncul di kepala: siapa yang sedang membicarakan aku?',
+          'Pikiran itu diam-diam menyenangkan sekaligus mengganggu. Menyenangkan karena berarti seseorang mengingat kita, mengganggu karena isinya belum tentu baik. Primbon menampung kedua perasaan tersebut lewat tabel jam.',
+          [
+            'kutip' => 
+            [
+              'Sapa nandur bakal ngundhuh',
+              'Siapa menanam akan memetik. Orang yang gemar menyebarkan cerita buruk pada akhirnya menerima akibatnya.',
+            ],
+          ],
+        ],
+      ],
       [
         'Arti telinga panas',
         [
@@ -1732,18 +2057,55 @@ return [
           'Yang berdenging punya tabel sendiri. Baca [arti telinga berdenging](/artikel/arti-telinga-berdenging/) untuk melihat artinya selama 24 jam.',
         ],
       ],
+      [
+        'Gunjingan di pancuran dan di layar',
+        [
+          'Dahulu kabar berpindah di pancuran, di warung, dan di bawah pohon tempat ibu-ibu mencari kutu. Satu cerita bisa kembali kepada pemiliknya sebelum sore, lengkap dengan tambahan yang tidak pernah terjadi. Orang yang namanya disebut mungkin merasa telinganya panas karena sikap tetangga mulai berubah.',
+          'Kini pancurannya bernama grup percakapan. Kecepatannya berlipat, dan bukti ucapannya tersimpan. Rasanya tetap sama: wajah menghangat, jantung sedikit cepat, lalu muncul keinginan untuk mencari tahu siapa yang memulai.',
+          'Pertanyaan yang lebih menolong adalah apakah kabar itu merugikanmu secara nyata. Kalau ya, jelaskan kepada orang yang perlu tahu. Kalau tidak, biarkan kabar itu kehabisan tenaga.',
+        ],
+      ],
+      [
+        'Mengapa pukulnya ikut ditanyakan?',
+        [
+          'Orang tua yang mendengar keluhan telinga panas biasanya bertanya tentang waktu lebih dulu. Bagi mereka, kejadian yang sama bisa membawa kabar berbeda pada pagi dan malam hari. Cara berpikir ini juga dipakai ketika memilih hari hajatan atau membaca mimpi.',
+          'Pertanyaan tentang jam punya manfaat lain. Orang yang tadinya kesal harus berhenti sebentar dan mengingat. Apa yang sedang kulakukan tadi? Dengan siapa aku berbicara? Sering kali kemarahannya sudah turun sebelum tabelnya selesai dibaca.',
+        ],
+      ],
+      [
+        'Muka panas dan rasa malu',
+        [
+          'Orang Jawa punya banyak kata untuk rasa malu. Ada isin, ada wirang yang jauh lebih berat, ada pekewuh yang bercampur rasa sungkan. Wajah yang memanas menjadi tanda bahwa seseorang masih peduli pada pandangan orang lain dan pada nilai yang dipegangnya.',
+          'Rasa malu bisa mendidik. Ia membuat kita mengembalikan barang pinjaman dan meminta maaf. Namun, malu yang terlalu besar membuat orang berhenti mencoba.',
+          'Kalau mukamu panas karena teringat kesalahan bertahun-tahun lalu, kemungkinan besar hanya kamu yang masih mengingatnya. Basuh wajah dengan air dingin, tarik napas, lalu lanjutkan melipat baju. Orang yang kamu kira sedang menggunjingkanmu mungkin sedang memikirkan cuciannya sendiri.',
+        ],
+      ],
     ],
   ],
   'arti-bersin-menurut-primbon' => 
   [
     'title' => 'Arti Bersin Menurut Jam dalam Primbon Jawa',
     'description' => 'Arti bersin pagi, siang, sore, dan malam menurut Primbon Jawa, mitos bersin di berbagai budaya, dan sisi kesehatannya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Bersin sekali dianggap biasa. Bersin tanpa sebab pada jam tertentu punya cerita sendiri dalam Primbon.',
     'sections' => 
     [
+      [
+        'Hacing, lalu sapaan dari dapur',
+        [
+          'Kamu bersin keras di ruang tamu. Dari dapur terdengar jawaban, "Waras, waras." Sehat, sehat. Orang yang mengucapkannya bahkan tidak melihatmu, tetapi doanya keluar begitu saja seperti pintu yang otomatis terbuka.',
+          'Kebiasaan mendoakan orang bersin ada di mana-mana. Barangkali karena bersin memperlihatkan betapa sedikitnya kendali kita atas tubuh. Selama satu detik, orang yang sedang marah, berpidato, atau melamun sama-sama tidak berdaya.',
+          [
+            'kutip' => 
+            [
+              'Bagas waras',
+              'Sehat dan kuat. Doa pendek yang sering diucapkan orang Jawa untuk orang lain.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tabel arti bersin',
         [
@@ -1845,6 +2207,21 @@ return [
         ],
       ],
       [
+        'Napas, sukma, dan ketakutan zaman dulu',
+        [
+          'Banyak masyarakat lama menghubungkan napas dengan jiwa. Bersin yang mengeluarkan udara begitu keras membuat orang membayangkan sesuatu ikut terlempar keluar. Ucapan doa menjadi cara memanggilnya kembali. Di Eropa, cerita tentang wabah turut melekat pada kebiasaan mengucapkan berkat setelah seseorang bersin.',
+          'Orang Jawa menambahkan jam ke dalam ceritanya. Bersin pagi, siang, dan malam membawa pesan yang berlainan. Karena datangnya tidak bisa direncanakan, bersin cocok dianggap sebagai isyarat dari luar kemauan manusia.',
+          'Lucunya, sebagian pesannya sangat duniawi. Ada undangan makan besar, ada lamaran, dan ada tamu yang bicaranya kurang berguna. Penyusun kitab tampaknya mengenal betul jenis-jenis tamu yang datang ke rumahnya.',
+        ],
+      ],
+      [
+        'Menyiapkan rumah untuk orang yang belum datang',
+        [
+          'Tanda tentang tamu membuat orang segera menyapu dan menjerang air. Kalau tamunya benar datang, tuan rumah sudah siap. Kalau tidak, rumah sudah bersih dan teh tetap bisa diminum sendiri. Kepercayaan seperti ini hampir tidak pernah membuat orang rugi.',
+          'Kita bisa memakai ulang kebiasaan itu. Setelah bersin yang tidak jelas sebabnya, buka jendela, bersihkan debu di atas lemari, lalu kirim pesan kepada teman lama: "Kapan main ke rumah?" Debunya kemungkinan memang penyebab bersinmu, dan temanmu kemungkinan memang sedang menunggu diajak.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -1863,12 +2240,26 @@ return [
   [
     'title' => 'Arti Hati Berdebar Tiba-tiba Menurut Primbon Jawa',
     'description' => 'Arti hati berdebar tanpa sebab menurut Primbon Jawa berdasarkan jam siang dan malam, serta kapan harus memeriksakan jantung.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Tidak ada yang menakutkan, tetapi dada berdebar. Primbon mencatat arti debaran itu dari jam ke jam.',
     'sections' => 
     [
+      [
+        'Malam yang terlalu sepi untuk sebuah debaran',
+        [
+          'Kipas angin berputar, orang rumah sudah tidur, dan tidak ada yang terjadi. Lalu dadamu berdebar. Kamu meletakkan tangan di sana, menghitung tanpa sengaja, dan tiba-tiba semua orang yang kamu sayangi melintas di pikiran. Apakah ibu baik-baik saja? Apakah kakak sudah sampai?',
+          'Orang Jawa menyebut rasa ini tratapan atau ndredheg. Sejak dulu, debaran tanpa sebab membuat orang teringat kepada seseorang yang jauh.',
+          [
+            'kutip' => 
+            [
+              'Rasa sejati',
+              'Rasa yang paling dalam. Bagi orang Jawa, mengolah rasa berarti belajar membedakan bisikan yang jernih dari kecemasan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tabel arti hati berdebar',
         [
@@ -1994,6 +2385,22 @@ return [
         'Cara menghitung denyut nadi',
         [
           'Letakkan dua jari di pergelangan tangan bagian dalam. Hitung denyut selama 30 detik, lalu kalikan dua. Denyut orang dewasa saat istirahat umumnya 60 sampai 100 kali per menit. Catat juga apakah iramanya teratur.',
+        ],
+      ],
+      [
+        'Kontak batin antara ibu dan anak',
+        [
+          'Kisahnya hampir selalu mirip. Seorang ibu di desa menjatuhkan gelas, dadanya berdebar, dan esoknya datang kabar bahwa anaknya jatuh dari motor. Cerita itu diulang di banyak keluarga sebagai bukti ikatan batin. Mendengarnya, orang merinding.',
+          'Kita jarang menceritakan gelas yang pecah tanpa disusul kabar apa pun, sehingga sulit memakai kisah tersebut sebagai bukti. Meski demikian, cinta di dalamnya nyata. Ibu yang memikirkan anaknya setiap hari tentu akan menghubungkan setiap getaran dengan nama anak itu.',
+          'Hubungi saja orangnya. "Cuma ingin dengar suara" adalah alasan yang cukup. Entah firasatmu benar atau tidak, malam itu dua orang akan tidur lebih tenang.',
+        ],
+      ],
+      [
+        'Mengolah rasa sebelum mengambil keputusan',
+        [
+          'Laku kejawen memberi banyak perhatian pada hening. Orang duduk, menurunkan napas, lalu mengamati apa yang bergerak di batin. Tujuannya mengenali rasa sebelum menurutinya. Marah bisa menyamar sebagai kebenaran, takut bisa menyamar sebagai firasat.',
+          'Latihannya bisa dilakukan siapa saja. Ketika debaran datang, sebutkan tiga benda yang kamu lihat dan dua suara yang kamu dengar. Perhatianmu kembali ke ruangan. Setelah itu tanyakan apakah ada bahaya yang nyata saat ini.',
+          'Kalau tubuh memberi tanda yang berat, cari pertolongan medis tanpa menunggu ketenangan batin. Kalau hanya gelisah, tuliskan satu hal yang membebanimu. Debaran yang diberi nama biasanya tidak lagi terdengar sekeras tadi.',
         ],
       ],
       [

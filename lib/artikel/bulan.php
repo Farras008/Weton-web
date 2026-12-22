@@ -4,12 +4,26 @@ return [
   [
     'title' => '12 Bulan Jawa: Urutan, Umur, Watak, dan Tradisinya',
     'description' => 'Urutan 12 bulan Jawa dari Sura sampai Besar, padanannya dengan bulan Hijriah, neptu, serta tradisi pada setiap bulan.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Tahun Jawa punya dua belas bulan. Namanya dekat dengan bulan Hijriah, tetapi kisah dan tradisinya tumbuh di tanah Jawa.',
     'sections' => 
     [
+      [
+        'Anak-anak di bawah terang bulan',
+        [
+          '"Yo pra kanca dolanan ing njaba, padhang mbulan padhange kaya rina." Ayo teman-teman, bermain di luar, terang bulan seperti siang. Lagu ini pernah terdengar di halaman desa setiap kali bulan bulat penuh. Tikar digelar, orang tua mengobrol, dan anak-anak berlarian sampai kaus mereka basah.',
+          'Listrik belum sampai, jadi bulan benar-benar menentukan malam orang. Malam gelap dipakai beristirahat. Malam terang dipakai berkumpul. Dari hidup yang begitu dekat dengan langit, hitungan bulan Jawa mudah dimengerti: tanggal muda dimulai dari sabit tipis, tanggal lima belas jatuh sekitar purnama, lalu cahaya berkurang lagi.',
+          [
+            'kutip' => 
+            [
+              'Ngelmu iku kalakone kanthi laku',
+              'Ilmu diperoleh dengan menjalaninya. Kalimat dari Serat Wedhatama ini menggambarkan cara orang Jawa mengisi bulan-bulannya.',
+            ],
+          ],
+        ],
+      ],
       [
         'Bulan Jawa saat ini',
         [
@@ -147,6 +161,22 @@ return [
         ],
       ],
       [
+        'Jalan tengah Sultan Agung',
+        [
+          'Mataram pada masa Sultan Agung dihuni orang dengan kebiasaan yang beragam. Kalangan istana memakai kalender Saka yang sudah berusia berabad-abad. Para santri memakai hitungan Hijriah untuk puasa dan hari raya. Dua kalender berarti dua jadwal, dan keduanya sama-sama dianggap penting.',
+          'Sang raja memilih mempertemukan keduanya. Angka tahun Saka diteruskan supaya orang tidak merasa terputus dari leluhurnya. Umur bulan mengikuti peredaran bulan supaya hari besar Islam bisa dirayakan bersama. Orang Jawa sering melihat kebijakan ini sebagai contoh cara mendamaikan perbedaan tanpa memaksa salah satu pihak menghilang.',
+          'Pilihan itu masih terasa sampai sekarang. Dalam satu selamatan, orang bisa mendengar doa berbahasa Arab, salam berbahasa Jawa, dan hidangan yang umurnya mungkin lebih tua daripada keduanya.',
+        ],
+      ],
+      [
+        'Setahun sebagai perjalanan batin',
+        [
+          'Kalau dua belas bulan dibaca berurutan, terlihat seperti satu cerita. Sura mengajak orang menahan diri. Mulud merayakan kelahiran seorang teladan. Ruwah menengok makam dan mengingat asal. Pasa membersihkan, Sawal memaafkan, dan Besar menutup tahun dengan berbagi daging serta menggelar hajat.',
+          'Setiap bagian punya makanan yang ditunggu. Ada bubur di bulan Sura, apem di bulan Sapar dan Ruwah, lalu ketupat di bulan Sawal. Anak kecil mungkin belum paham hitungan kalender, tetapi ia tahu tahun sedang bergerak karena aroma dapur neneknya berubah.',
+          'Cobalah menandai satu bulan saja tahun ini. Pilih satu tradisi keluarga, tanyakan asal-usulnya kepada orang yang paling tua di rumah, lalu lakukan bersama.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -165,12 +195,26 @@ return [
   [
     'title' => 'Bulan Sura: Makna 1 Sura, Pantangan, dan Tradisinya',
     'description' => 'Arti bulan Sura dalam kalender Jawa: jadwal 1 Sura, malam satu Sura, alasan orang tidak menikah, dan watak kelahirannya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Bagi banyak orang Jawa, Sura bukan bulan untuk pesta. Inilah waktu untuk menengok ke dalam diri.',
     'sections' => 
     [
+      [
+        'Ribuan orang berjalan tanpa suara',
+        [
+          'Menjelang tengah malam, ribuan orang berkumpul di sekitar benteng Keraton Yogyakarta. Tidak ada pengeras suara dan tidak ada tawa. Mereka berjalan pelan, sebagian tanpa alas kaki, mengitari tembok tua sambil mengunci mulut. Yang terdengar hanya langkah dan sesekali isak yang ditahan.',
+          'Orang yang baru pertama kali menyaksikannya sering bertanya, apa yang mereka cari? Setiap pejalan membawa jawabannya sendiri. Ada yang memohon kesembuhan ibunya, ada yang menyesali tahun kemarin, dan ada yang hanya ingin diam setelah berbulan-bulan hidup di tengah keributan.',
+          [
+            'kutip' => 
+            [
+              'Mulat sarira hangrasa wani',
+              'Berani melihat diri sendiri. Pesan untuk memeriksa kesalahan pribadi sebelum menunjuk kesalahan orang lain.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Sura?',
         [
@@ -232,6 +276,22 @@ return [
         ],
       ],
       [
+        'Kerbau putih di malam kirab',
+        [
+          'Di Surakarta, malam satu Sura punya tokoh yang ditunggu: kerbau albino keturunan Kyai Slamet. Hewan itu berjalan di depan kirab pusaka keraton, dan orang-orang memberinya jalan. Dahulu, sebagian warga bahkan berebut kotorannya karena dipercaya membawa kesuburan bagi sawah.',
+          'Bagi pengunjung masa kini, kebiasaan itu mungkin mengherankan. Coba lihat dari mata petani. Kerbau membantu membajak, sedangkan kotorannya menyuburkan tanah. Ketika hewan yang begitu berjasa juga terhubung dengan keraton, penghormatan kepadanya berlipat.',
+          'Pusaka yang dikirab pun lebih dari sekadar senjata. Benda itu mewakili ingatan tentang leluhur, peperangan, dan janji yang pernah dibuat sebuah kerajaan.',
+        ],
+      ],
+      [
+        'Bubur, sepi, dan kisah duka',
+        [
+          'Bulan Sura berpadanan dengan Muharam. Pada tanggal 10, umat Islam mengenal hari Asyura. Banyak keluarga Jawa membuat bubur suran, bubur gurih dengan lauk kacang dan irisan telur, lalu mengantarnya kepada tetangga. Sebagian kalangan mengingat wafatnya Husain, cucu Nabi, di Karbala pada hari yang sama.',
+          'Di pewayangan dan cerita rakyat, malam Sura sering dijadikan waktu bagi makhluk halus berkeliaran. Kisah seperti itu membuat anak-anak masuk rumah lebih cepat. Bagi orang dewasa, kesunyian memberi kesempatan mendengar isi kepala sendiri, dan itu kadang lebih menakutkan daripada cerita hantu.',
+          'Orang yang lahir pada bulan ini kerap mendapat komentar "wah, lahir Sura". Jangan biarkan nada komentar itu menetap. Bulan prihatin juga berarti bulan yang penuh doa. Seorang bayi yang datang ketika banyak orang sedang berdoa punya alasan untuk disambut dengan gembira.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -250,12 +310,26 @@ return [
   [
     'title' => 'Bulan Sapar: Saparan, Rebo Wekasan, dan Watak Kelahiran',
     'description' => 'Mengenal bulan Sapar dalam kalender Jawa: tradisi Saparan, Rebo Wekasan, hari baik, jadwal, dan watak kelahirannya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Setelah heningnya Sura, bulan Sapar datang dengan kirab, apem, dan doa tolak bala.',
     'sections' => 
     [
+      [
+        'Hujan apem di Jatinom',
+        [
+          'Dari atas panggung, apem dilempar ke lautan manusia. Tangan-tangan terangkat, payung dibalik untuk menampung, dan orang yang mendapat satu potong tersenyum seperti memenangkan hadiah besar. Padahal harganya tidak seberapa. Yang dicari adalah berkahnya, dan ceritanya ketika pulang nanti.',
+          'Pemandangan ini terjadi di Jatinom, Klaten, pada bulan Sapar. Setelah kesunyian Sura, orang seperti diizinkan bersuara lagi.',
+          [
+            'kutip' => 
+            [
+              'Sluman slumun slamet',
+              'Semoga berjalan dengan selamat meskipun penuh rintangan. Ungkapan ringan yang sering diucapkan orang Jawa sebagai doa.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Sapar?',
         [
@@ -314,6 +388,21 @@ return [
         ],
       ],
       [
+        'Ki Ageng Gribig dan apem yang masih hangat',
+        [
+          'Tradisi Yaqowiyu dihubungkan dengan Ki Ageng Gribig, penyebar Islam di Jatinom. Menurut cerita setempat, sepulang dari Tanah Suci ia membawa oleh-oleh berupa kue yang masih hangat. Jumlahnya tidak cukup untuk semua orang. Sang istri lalu membuat kue serupa supaya semua warga kebagian.',
+          'Nama Yaqowiyu diambil dari potongan doa, ya qawiyyu, yang berarti wahai Yang Mahakuat. Kue yang kurang jumlahnya berubah menjadi alasan memasak lebih banyak. Kisah itu bertahan karena orang mudah membayangkan keadaan serupa di rumahnya sendiri: tamu lebih banyak daripada makanan, lalu seseorang bangkit dan menyalakan tungku lagi.',
+        ],
+      ],
+      [
+        'Bekakak dan ingatan tentang gunung yang runtuh',
+        [
+          'Di Gamping, Saparan punya wajah berbeda. Sepasang boneka pengantin dari tepung ketan dan juruh merah diarak, kemudian disembelih secara simbolis. Tradisi setempat mengaitkannya dengan Ki Wirasuta, abdi Sultan Hamengkubuwana I yang tinggal di sekitar Gunung Gamping dan hilang ketika gunung kapur itu runtuh.',
+          'Para penambang kapur hidup dengan risiko yang sama setiap hari. Upacara tersebut menjadi permohonan agar tidak ada lagi korban. Boneka menggantikan manusia. Di dalam bentuk yang terlihat ganjil itu tersimpan rasa takut yang nyata, sekaligus cara sebuah kampung mengingat orang yang tidak pulang.',
+          'Kalau kamu menghadiri Saparan, tanyakan kisahnya kepada warga yang lebih tua. Keramaian akan terasa lain setelah kamu tahu siapa yang sedang dikenang.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -332,12 +421,26 @@ return [
   [
     'title' => 'Bulan Mulud: Sekaten, Grebeg, dan Maknanya bagi Orang Jawa',
     'description' => 'Bulan Mulud dalam kalender Jawa: tradisi Sekaten dan Grebeg Mulud, jamasan pusaka, hari baik, dan watak kelahirannya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Mulud adalah nama Jawa untuk Rabiulawal, bulan kelahiran Nabi Muhammad.',
     'sections' => 
     [
+      [
+        'Kinang di halaman masjid',
+        [
+          'Seorang nenek menggelar tikar kecil di halaman Masjid Gedhe. Di depannya ada sirih, gambir, injet, dan tembakau. Ia menjual kinang kepada pengunjung yang ingin mengunyahnya tepat ketika gamelan Sekaten mulai dipukul. Konon, siapa yang mengunyah sirih saat itu akan awet muda.',
+          'Anak kecil di sebelahnya lebih tertarik pada endog abang, telur merah yang ditusuk bambu dan dihias kertas. Dua generasi datang ke tempat yang sama dengan alasan yang berbeda, lalu pulang membawa kenangan tentang bunyi gamelan yang dalam.',
+          [
+            'kutip' => 
+            [
+              'Ngeli nanging ora keli',
+              'Mengikuti arus tanpa hanyut. Ungkapan yang sering dihubungkan dengan cara para wali berdakwah lewat kebiasaan masyarakat.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Mulud?',
         [
@@ -396,6 +499,22 @@ return [
         ],
       ],
       [
+        'Gamelan yang mengundang dengan halus',
+        [
+          'Kata Sekaten sering dihubungkan dengan syahadatain, dua kalimat syahadat. Cerita yang populer menyebut para wali memakai gamelan untuk menarik perhatian orang yang belum mengenal Islam. Mereka datang untuk mendengar tabuhan, membasuh kaki di kolam, masuk ke halaman masjid, lalu menyimak ajaran.',
+          'Keraton Yogyakarta memiliki Kyai Guntur Madu dan Kyai Nagawilaga. Kedua perangkat gamelan ini hanya dibunyikan pada waktu tertentu. Namanya saja sudah seperti puisi. Guntur Madu bisa dibayangkan sebagai suara gemuruh yang terasa manis.',
+          'Pendekatan itu meninggalkan pelajaran tentang cara mengajak. Orang lebih mudah membuka hati ketika merasa diundang. Teguran keras membuat mereka menutup pintu.',
+        ],
+      ],
+      [
+        'Gunungan dan berkah yang diperebutkan',
+        [
+          'Gunungan Grebeg tersusun dari sayur, kacang panjang, cabai, telur, dan makanan ketan. Bentuknya meniru gunung, tempat air dan kesuburan berasal. Begitu doa selesai, orang bergerak bersamaan. Sepotong kacang panjang dibawa pulang, digantung di dapur, atau ditanam di sudut sawah.',
+          'Orang yang tidak mengenal tradisi ini mungkin bertanya mengapa sayur yang bisa dibeli murah harus diperebutkan. Nilainya terletak pada perjalanannya. Hasil bumi rakyat masuk ke keraton, didoakan, lalu kembali kepada rakyat. Raja diingatkan bahwa kemakmuran harus turun lagi ke bawah.',
+          'Nabi Muhammad yang kelahirannya diperingati pada bulan ini dikenal jujur dalam berdagang dan lembut kepada anak-anak. Kalau kamu tidak sempat datang ke Sekaten, meniru satu sifat itu di rumah sudah menjadi perayaan yang berarti.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -414,12 +533,26 @@ return [
   [
     'title' => 'Bulan Bakda Mulud: Bulan yang Tenang untuk Memulai Pekerjaan',
     'description' => 'Arti bulan Bakda Mulud dalam kalender Jawa, kenapa disebut baik untuk pekerjaan, hari baik, jadwal, dan watak kelahiran.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Bakda berarti sesudah. Namanya menunjukkan letaknya, yaitu bulan setelah Mulud.',
     'sections' => 
     [
+      [
+        'Setelah tikar pasar malam digulung',
+        [
+          'Lampu pasar malam sudah dipadamkan. Sisa bungkus makanan disapu, komidi putar dibongkar, dan gamelan pusaka kembali disimpan. Kampung yang kemarin ramai kini hanya menyisakan suara sapu lidi. Bakda Mulud dimulai dalam suasana seperti ini, ketika semua orang kembali kepada pekerjaannya.',
+          'Ada kelegaan kecil setelah perayaan usai. Uang mulai dihitung ulang, baju bagus dilipat, dan sawah menunggu. Barangkali karena itulah Primbon menempatkan bulan ini sebagai waktu yang selamat untuk bekerja.',
+          [
+            'kutip' => 
+            [
+              'Tekun, teken, tekan',
+              'Orang yang tekun akan menemukan pegangan, lalu sampai ke tujuan. Permainan kata Jawa tentang tekun, tongkat, dan tujuan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Bakda Mulud?',
         [
@@ -477,6 +610,28 @@ return [
         ],
       ],
       [
+        'Malam manakib dan nasi berkat',
+        [
+          'Di beranda musala, orang duduk melingkar mendengarkan kisah Syekh Abdul Qadir al-Jailani. Salah satu cerita yang paling sering dituturkan berasal dari masa mudanya. Ibunya menjahitkan uang di balik baju dan berpesan agar ia selalu jujur. Di tengah perjalanan, rombongannya dihadang perampok.',
+          'Seorang perampok bertanya apakah ia membawa uang. Pemuda itu menjawab apa adanya. Kepala perampok heran, lalu menanyakan alasannya. Setelah mendengar tentang janji kepada sang ibu, ia menangis dan meninggalkan pekerjaannya.',
+          'Orang pulang dari manakib membawa berkat, bungkusan nasi beserta lauk. Anak-anak yang sudah menunggu di rumah membuka daun pembungkusnya beramai-ramai. Kisah tentang kejujuran masuk ke telinga, dan nasinya masuk ke perut pada malam yang sama.',
+        ],
+      ],
+      [
+        'Mengapa orang dulu memberi watak pada bulan?',
+        [
+          'Petani tidak menerima gaji pada tanggal tertentu. Tenaga dan uangnya mengikuti sawah, hajatan, dan hari besar. Setelah bulan yang penuh keramaian, simpanan menipis dan badan lelah. Menyebut bulan berikutnya selamat untuk bekerja memberi orang alasan untuk bangkit lagi.',
+          'Orang tua menyampaikannya dalam kalimat pendek supaya mudah diingat. Anak mendengarnya sambil membantu di dapur, lalu mengulanginya kepada cucunya puluhan tahun kemudian. Kepercayaan seperti ini bertahan karena terasa berguna dalam urusan sehari-hari.',
+        ],
+      ],
+      [
+        'Keindahan hari yang biasa',
+        [
+          'Hidup lebih banyak berisi hari biasa daripada hari raya. Orang dulu tampaknya memahami hal itu. Mereka memberi tempat bagi bulan yang tidak punya arak-arakan besar, lalu menyebutnya baik untuk mengerjakan apa saja.',
+          'Pakai semangat itu untuk satu kebiasaan kecil. Bangun setengah jam lebih awal, mencatat pengeluaran, atau menanam cabai di pot. Tidak akan ada yang bertepuk tangan pada minggu pertama. Tiga bulan kemudian, kamu sendiri yang akan merasakan bedanya.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -495,12 +650,26 @@ return [
   [
     'title' => 'Bulan Jumadilawal: Watak Setia dan Bulan untuk Berhati-hati',
     'description' => 'Bulan Jumadilawal dalam kalender Jawa: arti nama, watak kelahiran, pandangan Primbon tentang pernikahan, dan jadwalnya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Jumadilawal berada di tengah tahun Jawa. Primbon memandangnya sebagai waktu untuk menjaga badan dan ucapan.',
     'sections' => 
     [
+      [
+        'Lodeh tujuh rupa di depan pintu',
+        [
+          'Kabar sakit menyebar dari satu dusun ke dusun lain. Kepala keluarga meminta istrinya memasak sayur lodeh dengan tujuh macam bahan, lalu semua orang diminta makan di rumah. Malamnya kentongan dipukul, dan halaman disapu lebih bersih daripada biasanya. Begitulah sebagian orang Jawa mengingat cara leluhurnya menghadapi pagebluk, masa ketika penyakit datang bergantian.',
+          'Catatan Primbon untuk Jumadilawal terasa dekat dengan suasana itu. Watak bulannya dihubungkan dengan sakit yang datang silih berganti, sehingga orang diajak menjaga badan.',
+          [
+            'kutip' => 
+            [
+              'Sedia payung sakdurunge udan',
+              'Siapkan payung sebelum hujan. Orang Jawa pun punya nasihat untuk bersiap sebelum kesulitan datang.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Jumadilawal?',
         [
@@ -559,6 +728,22 @@ return [
         ],
       ],
       [
+        'Pagebluk dan kebijaksanaan tinggal di rumah',
+        [
+          'Orang dulu belum mengenal kuman. Mereka menjelaskan wabah lewat cerita tentang pasukan gaib yang lewat pada malam hari, yang di beberapa tempat disebut lampor. Anak-anak dilarang tidur di tempat terbuka. Pintu ditutup, dan orang tidak boleh sembarangan pergi.',
+          'Alasannya berbeda dengan penjelasan dokter, tetapi akibatnya kadang bermanfaat. Orang berkurang keluar rumah, makanan dimasak sampai panas, dan lingkungan dibersihkan. Lodeh yang dimasak serentak membuat setiap dapur menyala. Keluarga yang dapurnya tidak berasap segera ketahuan sedang kesusahan.',
+          'Di sinilah letak kehangatan tradisi itu. Tolak bala dilakukan seluruh kampung, sehingga orang sakit tidak merasa ditinggalkan.',
+        ],
+      ],
+      [
+        'Jamu gendong dan perawatan yang pelan',
+        [
+          'Setiap pagi, mbok jamu berjalan membawa bakul di punggung. Ia tahu siapa yang sedang batuk, siapa yang baru melahirkan, dan siapa yang harus dikurangi pahitnya. Beras kencur untuk pegal, kunyit asam untuk kesegaran. Sambil menuang jamu, ia mendengarkan keluhan pelanggannya.',
+          'Perawatan seperti ini berjalan pelan dan akrab. Kita bisa menirunya dengan tidur cukup, minum air, serta menanyakan kabar orang rumah. Untuk sakit yang berlarut atau berat, tentu periksakan ke dokter.',
+          'Kelahiran Jumadilawal yang digambarkan setia sering menjaga semua orang sampai lupa dirinya. Kalau itu kamu, izinkan seseorang membuatkan teh untukmu malam ini.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -577,12 +762,26 @@ return [
   [
     'title' => 'Bulan Jumadilakhir: Bulan yang Dikaitkan dengan Rezeki',
     'description' => 'Arti bulan Jumadilakhir menurut Primbon Jawa: bulan baik untuk menikah, watak kelahiran, hari baik, dan jadwalnya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Dalam daftar bulan pernikahan, Jumadilakhir termasuk yang paling banyak dicari.',
     'sections' => 
     [
+      [
+        'Satu gelas teh dan pertanyaan yang ditunggu',
+        [
+          'Pemuda itu sudah tiga kali datang dengan alasan mengantar mangga. Pada kunjungan keempat, ayah si gadis menaruh gelas, berdeham, lalu bertanya, "Jadi, niatmu bagaimana, Le?" Ruang tamu mendadak sunyi. Dari balik pintu dapur, beberapa pasang telinga ikut menunggu jawabannya.',
+          'Setelah niat disampaikan, pembicaraan keluarga beralih ke bulan. Jumadilakhir sering disebut lebih dulu karena Primbon menghubungkan pernikahan di dalamnya dengan kecukupan.',
+          [
+            'kutip' => 
+            [
+              'Bibit, bebet, bobot',
+              'Asal keluarga, keadaan hidup, dan mutu pribadi. Tiga hal yang dipertimbangkan orang tua Jawa sebelum memberi restu.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Jumadilakhir?',
         [
@@ -642,6 +841,22 @@ return [
         ],
       ],
       [
+        'Restu sebagai bekal yang tidak bisa dibeli',
+        [
+          'Watak Jumadilakhir dalam kitab menyebut rahmat dari orang tua. Bagi orang Jawa, restu punya bobot yang besar. Ada ungkapan bahwa orang tua, terutama ibu, seperti keramat yang hidup. Orang rela pergi jauh mencari doa, padahal yang paling dekat sedang duduk di dapur rumahnya.',
+          'Restu juga berarti orang tua ikut bertanggung jawab. Ketika rumah tangga anaknya goyah, mereka tidak berkata "itu pilihanmu sendiri". Mereka datang, mendengarkan kedua pihak, lalu mencari jalan.',
+          'Mendapat restu kadang butuh waktu. Tanyakan apa yang membuat orang tua ragu. Jawabannya mungkin soal pekerjaan, tempat tinggal, atau rasa takut kehilangan anak. Kekhawatiran yang disebutkan dengan jelas bisa dijawab dengan rencana yang jelas pula.',
+        ],
+      ],
+      [
+        'Rezeki pengantin baru menurut orang tua',
+        [
+          'Orang Jawa percaya setiap anak dan setiap pernikahan membawa rezekinya sendiri. Keyakinan ini memberi keberanian kepada pasangan yang memulai hidup dari satu kamar. Mereka membawa bantal, dua piring, dan kompor hadiah saudara.',
+          'Cerita orang tua kita sering dimulai dari sana. Mereka menabung koin di kaleng biskuit, membeli lemari bekas, dan bertengkar soal hal kecil. Bertahun-tahun kemudian, kisah masa sulit itulah yang paling sering mereka ceritakan sambil tertawa.',
+          'Kecukupan dalam kitab bisa dibaca sebagai keadaan yang dibangun bersama. Bulan memberi doa pembuka. Lanjutannya ditulis oleh dua orang yang sepakat memberi tahu isi dompet dan isi hatinya.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -660,12 +875,26 @@ return [
   [
     'title' => 'Bulan Rejeb: Isra Mikraj, Pernikahan, dan Watak Kelahiran',
     'description' => 'Bulan Rejeb dalam kalender Jawa: tradisi Rejeban, alasan dipilih untuk menikah, hari baik, jadwal, dan watak kelahiran.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Rejeb adalah salah satu bulan yang ramai. Undangan pengajian dan pernikahan sering datang bersamaan.',
     'sections' => 
     [
+      [
+        'Sesaji berangkat ke laut selatan',
+        [
+          'Pagi masih muda ketika rombongan abdi dalem berjalan di pasir Parangkusumo. Mereka membawa kain, bunga, dan perlengkapan yang sudah disiapkan keraton. Doa dibacakan, lalu bungkusan diserahkan kepada ombak. Orang-orang menonton dari kejauhan, sebagian ikut menunduk.',
+          'Upacara Labuhan Keraton Yogyakarta dilaksanakan pada akhir bulan Rejeb, mengikuti peringatan naik takhtanya Sultan Hamengkubuwana X. Selain ke pantai selatan, sesaji juga dibawa ke Gunung Merapi dan Gunung Lawu.',
+          [
+            'kutip' => 
+            [
+              'Memayu hayuning pribadi, kulawarga, sesama, lan bawana',
+              'Menjaga kebaikan diri, keluarga, sesama, dan dunia. Semangat yang dekat dengan doa keselamatan dalam Labuhan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Rejeb?',
         [
@@ -726,6 +955,21 @@ return [
         ],
       ],
       [
+        'Antara gunung dan laut',
+        [
+          'Letak Keraton Yogyakarta sering dijelaskan melalui garis khayal yang menghubungkan Merapi, Tugu, keraton, Panggung Krapyak, dan laut selatan. Manusia hidup di tengah, di antara api gunung dan air laut. Keduanya memberi kehidupan, dan keduanya bisa mengambilnya kembali.',
+          'Cerita tentang Panembahan Senapati dan Ratu Kidul tumbuh dari pandangan ini. Sang pendiri Mataram dikisahkan bertapa di tepi laut dan memperoleh dukungan. Sejarawan melihatnya sebagai cerita yang menguatkan kewibawaan raja. Masyarakat menyimpannya sebagai pengingat supaya manusia tidak sombong di hadapan alam.',
+          'Merapi mengenal sosok Mbah Maridjan, juru kunci yang memimpin Labuhan di lerengnya selama bertahun-tahun sampai wafat dalam letusan tahun 2010. Kesetiaannya dihormati, dan kepergiannya juga mengingatkan orang untuk mematuhi peringatan bahaya.',
+        ],
+      ],
+      [
+        'Perjalanan malam dan harapan akan keluarga',
+        [
+          'Isra Mikraj mengisahkan Nabi yang sedang berduka setelah kehilangan istri dan pamannya. Dalam masa yang berat itulah perjalanan malam terjadi. Orang kampung mendengar kisah ini dari penceramah sambil memangku anak yang mengantuk. Pesannya meresap pelan: kesedihan tidak menutup kemungkinan datangnya kemuliaan.',
+          'Pada bulan yang sama, undangan pernikahan menumpuk di meja. Doa agar banyak anak dahulu terasa wajar karena tidak semua bayi bertahan hidup. Sekarang setiap pasangan bisa merencanakan jumlah anak sesuai kesehatan dan kemampuannya. Yang diwariskan dari doa lama itu adalah harapan supaya rumah tidak sepi dari kasih sayang.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -744,12 +988,26 @@ return [
   [
     'title' => 'Bulan Ruwah: Nyadran, Megengan, dan Doa untuk Leluhur',
     'description' => 'Makna bulan Ruwah dalam tradisi Jawa: nyadran, ziarah kubur, ketan kolak apem, hari baik, dan watak kelahirannya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Nama Ruwah dihubungkan dengan arwah. Pada bulan inilah banyak orang Jawa pulang untuk menengok makam keluarga.',
     'sections' => 
     [
+      [
+        'Bau tanah basah dan rumput yang dicabut',
+        [
+          'Sejak pagi orang sudah berdatangan ke makam desa. Ada yang membawa sabit, ada yang membawa ember, dan ada anak kecil yang hanya ingin melihat ramai-ramai. Rumput dicabut, nisan digosok, lalu nama yang hampir pudar terbaca lagi. "Iki simbah buyutmu," kata seorang ayah. Ini kakek buyutmu.',
+          'Anaknya mengangguk. Ia belum mengerti banyak, tetapi hari itu sebuah nama asing masuk ke dalam ingatannya. Bulan Ruwah mempertemukan orang yang masih hidup dengan mereka yang sudah lama pergi lewat pekerjaan sederhana seperti ini.',
+          [
+            'kutip' => 
+            [
+              'Mikul dhuwur, mendhem jero',
+              'Memikul setinggi-tingginya, memendam sedalam-dalamnya. Menjunjung nama baik orang tua dan tidak mengumbar kekurangannya.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Ruwah?',
         [
@@ -816,6 +1074,21 @@ return [
         ],
       ],
       [
+        'Rantang yang berjalan dari pintu ke pintu',
+        [
+          'Dari dapur, ketan, kolak, dan apem masuk ke dalam rantang. Anak-anak bertugas mengantarkannya kepada kerabat dan tetangga. Mereka hafal rumah mana yang akan memberi uang jajan. Rantang hampir tidak pernah kembali kosong.',
+          'Kebiasaan ini disebut ater-ater atau munjung ketika ditujukan kepada orang yang lebih tua. Di baliknya ada cara menjaga hubungan sebelum bulan puasa. Orang yang sempat berselisih mendapat alasan untuk mengetuk pintu. Sepiring apem membuka percakapan yang sulit dimulai dengan kata maaf.',
+          'Beberapa kampung juga melepas balon kertas atau menyalakan obor pada malam menjelang puasa. Setiap daerah memilih caranya, dan orang yang merantau sering menyebut suasana inilah yang paling dirindukannya.',
+        ],
+      ],
+      [
+        'Rumah yang dibayangkan sedang ditengok',
+        [
+          'Sebagian orang Jawa percaya arwah leluhur menengok keluarganya pada bulan Ruwah. Rumah dibersihkan, doa dikirim, dan makanan kesukaan mendiang dimasak lagi. Ajaran agama memberi pandangan yang beragam tentang hal ini, sehingga setiap keluarga menyesuaikan keyakinannya.',
+          'Memasak resep ibu yang sudah tiada mempunyai kekuatan sendiri. Tangan mengingat takaran garam, dan aroma santan membawa kembali suara yang lama tidak terdengar. Tulis resep itu tahun ini, lengkap dengan ceritanya. Anakmu kelak akan bersyukur karena kamu tidak menyimpannya hanya di kepala.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -834,12 +1107,26 @@ return [
   [
     'title' => 'Bulan Pasa: Padusan, Maleman, dan Pandangan Primbon',
     'description' => 'Bulan Pasa atau Ramadan dalam tradisi Jawa: padusan, malam selikuran, watak kelahiran, serta jadwal menurut kalender Jawa.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Pasa berarti puasa. Di Jawa, bulan suci ini punya banyak tradisi yang membuatnya terasa khas.',
     'sections' => 
     [
+      [
+        'Dug, lalu der',
+        [
+          'Di Semarang, bunyi bedug dan letusan meriam pernah menjadi tanda bahwa puasa akan dimulai. Orang menirukannya sebagai dug dan der, lalu lahirlah nama Dugderan. Arak-arakannya membawa Warak Ngendog, makhluk rekaan berkepala mirip naga dengan tubuh berbulu warna-warni dan sebutir telur di bawahnya.',
+          'Anak-anak tertawa melihatnya. Orang tua menjelaskan bahwa telur melambangkan pahala yang akan didapat setelah seseorang mampu menahan diri. Mainan lucu itu memuat pelajaran yang mudah dibawa pulang.',
+          [
+            'kutip' => 
+            [
+              'Cegah dhahar lawan guling',
+              'Mengurangi makan dan tidur. Laku prihatin yang dalam ajaran Jawa dipakai untuk melatih ketajaman batin.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Pasa?',
         [
@@ -898,6 +1185,22 @@ return [
         ],
       ],
       [
+        'Lampu ting dan jalan menuju masjid',
+        [
+          'Malam selikuran mengubah kota menjadi ladang cahaya. Lampu ting dibawa dalam arak-arakan, dan seribu tumpeng kecil disajikan dalam tradisi Keraton Surakarta. Angka seribu mengingatkan orang pada Lailatul Qadar, malam yang disebut lebih baik daripada seribu bulan.',
+          'Di desa, cahaya datang dari oncor bambu. Anak-anak berjalan beriringan pulang dari tarawih, saling menakut-nakuti ketika melewati kebun pisang. Menjelang sahur, rombongan pemuda memukul kaleng dan kentongan membangunkan warga. Tidak semua orang menikmati suaranya pukul dua pagi, tetapi banyak perantau mengenangnya dengan senyum.',
+          'Setiap generasi punya bunyinya sendiri. Dulu bedug, lalu sirene, kini pemberitahuan di ponsel. Yang tetap sama adalah saat semua orang berhenti sebentar, memegang gelas, dan menunggu.',
+        ],
+      ],
+      [
+        'Lapar yang mengenalkan kita kepada orang lain',
+        [
+          'Orang Jawa sudah lama mengenal puasa sebagai latihan batin, termasuk puasa pada hari kelahiran atau weton. Rasa lapar dipakai untuk mengurangi keinginan yang berlebihan. Pada bulan Pasa, latihan itu dilakukan bersama-sama, dari anak yang baru belajar setengah hari sampai kakek yang bangun paling awal.',
+          'Perhatikan pukul empat sore. Tubuh lemas, emosi mudah naik, dan orang yang setiap hari hidup dalam keadaan itu tiba-tiba terasa dekat. Barangkali itulah kenapa takjil dibagikan di pinggir jalan oleh orang yang tidak saling mengenal.',
+          'Kelahiran bulan Pasa digambarkan pendiam dan baik hati. Kebaikan yang tidak diumumkan memang sesuai dengan puasa, ibadah yang hanya diketahui orang itu sendiri dan Tuhannya.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -916,12 +1219,26 @@ return [
   [
     'title' => 'Bulan Sawal: Lebaran, Kupatan, dan Syawalan',
     'description' => 'Tradisi bulan Sawal di Jawa: sungkeman, Grebeg Sawal, bakda kupat, pandangan tentang menikah, dan watak kelahirannya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Sawal datang membawa pulang orang yang merantau. Bulan ini tentang meminta maaf dan memulai lagi.',
     'sections' => 
     [
+      [
+        'Antrean di depan kursi rotan',
+        [
+          'Kursi rotan itu hanya dipakai simbah. Pagi Lebaran, seluruh keluarga berbaris di depannya menurut umur. Satu per satu berjongkok, memegang tangan yang keriput, lalu berbisik meminta maaf. Beberapa orang yang tadi bercanda tiba-tiba tidak sanggup menyelesaikan kalimatnya.',
+          'Simbah mengusap kepala mereka dan menjawab dengan doa panjang. Setelah itu suasana cair lagi. Opor dibuka, amplop berpindah tangan, dan seseorang menanyakan kapan kamu menikah. Bulan Sawal memang berisi air mata dan tawa yang jaraknya berdekatan.',
+          [
+            'kutip' => 
+            [
+              'Aja rumangsa bener dhewe',
+              'Jangan merasa paling benar sendiri. Bekal sederhana sebelum meminta dan memberi maaf.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Sawal?',
         [
@@ -982,6 +1299,21 @@ return [
         ],
       ],
       [
+        'Kupat, lebar, lebur, luber, dan labur',
+        [
+          'Orang Jawa pandai menyimpan ajaran dalam permainan bunyi. Kupat diartikan ngaku lepat, mengakui kesalahan. Ada pula penjelasan laku papat, empat keadaan: lebaran berarti usai, luberan berarti melimpah dan berbagi, leburan berarti kesalahan yang melebur, sedangkan laburan mengingatkan pada kapur putih yang membersihkan dinding.',
+          'Cerita populer menyebut Sunan Kalijaga mengenalkan dua perayaan, yaitu Bakda Lebaran dan Bakda Kupat. Yang kedua dirayakan sepekan kemudian. Orang yang masih berpuasa sunah punya hari berkumpulnya sendiri, dan mereka yang belum sempat bertemu pada hari pertama mendapat kesempatan lagi.',
+          'Lihat juga cara ketupat dibuat. Dua helai janur saling melipat, masuk dari sela satu ke sela yang lain. Kalau satu tarikan salah, bentuknya miring dan harus diurai. Memperbaiki hubungan membutuhkan kesabaran serupa.',
+        ],
+      ],
+      [
+        'Meminta maaf dengan menyebut kesalahannya',
+        [
+          '"Mohon maaf lahir batin" mudah dikirim ke tiga ratus nomor sekaligus. Kata itu tetap baik. Namun, pilih satu orang yang benar-benar kamu sakiti tahun ini dan sebutkan peristiwanya. "Maaf, waktu itu aku menertawakan ceritamu di depan teman-teman."',
+          'Kalimat seperti itu membuat tenggorokan kering. Orang yang mendengarnya tahu kamu mengingat dan mengakui lukanya. Ia mungkin memerlukan waktu untuk memaafkan. Beri waktu itu tanpa menagih. Orang yang lahir di bulan Sawal, dengan kemauan kerasnya, akan menemukan bahwa menunduk juga membutuhkan kekuatan.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -1000,12 +1332,26 @@ return [
   [
     'title' => 'Bulan Dulkangidah: Bulan Apit dan Tradisi Sedekah Bumi',
     'description' => 'Mengenal bulan Dulkangidah atau bulan Apit: arti sela, sedekah bumi, watak kelahiran, hari baik, dan jadwalnya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Dulkangidah juga disebut bulan Apit atau Sela karena terjepit di antara dua hari raya.',
     'sections' => 
     [
+      [
+        'Wayang semalam suntuk di balai desa',
+        [
+          'Panggung sudah berdiri sejak siang. Hasil panen digantung di tiang: padi, jagung, kacang panjang, singkong. Menjelang malam, kursi plastik terisi penuh, penjual kacang rebus menyalakan lampu, dan dalang mulai membuka cerita. Desa sedang mengadakan sedekah bumi.',
+          'Bulan Apit sering dianggap kurang meriah karena jarang ada pernikahan. Di banyak desa Jawa, justru inilah waktu ketika seluruh warga berkumpul untuk satu alasan yang sama, yaitu berterima kasih kepada tanah yang memberi mereka makan.',
+          [
+            'kutip' => 
+            [
+              'Sadumuk bathuk, sanyari bumi',
+              'Satu sentuhan dahi, sejengkal bumi. Ungkapan lama tentang harga diri keluarga dan tanah yang akan dibela.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Dulkangidah?',
         [
@@ -1064,6 +1410,21 @@ return [
         ],
       ],
       [
+        'Tanah yang diajak bicara',
+        [
+          'Bagi orang kota, tanah adalah ukuran meter persegi. Bagi petani, tanah punya watak. Ada yang cocok ditanami padi, ada yang keras kepala dan hanya mau menerima singkong. Orang tua meremasnya dengan tangan, mencium baunya, lalu memutuskan kapan mulai mencangkul.',
+          'Karena hubungan sedekat itu, mereka merasa perlu berpamitan sebelum menggali dan bersyukur sesudah panen. Danyang desa, leluhur yang dipercaya membuka permukiman pertama, disebut dalam doa. Sekarang doa disesuaikan dengan agama warga, sementara makan bersamanya tetap bertahan.',
+          'Merti desa juga berarti merawat. Selokan dibersihkan, sumber air dipagari, dan jalan diperbaiki bersama. Rasa syukur berubah menjadi pekerjaan yang hasilnya bisa dilihat keesokan hari.',
+        ],
+      ],
+      [
+        'Apa yang bisa dilakukan saat terjepit',
+        [
+          'Nama Apit mudah melekat pada pengalaman pribadi. Kamu mungkin berada di antara dua tanggal gajian, dua orang tua yang berbeda keinginan, atau dua pilihan yang sama-sama berat. Posisi itu membuat napas pendek.',
+          'Orang desa tidak melawan bulan yang terjepit. Mereka mengisinya dengan memasak bersama dan menonton wayang. Pundak tetap lelah, tetapi ada orang lain yang duduk di samping. Ketika kamu merasa terhimpit, coba cari teman duduk lebih dulu. Jalan keluar sering lebih mudah terlihat setelah kopi pertama habis.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -1082,12 +1443,26 @@ return [
   [
     'title' => 'Bulan Besar: Alasan Banyak Orang Jawa Menikah di Bulan Ini',
     'description' => 'Bulan Besar dalam kalender Jawa: bulan favorit pernikahan, Grebeg Besar, watak kelahiran, hari baik, dan jadwalnya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Besar menutup tahun Jawa. Di banyak daerah, inilah bulan dengan undangan pernikahan paling banyak.',
     'sections' => 
     [
+      [
+        'Keris wali dan jalan menuju Kadilangu',
+        [
+          'Di Demak, tanggal 10 Besar membuat jalan menuju Kadilangu penuh sesak. Rombongan berpakaian prajurit berjalan mengawal minyak untuk jamasan pusaka peninggalan Sunan Kalijaga. Orang tua menggandeng cucunya, pedagang mainan berseru, dan di kejauhan terdengar tabuhan rebana.',
+          'Grebeg Besar Demak mempertemukan Iduladha dengan penghormatan kepada wali. Setelah salat dan penyembelihan kurban, perhatian orang berpindah kepada pusaka yang dibersihkan dalam ruangan tertutup. Para penjamas bekerja tanpa mengumbar apa yang mereka lihat.',
+          [
+            'kutip' => 
+            [
+              'Ngundhuh wohing pakarti',
+              'Memetik buah dari perbuatan sendiri. Kebaikan dan keburukan akan kembali kepada orang yang menanamnya.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kapan bulan Besar?',
         [
@@ -1144,6 +1519,21 @@ return [
         'Kenapa akhir tahun dihindari?',
         [
           'Tanggal terakhir dipandang sebagai saat pergantian yang belum mantap. Primbon menyebutnya Kunarpawarsa dan memberi daftar hari untuk setiap nama tahun. Dalam kebiasaan sekarang, banyak orang memakai akhir bulan untuk bersih-bersih dan bersiap menyambut Sura.',
+        ],
+      ],
+      [
+        'Kurban dan daging yang sampai ke rumah paling ujung',
+        [
+          'Ada keluarga yang makan daging hanya beberapa kali dalam setahun. Hari kurban termasuk di antaranya. Panitia membagi kantong dari rumah ke rumah, dan anak-anak mengikuti di belakang sambil membawa daftar nama. Rumah di ujung gang mendapat bagian yang sama dengan rumah pengurus masjid.',
+          'Kisah Nabi Ibrahim mengajarkan kerelaan melepas sesuatu yang sangat dicintai. Orang Jawa punya kata yang dekat dengan itu, yaitu lila. Orang yang lila memberi tanpa terus menengok ke belakang. Kata ini sering muncul bersama nrima dan sabar dalam nasihat orang tua.',
+          'Sore harinya, asap sate naik dari halaman. Tetangga yang jarang bertegur sapa berebut kipas bambu. Kadang persahabatan memang dimulai dari arang yang sulit menyala.',
+        ],
+      ],
+      [
+        'Tahun yang ditutup dengan pesta',
+        [
+          'Setelah Iduladha, tenda pernikahan bermunculan. Orang ingin mendahului Sura, bulan yang akan membawa mereka kembali kepada keheningan. Penata rias berpindah dari satu rumah ke rumah lain, dan para bapak menghafal jadwal menjaga parkir.',
+          'Kesibukan ini menyerupai akhir tahun Masehi, ketika semua orang mengejar sesuatu sebelum kalender berganti. Di antara undangan itu, sediakan satu malam untuk menengok dua belas bulan yang sudah lewat. Siapa yang datang membantumu? Kepada siapa kamu belum sempat berterima kasih? Kirim pesannya sebelum tanggal 1 Sura tiba.',
         ],
       ],
       [

@@ -6,6 +6,7 @@ require_once __DIR__ . '/NeptuCalculator.php';
 require_once __DIR__ . '/ArtikelWatakWeton.php';
 require_once __DIR__ . '/ArtikelWatakTanggal.php';
 require_once __DIR__ . '/ArtikelIndukWeton.php';
+require_once __DIR__ . '/ArtikelKisahWeton.php';
 require_once __DIR__ . '/KalenderJawa.php';
 
 /**

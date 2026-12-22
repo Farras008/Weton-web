@@ -4,12 +4,26 @@ return [
   [
     'title' => 'Ciri Kucing Pembawa Rezeki Menurut Katuranggan Jawa',
     'description' => 'Ciri kucing baik menurut katuranggan Jawa: candramawa, wulan tumanggal, wisnutapa, dan arti tingkah laku kucing di rumah.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Orang Jawa punya ilmu membaca ciri hewan yang disebut katuranggan. Kucing termasuk di dalamnya.',
     'sections' => 
     [
+      [
+        'Kucing yang datang tanpa diundang',
+        [
+          'Ia muncul pada sore hujan, duduk di keset, dan menolak pergi. Tulangnya kelihatan, telinganya sobek sedikit. Ayah berkata jangan diberi makan, lalu diam-diam menaruh kepala ikan di sudut dapur. Seminggu kemudian kucing itu sudah punya nama dan tidur di atas kursi ayah.',
+          'Orang Jawa punya kalimat khusus untuk kejadian seperti ini: kucing teka dhewe, datang sendiri. Yang datang tanpa dicari dianggap membawa sesuatu, dan banyak keluarga percaya sesuatu itu adalah rezeki.',
+          [
+            'kutip' => 
+            [
+              'Rejeki wis ana sing ngatur',
+              'Rezeki sudah ada yang mengatur. Kalimat yang biasa diucapkan untuk menenangkan orang yang khawatir kekurangan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kucing yang dianggap membawa kebaikan',
         [
@@ -129,18 +143,48 @@ return [
           'Rezeki terbaik dari seekor kucing mungkin adalah teman yang menunggu di rumah.',
         ],
       ],
+      [
+        'Kucing, lumbung, dan alasan ia dihormati',
+        [
+          'Petani menyimpan gabah selama berbulan-bulan. Satu keluarga tikus mampu merusak hasil kerja semusim dalam waktu singkat. Di sinilah kucing memperoleh tempatnya. Ia berjaga pada malam hari, tidak meminta upah, dan cukup diberi ikan asin.',
+          'Rumah yang punya kucing pemburu lebih jarang kehilangan padi. Dari pengalaman itu, wajar kalau ia dihubungkan dengan harta. Ilmu katuranggan kemudian mencari ciri yang membedakan kucing hebat dari kucing biasa, sama seperti orang memilih kuda atau ayam jago.',
+          'Orang tua juga melarang menabrak atau menyakiti kucing. Ada yang percaya pelakunya akan sial, dan sopir membungkus kucing yang tertabrak dengan bajunya sendiri sebelum menguburnya. Larangan itu melindungi hewan kecil lewat rasa takut. Kisah tentang Nabi yang menyayangi kucing memperkuat kebiasaan tersebut di keluarga Muslim.',
+        ],
+      ],
+      [
+        'Hujan, kucing yang dimandikan, dan cerita lain',
+        [
+          'Di beberapa desa, orang memandikan kucing untuk memohon hujan saat kemarau panjang. Bayangkan betapa jengkelnya si kucing. Air yang ditakutinya dipakai sebagai perlambang bagi tanah yang merindukan air. Tradisi ini kini jarang dilakukan, dan hewannya tentu lebih senang begitu.',
+          'Pada zaman sekarang, kucing jarang menjaga lumbung. Tugasnya berubah. Ia menemani mahasiswa yang mengerjakan skripsi, kakek yang ditinggal anak-anaknya merantau, dan orang yang pulang kerja dengan kepala penuh.',
+          'Kalau kamu merasa hidup lebih ringan setelah memeliharanya, mungkin bentuk rezekinya memang seperti itu. Beri makan tepat waktu, bersihkan bak pasirnya, dan relakan satu kursi terbaik di rumahmu.',
+        ],
+      ],
     ],
   ],
   'katuranggan-perkutut' => 
   [
     'title' => 'Katuranggan Perkutut: Ciri Baik dan Kurang Baik Menurut Primbon',
     'description' => 'Katuranggan perkutut lengkap: ciri burung yang baik dan kurang baik, nama-namanya, serta catatan merawat perkutut.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Bagi orang Jawa, perkutut bukan sekadar burung. Suara, warna, dan jumlah ekornya punya cerita.',
     'sections' => 
     [
+      [
+        'Kerekan bambu di pagi hari',
+        [
+          'Bapak menarik tali pelan-pelan. Sangkar naik ke ujung tiang bambu, bergoyang sebentar, lalu diam. Ia kembali ke kursi, menuang kopi ke lepek, dan menunggu. "Hur ketekuk... kuk." Suara itu turun ke halaman, dan tidak ada yang boleh menyalakan radio.',
+          'Anak-anak sering heran mengapa seekor burung cokelat kecil diperlakukan begitu istimewa. Mereka baru mengerti ketika dewasa, saat mencari sesuatu yang bisa membuat rumah terasa tenang lagi.',
+          [
+            'kutip' => 
+            [
+              'Sumeleh',
+              'Meletakkan beban di hati setelah berusaha. Keadaan tenang yang dicari banyak orang Jawa, termasuk penggemar perkutut.',
+            ],
+          ],
+        ],
+      ],
       [
         'Kukila, salah satu lambang kesempurnaan',
         [
@@ -281,18 +325,55 @@ return [
           'Kitab memuat ramuan untuk perkutut, tetapi kami tidak menyarankannya. Beberapa bahannya bisa membahayakan burung.',
         ],
       ],
+      [
+        'Perkutut milik raja Majapahit',
+        [
+          'Cerita yang populer menghubungkan perkutut dengan Joko Mangu, burung kesayangan dari masa Prabu Brawijaya atau, dalam versi lain, Pajajaran. Burung itu lepas dan terbang ke arah Mataram. Sang pemilik mencarinya sampai jauh karena yang hilang terasa lebih besar daripada seekor burung.',
+          'Kisah tersebut memiliki banyak versi, dan sebagian menyebutnya jelmaan pangeran. Pendengar tidak terlalu mempersoalkan perbedaannya. Mereka menikmati gambaran seorang penguasa yang memiliki segalanya, tetapi hatinya ikut terbang bersama burung kecil.',
+          'Dari cerita semacam ini, perkutut memperoleh wibawa. Memeliharanya dianggap sebagai cara melatih kepekaan, terutama bagi laki-laki yang sudah melewati masa sibuk mengejar dunia.',
+        ],
+      ],
+      [
+        'Nama yang terdengar seperti doa',
+        [
+          'Perhatikan nama-nama dalam daftar tadi. Purnamasidi mengingatkan orang pada bulan purnama. Udan Emas berarti hujan emas. Gedong Menga adalah gedung yang terbuka, sedangkan Gedong Mineb gedung yang tertutup. Pemiliknya seperti menggantung harapan di ujung tiang bambu setiap pagi.',
+          'Nama untuk ciri yang kurang baik memakai Durga dan Sengkala, dua kata yang membawa rasa waswas. Orang yang mendengarnya langsung menangkap pesannya tanpa membaca kitab. Begitulah katuranggan diwariskan di antara penggemar: lewat nama yang enak diucapkan, obrolan di pasar burung, dan cerita tentang perkutut milik seseorang di desa sebelah.',
+        ],
+      ],
+      [
+        'Latihan sabar yang bersuara',
+        [
+          'Perkutut tidak bisa disuruh berbunyi. Kamu boleh membeli yang mahal, menggantungnya di tempat paling bagus, lalu ia memilih diam seharian. Pemiliknya belajar menunggu tanpa kesal. Ketika suara akhirnya terdengar, tubuh ikut melunak.',
+          'Orang Jawa menyebut keadaan hati yang tenang sebagai sumeleh, diletakkan. Kekhawatiran masih ada, tetapi tidak lagi digenggam erat. Banyak orang mencapainya lewat doa, sebagian lewat memancing, sebagian lagi dengan duduk di bawah sangkar.',
+          'Kamu tidak perlu memelihara burung untuk mencobanya. Bangun sedikit lebih pagi, buka jendela, dan dengarkan apa yang masih berkicau di sekitar rumah. Burung yang bebas pun bisa menjadi klangenan, tanpa sangkar dan tanpa biaya pakan.',
+        ],
+      ],
     ],
   ],
   'arti-suara-burung-gagak' => 
   [
     'title' => 'Arti Suara Burung Gagak di Dekat Rumah Menurut Jam',
     'description' => 'Arti suara burung gagak di halaman rumah menurut Primbon Jawa berdasarkan jam, plus fakta tentang kecerdasan gagak.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Suara gagak sering langsung dihubungkan dengan kabar duka. Tabel dalam Primbon ternyata jauh lebih beragam.',
     'sections' => 
     [
+      [
+        'Gaok di atas genting',
+        [
+          'Suara serak itu terdengar tepat ketika matahari turun. Gaok, gaok. Ibu berhenti mengiris bawang, bibi menengok ke atas, dan seseorang bergumam menyebut nama Tuhan. Burungnya hanya menggaruk paruh di bubungan, lalu terbang tanpa tahu bahwa ia baru saja mengubah suasana satu rumah.',
+          'Film horor membuat reputasinya makin gelap. Setiap kali kuburan muncul di layar, gagak ikut bersuara. Tabel Primbon mengejutkan justru karena sebagian besar isinya tentang rezeki, tamu, dan kabar baik.',
+          [
+            'kutip' => 
+            [
+              'Aja gumunan, aja getunan, aja kagetan',
+              'Jangan mudah heran, jangan mudah menyesal, jangan mudah kaget. Nasihat agar tetap tenang.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tabel arti suara gagak',
         [
@@ -394,6 +475,22 @@ return [
         ],
       ],
       [
+        'Burung yang mengenal medan perang',
+        [
+          'Pewayangan sering menggambarkan gagak berputar di atas Kurusetra. Dalang menyebutnya bersama debu, darah, dan matahari yang memerah. Penonton belajar bahwa ketika burung itu muncul, sesuatu yang besar sudah atau akan terjadi.',
+          'Di luar cerita, orang mengamati hal serupa. Gagak datang ke tempat hewan mati. Ia pembersih yang bekerja tanpa diminta. Manusia melihat akibatnya, lalu mengira burung itu membawa penyebabnya. Kesalahan semacam ini mudah terjadi: kita sering menyalahkan pembawa kabar karena kabarnya menyakitkan.',
+          'Orang yang pernah melihat gagak mencuri makanan tahu betapa cerdiknya burung ini. Mungkin rasa takut dan rasa kagum memang berangkat dari tempat yang sama.',
+        ],
+      ],
+      [
+        'Mengubah rasa takut menjadi perhatian',
+        [
+          'Bayangkan ada tetangga yang sedang sakit, lalu gagak bersuara di dekat rumahnya. Orang bisa berbisik dan membuat keluarganya makin takut. Orang juga bisa memilih datang membawa sup, bertanya apa yang dibutuhkan, dan menawarkan diri mengantar ke dokter.',
+          'Tabel untuk pukul sebelas siang menganjurkan memberi. Anjuran itu terasa paling tepat untuk semua jam. Kalau suara gagak membuat hatimu tidak enak, ubah kegelisahan itu menjadi satu kebaikan yang bisa dikerjakan sebelum malam.',
+          'Sesudahnya, lihat burung itu sekali lagi. Bulunya hitam berkilau, matanya cerdas, dan ia mungkin sedang mengingat wajahmu. Beri ia alasan untuk mengingatmu sebagai orang yang tidak melempar batu.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -412,12 +509,26 @@ return [
   [
     'title' => 'Arti Suara Burung Prenjak di Depan, Samping, dan Belakang Rumah',
     'description' => 'Arti kicau burung prenjak di timur, selatan, barat, dan utara rumah menurut Primbon Jawa serta ajaran di baliknya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Prenjak berkicau di dekat rumah, lalu orang tua berkata, bakal ada tamu. Dari mana kepercayaan itu berasal?',
     'sections' => 
     [
+      [
+        'Air sudah dijerang sebelum pintu diketuk',
+        [
+          '"Prenjake ngganter, bakal ana dhayoh." Prenjaknya berkicau terus, akan ada tamu. Nenek langsung mengeluarkan toples rengginang dan menyuruhmu mandi. Dua jam kemudian terdengar salam dari pagar. Kamu menatap nenek dengan kagum, sementara beliau menuang teh seolah semua itu perkara biasa.',
+          'Bagi anak kecil, prenjak terasa seperti pembawa pesan rahasia. Ia tidak punya surat, tetapi seluruh rumah bergerak karena suaranya.',
+          [
+            'kutip' => 
+            [
+              'Gupuh, lungguh, suguh',
+              'Sambut dengan hangat, persilakan duduk, lalu suguhi. Tiga kewajiban tuan rumah menurut kebiasaan Jawa.',
+            ],
+          ],
+        ],
+      ],
       [
         'Arti menurut arah',
         [
@@ -518,18 +629,56 @@ return [
           'Soal tamu, tidak ada salahnya menyapu teras dan merebus air. Siapa tahu memang ada yang datang. Tafsir lain tentang tamu bisa dibaca di [arti kedatangan tamu](/artikel/arti-kedatangan-tamu-menurut-primbon/).',
         ],
       ],
+      [
+        'Desa sebelum ada kabar lewat ponsel',
+        [
+          'Tamu zaman dulu berangkat tanpa memberi tahu. Ia berjalan setengah hari dan berharap tuan rumah ada. Kalau pemilik rumah sedang di sawah, tetangga memanggilkannya. Datang jauh-jauh lalu pulang dengan tangan kosong akan menyedihkan bagi kedua pihak.',
+          'Tanda kecil membantu orang bersiap. Kupu-kupu masuk rumah, sendok jatuh, atau prenjak berkicau dianggap pemberitahuan. Mungkin tebakannya sering meleset. Namun, rumah yang selalu siap menerima tamu memang akan lebih sering didatangi, sehingga kepercayaannya terus terasa benar.',
+          'Ada kemungkinan alamiah lain. Burung kecil gelisah ketika manusia asing mendekat. Kicaunya bisa muncul karena seseorang sudah berjalan di ujung kebun, jauh sebelum orang rumah melihatnya.',
+        ],
+      ],
+      [
+        'Tamu dalam pandangan orang dulu',
+        [
+          'Banyak keluarga percaya bahwa tamu datang membawa rezekinya sendiri. Nasi yang dimakan tamu tidak dianggap mengurangi jatah anak. Karena itu, tuan rumah yang hanya punya singkong tetap merebusnya dan meminta maaf berkali-kali karena suguhannya sederhana.',
+          'Tabel Primbon juga jujur bahwa tidak semua tamu menyenangkan. Ada yang mengajak berselisih, ada yang membawa kabar buruk. Prenjak di timur atau barat rumah memberi pemiliknya waktu untuk menata hati. Ia bisa menyiapkan minuman yang sama hangatnya sambil mengingatkan diri supaya tidak mudah terpancing.',
+          'Kalau minggu ini kamu menunggu tamu yang membuat gugup, tiru caranya. Rapikan ruang depan, siapkan teh, lalu pikirkan satu kalimat pembuka yang ramah.',
+        ],
+      ],
+      [
+        'Membuka pintu untuk orang yang dirindukan',
+        [
+          'Sekarang tamu mengirim pesan dulu, menanyakan lokasi, lalu mengabari kalau terjebak macet. Kejutannya berkurang. Rumah pun lebih sering tertutup, dan orang bertetangga bertahun-tahun tanpa pernah duduk bersama.',
+          'Pakai kicau prenjak sebagai alasan. Ketika mendengarnya, siapkan minuman, lalu undang seseorang sendiri. Mungkin tetangga baru yang belum kamu kenal, atau paman yang tinggal sendirian. Kamu tidak perlu menunggu burungnya benar.',
+          'Kalau halamanmu sudah lama sunyi, tanam perdu di dekat pagar. Beberapa bulan kemudian mungkin ada yang membuat sarang di sana. Setelah itu, siapkan toples rengginangmu.',
+        ],
+      ],
     ],
   ],
   'arti-ular-masuk-rumah' => 
   [
     'title' => 'Arti Ular Masuk Rumah dan Hewan Lain yang Datang ke Halaman',
     'description' => 'Arti ular, lebah, laba-laba, rusa, kera, dan burung yang masuk rumah menurut Primbon Jawa, serta langkah aman menghadapinya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Ular masuk rumah hampir selalu dianggap pertanda buruk. Kitab Primbon malah berkata sebaliknya.',
     'sections' => 
     [
+      [
+        'Semua orang naik ke kursi',
+        [
+          '"Ula! Ula!" Satu teriakan cukup untuk membuat seisi rumah melompat ke atas kursi. Bapak mencari galah, tetangga datang membawa sarung, dan si ular yang ketakutan justru menyelinap di balik lemari. Setelah keadaan aman, barulah seorang tua berkata pelan, "Itu mungkin tamu."',
+          'Reaksi kedua sering membuat anak muda bingung. Bagaimana mungkin hewan yang tadi mengancam disebut tamu? Untuk memahaminya, kita perlu masuk ke dunia petani yang hidup berdampingan dengan ular sepanjang tahun.',
+          [
+            'kutip' => 
+            [
+              'Ula marani gepuk',
+              'Ular mendatangi pemukulnya. Ungkapan tentang orang yang tanpa sadar mendekati bahaya.',
+            ],
+          ],
+        ],
+      ],
       [
         'Langkah aman lebih dulu',
         [
@@ -647,6 +796,29 @@ return [
         [
           'Rusa, kera, dan lutung yang datang ke permukiman biasanya kehilangan habitat. Jangan ditangkap untuk dipelihara. Hubungi balai konservasi sumber daya alam agar ditangani dengan benar.',
           'Kalau ularnya hanya muncul saat tidur, artinya ada di [arti mimpi ular](/artikel/arti-mimpi-ular/).',
+        ],
+      ],
+      [
+        'Ular sawah dan Dewi Sri',
+        [
+          'Cerita rakyat menghubungkan ular sawah dengan Dewi Sri. Ketika seekor ular besar masuk ke rumah petani, sebagian orang membakar kemenyan, menaburkan beras, lalu menggiringnya keluar dengan sopan. Membunuhnya dikhawatirkan mendatangkan gagal panen.',
+          'Pengetahuan pertanian menjelaskan sisi lain. Ular memakan tikus. Sawah yang kehilangan ular akan dipenuhi hama, dan panen benar-benar terancam. Orang dulu mungkin menyampaikan pengetahuan itu lewat cerita seorang dewi karena cerita lebih sulit dilupakan.',
+          'Meski begitu, rasa hormat tidak menghilangkan bahaya. Leluhur kita juga banyak yang meninggal karena gigitan ular berbisa. Hormati hewannya dari jarak aman, lalu serahkan penanganannya kepada orang yang terlatih.',
+        ],
+      ],
+      [
+        'Naga di bawah gong',
+        [
+          'Pada perangkat gamelan tua, penyangga gong sering diukir berbentuk naga. Kepalanya bermahkota, dan tubuhnya melingkari tempat bunyi paling dalam berasal. Pewayangan menempatkan naga sebagai penjaga bumi. Dalam cerita-cerita itu, ular besar memegang tugas yang mulia.',
+          'Orang yang tumbuh dengan gambaran tersebut tidak heran ketika kitab menyambut ular dengan kata selamat. Rasa takut dan rasa hormat bisa tinggal di kepala yang sama. Sekarang pun kita masih merasakannya sewaktu melihat ular sawah menyeberang jalan: mundur dua langkah, lalu diam memperhatikannya sampai hilang.',
+        ],
+      ],
+      [
+        'Tanda bahwa rumah perlu diperhatikan',
+        [
+          'Setiap hewan dalam tabel membawa kabar tentang kedudukan, harta, atau halangan. Kalau kita memindahkan pandangan dari langit ke halaman, kedatangan hewan juga membawa kabar tentang lingkungan. Lebah mencari bunga, tikus mencari sisa makanan, kera kehilangan hutan.',
+          'Ular di dapur bisa berarti ada celah di bawah pintu dan sarang tikus di belakang lemari. Ambil senter dan sarung tangan akhir pekan ini. Rapikan kayu, tutup lubang, dan potong rumput.',
+          'Setelah selesai, bagikan sebagian hasil bersih-bersih yang masih layak pakai. Sedekah yang dianjurkan kitab terpenuhi, rumah menjadi aman, dan ular mendapat alasan untuk mencari tempat lain yang lebih cocok baginya.',
         ],
       ],
     ],

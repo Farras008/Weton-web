@@ -4,12 +4,26 @@ return [
   [
     'title' => 'Bulan Baik untuk Menikah Menurut Primbon Jawa',
     'description' => 'Daftar bulan baik dan kurang baik untuk menikah menurut Primbon Jawa, syarat Anggarakasih, dan cara memilih tanggal dengan bijak.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '5 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Setelah lamaran, pertanyaan berikutnya hampir selalu sama: menikahnya bulan apa?',
     'sections' => 
     [
+      [
+        'Kalender yang dibawa ke meja makan',
+        [
+          'Lamaran sudah diterima minggu lalu. Malam ini kedua keluarga duduk mengelilingi meja dengan kalender, buku catatan, dan sebuah Primbon yang sampulnya lepas. Pakde membasahi ujung jari, membalik halaman, kemudian menghitung pelan. Calon pengantin saling lirik karena gedung yang mereka incar hanya kosong pada satu tanggal.',
+          'Adegan ini terjadi di banyak rumah Jawa. Menentukan tanggal pernikahan berarti mempertemukan harapan dua keluarga, kesibukan kerja, dan rasa hormat kepada orang yang lebih tua. Hitungan bulan menjadi pintu masuk percakapan itu.',
+          [
+            'kutip' => 
+            [
+              'Rukun agawe santosa, crah agawe bubrah',
+              'Rukun membuat kuat, bertengkar membuat rusak. Pegangan ketika dua keluarga punya hitungan berbeda.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tabel 12 bulan untuk pernikahan',
         [
@@ -142,18 +156,61 @@ return [
           'Perhitungan kecocokan pasangan dibahas terpisah di halaman [cek kecocokan jodoh](/cek-kecocokan-jodoh.php).',
         ],
       ],
+      [
+        'Mengapa orang dulu begitu hati-hati?',
+        [
+          'Pernikahan zaman dulu menguras lumbung. Kerbau disembelih, beras dikumpulkan, dan tetangga membantu sampai berhari-hari. Kalau hujan deras merusak jalan atau panen gagal, acara bisa berantakan. Orang memilih waktu ketika hasil bumi mencukupi dan warga punya tenaga.',
+          'Ada pula rasa takut yang lebih halus. Pasangan yang mengalami kesulitan setelah menikah akan mengingat kembali harinya. Orang tua tidak ingin disalahkan, dan mereka juga tidak ingin menyesal. Dengan mengikuti petung, mereka merasa sudah melakukan yang terbaik.',
+          'Memahami perasaan ini membuat percakapan lebih mudah. Ketika ibu bertanya tentang bulan, mungkin yang sebenarnya ingin ia katakan adalah, "Ibu takut kamu susah."',
+        ],
+      ],
+      [
+        'Hari duka yang tidak dipakai untuk pesta',
+        [
+          'Keluarga Jawa mengenal geblag, hari meninggalnya seseorang. Banyak yang menghindari pernikahan pada hari dan pasaran yang sama dengan wafatnya orang tua. Bayangkan pengantin yang harus tersenyum kepada tamu pada hari ketika seluruh keluarganya biasa berziarah.',
+          'Kebiasaan ini menghormati ingatan. Kesedihan mendapat waktunya, kegembiraan pun mendapat waktunya. Sebagian keluarga memilih cara lain dengan mengunjungi makam bersama calon pengantin sebelum acara. Restu dimohon lewat doa, dan nama yang sudah tiada tetap ikut disebut dalam pernikahan itu.',
+          'Apa pun tanggal yang akhirnya dipilih, tulis alasannya. Bertahun-tahun kemudian, anakmu akan senang mendengar kisah kalender, gedung yang hampir penuh, dan pakde yang salah menghitung dua kali.',
+        ],
+      ],
+      [
+        'Tanya jawab',
+        [
+          [
+            'tanya' => 
+            [
+              'Bulan apa yang paling baik untuk menikah?' => 'Kitab menilai Jumadilakhir, Rejeb, Ruwah, dan Besar sebagai bulan yang baik.',
+              'Apakah menikah di bulan Sura pasti sial?' => 'Tidak ada bukti untuk itu. Larangannya berasal dari kepercayaan dan rasa hormat pada bulan prihatin.',
+              'Bagaimana kalau hanya sempat di bulan yang dihindari?' => 'Bicarakan dengan orang tua, jelaskan alasannya, lalu adakan secara sederhana dengan doa bersama.',
+            ],
+          ],
+        ],
+      ],
     ],
   ],
   'peningset-lamaran-jawa' => 
   [
     'title' => 'Peningset dalam Lamaran Jawa: Isi, Makna, dan Susunannya',
     'description' => 'Arti peningset atau seserahan lamaran adat Jawa, isi enam joli menurut Primbon, maknanya, dan versi sederhana masa kini.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Peningset berasal dari kata singset yang berarti kencang. Pemberian ini menandai bahwa ikatan dua keluarga mulai dieratkan.',
     'sections' => 
     [
+      [
+        'Mobil terakhir membawa pisang raja',
+        [
+          'Rombongan sudah hampir berangkat ketika seseorang berteriak bahwa pisangnya tertinggal. Dua sisir pisang raja diambil dari meja, dilap, lalu dipangku dengan hati-hati sepanjang jalan. Bagi yang tidak mengenal maknanya, itu hanya buah. Bagi budhe yang memangkunya, kalau pisang itu lecet, separuh doanya terasa ikut lecet.',
+          'Seserahan memang membuat barang biasa menjadi istimewa. Kain yang bisa dibeli di pasar, cermin kecil, atau sepasang sandal berubah arti setelah ditata, dibungkus, dan dibawa oleh orang yang menyayangimu.',
+          [
+            'kutip' => 
+            [
+              'Asah, asih, asuh',
+              'Saling mengasah, saling mengasihi, dan saling merawat. Bekal yang diharapkan tumbuh setelah ikatan dimulai.',
+            ],
+          ],
+        ],
+      ],
       [
         'Apa itu peningset?',
         [
@@ -253,6 +310,22 @@ return [
         ],
       ],
       [
+        'Dari nontoni sampai ikatan dieratkan',
+        [
+          'Pada masa ketika pemuda dan gadis jarang bertemu, keluarga mengenal nontoni. Pihak laki-laki datang berkunjung, dan si gadis keluar membawa minuman. Beberapa detik saat gelas diletakkan menjadi kesempatan untuk saling melihat. Setelah itu, utusan bertanya apakah sang gadis sudah ada yang memiliki.',
+          'Pertanyaan itu disampaikan dengan perumpamaan. Mereka mungkin berkata sedang mencari bunga yang belum dipetik. Jawabannya juga dibungkus halus supaya pihak yang ditolak tidak kehilangan muka. Bahasa berputar panjang karena perasaan dua keluarga sedang dijaga.',
+          'Peningset datang setelah semua jelas. Ikatannya dieratkan, seperti kain yang dililitkan pada pinggang sebelum orang bekerja.',
+        ],
+      ],
+      [
+        'Sirih ayu dan daun yang bertemu ruas',
+        [
+          'Dalam sirih ayu, orang mencari daun yang urat-uratnya bertemu, disebut temu rose. Bentuk itu menjadi lambang dua jalan yang bertemu di satu titik. Mencarinya membutuhkan kesabaran karena harus membolak-balik banyak daun. Sirih dipilih seperti orang memilih kata pada percakapan penting.',
+          'Mengunyah sirih dulu juga menjadi tanda ramah. Tamu yang datang disuguhi kinang sebelum ditanya keperluannya. Dengan membawa sirih, keluarga pria seolah berkata bahwa mereka datang dengan niat baik.',
+          'Kalau kamu sedang menyusun seserahan, sisipkan sesuatu yang bercerita. Buku yang kalian baca bersama, resep ibu, atau foto kedua keluarga. Barang mahal akan aus. Cerita yang menempel pada barang kecil bisa ikut berpindah rumah berkali-kali.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -271,12 +344,26 @@ return [
   [
     'title' => 'Pasang Tarub: Arti Janur, Tebu, Pisang, dan Kelapa',
     'description' => 'Makna pasang tarub dan tuwuhan dalam pernikahan Jawa, isi perlengkapannya, cara memilih hari, dan kisah Jaka Tarub.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Begitu janur melengkung di depan rumah, seluruh kampung tahu bahwa di sana ada yang akan menikah.',
     'sections' => 
     [
+      [
+        'Palu pertama dan kopi yang tidak berhenti',
+        [
+          'Bambu diturunkan dari truk, dan sejak itu dapur tidak pernah sepi. Bapak-bapak mengukur halaman, yang muda memanjat, yang tua memberi perintah dari kursi. Setiap setengah jam kopi datang. Pekerjaan sebenarnya bisa selesai lebih cepat kalau orang tidak terlalu banyak bercanda, tetapi tidak ada yang ingin mempercepatnya.',
+          'Ketika janur kuning akhirnya melengkung di depan pagar, rumah itu berubah. Orang yang lewat memperlambat motor, membaca nama pengantin, lalu tersenyum.',
+          [
+            'kutip' => 
+            [
+              'Holopis kuntul baris',
+              'Seruan saat orang mengangkat beban bersama-sama. Semangat yang hidup dalam rewang dan mendirikan tarub.',
+            ],
+          ],
+        ],
+      ],
       [
         'Apa itu tarub?',
         [
@@ -378,18 +465,61 @@ return [
           'Tenda besi sudah menggantikan anyaman daun kelapa, dan banyak pernikahan diadakan di gedung. Tuwuhan tetap dipasang di pintu masuk sebagai hiasan. Kalau diadakan di gedung, tanyakan aturan membawa tanaman dan siapkan orang yang membersihkannya setelah acara.',
         ],
       ],
+      [
+        'Ki Ageng Tarub dan anyaman daun kelapa',
+        [
+          'Kebiasaan memasang bleketepe, anyaman daun kelapa untuk atap, dihubungkan dengan Ki Ageng Tarub. Ia dikisahkan hendak menikahkan putrinya, Dewi Nawangsih, dengan Raden Bondan Kejawan. Rumahnya terlalu kecil untuk menampung tamu. Ki Ageng lalu menganyam daun kelapa dan memasangnya sebagai peneduh tambahan.',
+          'Cerita itu enak didengar karena persoalannya masih sama. Rumah tidak cukup besar, tamu banyak, dan orang tua ingin memberikan yang terbaik. Jawabannya bukan istana baru. Ia memakai daun yang tumbuh di halaman, lalu mengerjakannya dengan tangan.',
+          'Menurut babad, keturunan Bondan Kejawan dan Nawangsih kelak berhubungan dengan raja-raja Mataram. Dari halaman yang sempit itu, sebuah garis cerita yang panjang dimulai.',
+        ],
+      ],
+      [
+        'Tuwuhan sebagai taman kecil penuh doa',
+        [
+          'Berdirilah sebentar di depan pintu hajatan. Pisang yang matang di pohonnya menggambarkan orang dewasa yang siap berumah tangga. Tunas pisang tumbuh dari induknya, sehingga satu tanaman jarang benar-benar habis. Padi merunduk ketika berisi. Kelapa muda menyimpan air bening di balik kulit yang keras.',
+          'Orang dulu tidak menulis semua doa itu di kertas. Mereka mengikatnya di kanan dan kiri pintu, lalu membiarkan tamu berjalan di tengahnya. Anak-anak yang bertanya "kenapa ada pisang?" memperoleh pelajaran pertamanya tentang pernikahan.',
+          'Kalau acaramu berada di gedung, ceritakan makna tersebut lewat kartu kecil atau pembawa acara. Tuwuhan akan berhenti menjadi pajangan dan kembali berbicara.',
+        ],
+      ],
+      [
+        'Tanya jawab',
+        [
+          [
+            'tanya' => 
+            [
+              'Kapan tarub dipasang?' => 'Umumnya satu sampai beberapa hari sebelum acara. Kitab memberi beberapa cara menghitung harinya.',
+              'Apa bedanya tarub dan tuwuhan?' => 'Tarub adalah atap atau tenda. Tuwuhan adalah susunan tanaman di kanan dan kiri pintu.',
+              'Apakah tuwuhan boleh dimakan setelah acara?' => 'Pisang dan kelapanya boleh dibagikan kalau masih segar dan bersih. Janur bisa dijadikan kompos.',
+            ],
+          ],
+        ],
+      ],
     ],
   ],
   'siraman-pengantin-jawa' => 
   [
     'title' => 'Siraman Pengantin Jawa: Urutan, Perlengkapan, dan Maknanya',
     'description' => 'Tata cara siraman calon pengantin Jawa: air setaman, orang yang memandikan, pecah klenting, dodol dawet, dan maknanya.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Siraman adalah saat orang tua memandikan anaknya untuk terakhir kali sebelum ia membangun keluarga sendiri.',
     'sections' => 
     [
+      [
+        'Gayung yang gemetar di tangan ayah',
+        [
+          'Ayah tidak banyak bicara sejak pagi. Ketika gilirannya tiba, ia menciduk air bunga, mengangkat gayung, lalu berhenti. Dulu tangan yang sama memandikan anak ini di baskom plastik. Air akhirnya mengalir di rambut putrinya, dan semua orang pura-pura sibuk mencari tisu.',
+          'Siraman menyimpan momen yang sulit diulang. Orang tua sedang melepaskan, anak sedang bersiap pergi, dan keduanya diberi waktu beberapa menit untuk menyatakannya lewat air.',
+          [
+            'kutip' => 
+            [
+              'Kasih ibu sepanjang jalan, kasih anak sepanjang galah',
+              'Peribahasa yang dikenal luas di Indonesia ini sering terasa benar ketika orang tua memandikan anaknya untuk terakhir kali.',
+            ],
+          ],
+        ],
+      ],
       [
         'Makna siraman',
         [
@@ -497,6 +627,22 @@ return [
         ],
       ],
       [
+        'Kembang setaman dan arti tiap kelopaknya',
+        [
+          'Mawar, melati, dan kenanga mengapung di permukaan air. Dalam penafsiran yang umum, mawar mengajarkan ketulusan karena durinya mengingatkan bahwa cinta memerlukan kehati-hatian. Melati kecil dan putih, melambangkan hati yang bersih. Kenanga mengajak orang mengenang kebaikan mereka yang mendahului.',
+          'Air dari beberapa rumah dicampur dalam satu wadah. Setelah menyatu, tidak ada lagi yang bisa memisahkan mana air dari sumur kakek dan mana dari kamar mandi tetangga. Pengantin menerima doa dari banyak tempat sekaligus.',
+          'Orang dulu juga percaya mandi bunga membersihkan sukerta, gangguan yang bisa menghalangi perjalanan hidup. Keyakinan itu boleh berbeda di setiap keluarga. Rasa segar dan ditemani orang tersayang bisa dirasakan siapa saja.',
+        ],
+      ],
+      [
+        'Rambut yang dipotong dan ditanam',
+        [
+          'Pada sebagian adat, sedikit rambut calon pengantin wanita dipotong lalu disatukan dengan rambut calon pengantin pria. Keduanya ditanam di halaman. Tindakan ini disebut tanam rikmo. Harapannya, kesialan ikut terkubur dan hubungan mereka berakar.',
+          'Setelah klenting pecah, ayah kadang menggendong putrinya masuk rumah. Gendongan terakhir ini hanya beberapa langkah. Punggung ayah mungkin tidak sekuat dulu, jadi kerabat berjaga di kiri kanan. Tidak ada yang keberatan kalau ia berjalan lambat.',
+          'Kalau orang tuamu tidak pandai mengungkapkan perasaan, jangan buru-buru mengisi kesunyian dengan musik keras. Biarkan bunyi air terdengar. Beberapa orang memang mengucapkan sayang dengan cara menuangkan gayung pelan-pelan supaya matamu tidak perih.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -515,12 +661,26 @@ return [
   [
     'title' => 'Malam Midodareni: Arti, Urutan Acara, dan Kisah di Baliknya',
     'description' => 'Makna malam midodareni sebelum akad nikah Jawa, tradisi nyantri, pakaian, hidangan, dan hubungannya dengan Nawangwulan.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Pada malam terakhir sebelum pernikahan, calon pengantin wanita dipercaya secantik bidadari.',
     'sections' => 
     [
+      [
+        'Kamar yang terang, rumah yang berbisik',
+        [
+          'Lampu kamar pengantin menyala sejak magrib. Di dalam, seorang perempuan duduk dengan riasan tipis dan kain truntum. Ia bisa mendengar suara calon suaminya di ruang depan, tetapi tidak boleh keluar. Sepupunya menempelkan telinga ke pintu, lalu melaporkan setiap kalimat dengan berbisik.',
+          'Besok semuanya akan berubah cepat. Malam ini waktu berjalan lambat, dan keluarga menyebutnya midodareni.',
+          [
+            'kutip' => 
+            [
+              'Sapa salah, seleh',
+              'Siapa yang bersalah akhirnya akan mengaku atau kalah. Cerita Jaka Tarub memperlihatkan betapa sulitnya menyimpan kebohongan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Asal kata midodareni',
         [
@@ -588,6 +748,22 @@ return [
         ],
       ],
       [
+        'Nawangwulan dan selendang di dasar lumbung',
+        [
+          'Jaka Tarub melihat tujuh bidadari mandi di telaga. Ia mengambil satu selendang dan menyembunyikannya. Ketika yang lain terbang pulang, Nawangwulan tertinggal sambil menangis. Jaka datang menolong, seolah-olah tidak tahu apa pun, lalu keduanya menikah dan mempunyai anak bernama Nawangsih.',
+          'Nawangwulan mampu menanak nasi satu bakul hanya dari setangkai padi. Ia meminta suaminya tidak membuka tutup kukusan. Rasa ingin tahu mengalahkan janji itu. Begitu tutup dibuka, kemampuannya hilang, dan ia harus menumbuk padi seperti perempuan lain.',
+          'Persediaan padi di lumbung cepat berkurang. Di dasarnya, ia menemukan selendang yang selama ini dicari. Saat itu ia mengerti semuanya. Ia terbang kembali ke kahyangan, dan dalam beberapa versi hanya turun pada malam tertentu untuk menyusui anaknya.',
+        ],
+      ],
+      [
+        'Dua janji yang dilanggar',
+        [
+          'Cerita itu sering dikenang karena romantis, padahal di tengahnya ada dua kesalahan yang jelas. Yang pertama terjadi sebelum pernikahan: seorang laki-laki mengambil jalan pulang seorang perempuan. Yang kedua terjadi di dapur, ketika ia tidak menghargai permintaan istrinya.',
+          'Orang tua yang menceritakannya pada malam midodareni sebenarnya sedang memberi nasihat. Jangan memulai rumah tangga dengan rahasia. Hormati batas pasanganmu meskipun kamu penasaran. Tanyakan sebelum membuka tutup apa pun, baik kukusan maupun pesan di ponselnya.',
+          'Kalau kamu akan menikah besok, pakai malam ini untuk satu pembicaraan jujur lewat orang yang dipercaya atau surat singkat. Sebutkan hal yang belum sempat dikatakan. Setelah itu tidurlah. Besok wajah yang tenang akan terlihat lebih cantik dan tampan daripada riasan apa pun.',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -606,12 +782,26 @@ return [
   [
     'title' => 'Upacara Panggih: Balangan Gantal, Wiji Dadi, hingga Sungkeman',
     'description' => 'Urutan upacara panggih atau temu manten Jawa, arti balangan gantal, injak telur, kacar-kucur, dulangan, dan sungkeman.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Panggih berarti bertemu. Inilah saat pengantin bertemu secara adat setelah sah menikah.',
     'sections' => 
     [
+      [
+        'Sirih melayang, tamu bersorak',
+        [
+          'Gending Kebo Giro terdengar, dan kedua pengantin berjalan saling mendekat. Beberapa langkah sebelum bertemu, mereka saling melempar gulungan sirih. Lemparan pengantin wanita meleset jauh. Tamu bersorak, pengantin pria tertawa, dan ketegangan sejak pagi pecah dalam satu detik.',
+          'Di balik suasana ringan itu, panggih menyusun sebuah cerita dari awal sampai akhir. Dua orang bertemu, saling melayani, diterima orang tua, menerima tanggung jawab, lalu bersimpuh.',
+          [
+            'kutip' => 
+            [
+              'Kaya mimi lan mintuna',
+              'Seperti mimi dan mintuna, sepasang belangkas yang selalu berjalan bersama. Doa supaya pengantin sulit dipisahkan.',
+            ],
+          ],
+        ],
+      ],
       [
         'Urutan upacara panggih',
         [
@@ -699,18 +889,61 @@ return [
           'Makna kacar-kucur dibahas lebih dalam di [artikel tersendiri](/artikel/kacar-kucur/).',
         ],
       ],
+      [
+        'Kembar mayang, bunga yang datang berpasangan',
+        [
+          'Kembar mayang dirangkai dari janur, daun, dan bunga pada sepasang batang pisang. Bentuknya seperti gunung kecil yang tumbuh dari tanah. Ada janur yang dibentuk keris, burung, belalang, dan payung. Setiap bentuk membawa harapan: perlindungan, semangat, ketekunan, sampai keberanian.',
+          'Dalam cerita yang dituturkan pranatacara, hiasan ini dipinjam dari taman para dewa. Karena dipinjam, setelah acara ia dikembalikan dengan cara dibuang di perempatan atau dilarung. Kebahagiaan pun dirasakan sebagai titipan yang perlu dirawat.',
+          'Para tetangga yang merangkainya biasanya bekerja sampai malam. Mereka memotong janur, menusukkan lidi, dan sesekali mengulang bagian yang robek. Pengantin mungkin hanya melihat hasilnya beberapa menit. Di dalamnya tersimpan jam kerja orang-orang yang mendoakannya.',
+        ],
+      ],
+      [
+        'Kain sindur dan punggung yang berjalan di depan',
+        [
+          'Sindur berwarna merah dan putih. Ibu menyampirkannya ke bahu kedua pengantin dari belakang, sedangkan ayah berjalan di depan sambil memegang ujungnya. Kedua anak itu melangkah di tengah. Tidak satu pun dari mereka bisa melihat jalan sejelas ayahnya.',
+          'Gambaran ini menjelaskan peran orang tua setelah pernikahan. Ayah memberi contoh, ibu memberi dorongan. Setelah sampai di kursi, sindur dilepas, dan pasangan itu harus menentukan langkahnya sendiri.',
+          'Kebiasaan memecahkan telur dan membasuh kaki kini dibicarakan banyak pasangan. Bicarakan pula bersama pasanganmu. Kalian bisa menjalankannya dengan pengertian bahwa keduanya akan saling merawat. Air di mangkuk itu cukup untuk dua pasang tangan.',
+        ],
+      ],
+      [
+        'Tanya jawab',
+        [
+          [
+            'tanya' => 
+            [
+              'Apakah panggih menggantikan akad nikah?' => 'Tidak. Panggih adalah upacara adat yang dilakukan setelah pernikahan sah menurut agama dan negara.',
+              'Berapa lama upacara panggih?' => 'Biasanya sekitar 30 menit sampai satu jam, tergantung kelengkapan susunan acaranya.',
+              'Bolehkah hanya memilih sebagian tahap?' => 'Boleh. Banyak keluarga memilih balangan gantal, kacar-kucur, dulangan, dan sungkeman.',
+            ],
+          ],
+        ],
+      ],
     ],
   ],
   'kacar-kucur' => 
   [
     'title' => 'Kacar-Kucur: Simbol Nafkah dalam Pernikahan Jawa',
     'description' => 'Arti kacar-kucur dalam pernikahan adat Jawa, isi bungkusannya, ucapan yang mengiringi, dan pesan keuangan bagi pasangan.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Suami menuangkan biji-bijian dan uang, istri menampungnya tanpa ada yang jatuh. Sederhana, tetapi pesannya panjang.',
     'sections' => 
     [
+      [
+        'Suara koin di pangkuan pengantin',
+        [
+          'Kantong kain dimiringkan perlahan. Beras kuning turun lebih dulu, disusul kacang, jagung, lalu koin yang beradu dengan bunyi kecil. Pengantin wanita menahan napas dan mengangkat ujung saputangannya. Seorang bibi berseru agar jangan ada yang jatuh, dan semua orang ikut memperhatikan butir terakhir.',
+          'Adegan itu selesai kurang dari dua menit. Pasangan yang sudah lama menikah biasanya menontonnya dengan senyum lain. Mereka tahu bahwa kantong yang sebenarnya akan dimiringkan setiap akhir bulan, dan bunyinya kadang tidak semerdu itu.',
+          [
+            'kutip' => 
+            [
+              'Gemi, nastiti, ngati-ati',
+              'Hemat, cermat, dan berhati-hati. Tiga kata yang sejak lama diajarkan untuk mengatur rumah tangga.',
+            ],
+          ],
+        ],
+      ],
       [
         'Apa itu kacar-kucur?',
         [
@@ -806,6 +1039,22 @@ return [
         ],
       ],
       [
+        'Celengan bambu di tiang rumah',
+        [
+          'Orang desa dulu melubangi ruas bambu pada tiang rumah untuk menyimpan uang. Koin dimasukkan sedikit demi sedikit. Untuk mengambilnya, tiang harus dibelah, sehingga orang berpikir panjang sebelum memakai simpanan. Ada pula celengan tanah liat berbentuk celeng atau babi hutan, asal kata celengan itu sendiri menurut banyak orang.',
+          'Lumbung padi bekerja dengan aturan serupa. Gabah untuk makan dipisahkan dari gabah untuk benih. Keluarga yang memakan benihnya akan kenyang sebulan dan bingung pada musim berikutnya. Prinsip ini sudah dipahami jauh sebelum orang mengenal dana darurat.',
+          'Biji-bijian di dalam kacar-kucur mengingatkan pada pemisahan tersebut. Ada yang dimakan, ada yang ditanam, ada yang disimpan.',
+        ],
+      ],
+      [
+        'Garwa, belahan jiwa yang ikut menghitung',
+        [
+          'Orang Jawa menyebut pasangan sebagai garwa. Kata itu sering dijelaskan sebagai sigaraning nyawa, belahan jiwa. Belahan jiwa berarti sakitnya satu orang terasa oleh yang lain, termasuk sakitnya melihat saldo menipis.',
+          'Banyak pertengkaran tentang uang berawal dari rasa malu. Seseorang menyembunyikan cicilan karena takut dianggap gagal. Ia berniat membereskannya sendirian, lalu masalahnya membesar. Mengaku lebih awal memang memerah telinga, tetapi memberi dua kepala untuk mencari jalan.',
+          'Malam setelah menerima gaji pertama sebagai pasangan, duduklah bersama. Letakkan semua angka di meja. Kalian tidak perlu sepakat dalam semua hal. Cukup mulai dengan satu kalimat, "Ini yang kita punya."',
+        ],
+      ],
+      [
         'Tanya jawab',
         [
           [
@@ -824,12 +1073,26 @@ return [
   [
     'title' => 'Hidangan Selamatan Pernikahan Jawa dan Maknanya',
     'description' => 'Arti apem, ketan, tumpeng robyong, nasi golong, bubur merah putih, dan hidangan lain dalam selamatan pernikahan Jawa.',
-    'reading_time' => '2 menit baca',
+    'reading_time' => '4 menit baca',
     'published_at' => '2026-12-22',
     'modified_at' => '2026-12-22',
     'intro' => 'Di dapur hajatan Jawa, makanan tidak hanya mengenyangkan. Setiap hidangan membawa nama yang dikenang dan doa yang dititipkan.',
     'sections' => 
     [
+      [
+        'Dapur yang bangun lebih dulu',
+        [
+          'Pukul tiga pagi, tungku sudah menyala. Seorang ibu memarut kelapa, yang lain mengaduk santan, dan budhe yang paling senior mencicipi tanpa sendok. Ia menuang sedikit kuah ke telapak tangan, mengecap, lalu berkata, "Kurang uyah." Kurang garam. Tidak ada yang berani membantah.',
+          'Dapur hajatan mempunyai pangkat dan rahasianya sendiri. Tamu akan memuji dekorasi, tetapi para ibu di belakang tahu bahwa nama baik tuan rumah juga ditentukan oleh nasi yang tidak keras.',
+          [
+            'kutip' => 
+            [
+              'Sapa weweh bakal pikoleh',
+              'Siapa yang memberi akan memperoleh. Pegangan orang yang datang membantu sebelum mempunyai hajat sendiri.',
+            ],
+          ],
+        ],
+      ],
       [
         'Tabel hidangan dan tujuannya',
         [
@@ -920,6 +1183,22 @@ return [
         [
           'Untuk 30 tetangga, siapkan satu tumpeng, urap, telur rebus, ayam, dan apem. Tambahkan bubur merah putih dalam porsi kecil. Lima hidangan itu sudah mewakili permohonan selamat, doa untuk leluhur, dan rasa syukur.',
           'Pembicara keluarga bisa menjelaskan arti setiap hidangan sebelum makan. Anak-anak jadi tahu bahwa makanan itu punya cerita.',
+        ],
+      ],
+      [
+        'Rewang dan buku catatan di laci',
+        [
+          'Tetangga datang membawa beras, telur, gula, atau tenaga. Tuan rumah mencatat semuanya dalam buku kecil. Kelak, ketika tetangga itu punya hajat, bantuan serupa dikembalikan. Sistem ini membuat keluarga sederhana mampu menjamu ratusan orang tanpa menanggung semua biaya sendirian.',
+          'Ada sisi beratnya. Catatan bantuan bisa terasa seperti utang, dan keluarga yang sedang kesulitan merasa malu. Beberapa kampung menyiasatinya dengan membatasi sumbangan atau menyederhanakan menu. Kesepakatan semacam ini menjaga bantuan tetap terasa sebagai pertolongan.',
+          'Di sela pekerjaan, percakapan mengalir. Kabar anak yang merantau, resep baru, dan nasihat rumah tangga berpindah sambil mengupas bawang. Banyak perempuan muda belajar tentang pernikahan di dapur orang lain.',
+        ],
+      ],
+      [
+        'Leluhur diundang lewat aroma',
+        [
+          'Ketika apem dan kolak ditujukan bagi leluhur, keluarga sedang mengingat orang yang semestinya ikut hadir. Kakek yang dulu ingin melihat cucunya menikah, atau ibu yang pergi terlalu cepat. Sebuah kursi mungkin tetap kosong, sementara makanan kesukaannya ada di tampah.',
+          'Sebagian keluarga menempatkan sajen di sudut rumah. Sebagian lagi memilih mendoakan dan membagikan semua hidangan. Perbedaan itu layak dibicarakan dengan hormat, sebab kedua belah pihak sama-sama membawa rasa cinta.',
+          'Tanyakan kepada keluarga pasanganmu hidangan apa yang tidak boleh terlewat. Jawabannya kadang tidak tertulis di Primbon mana pun: sambal buatan bulik, sayur lombok dari kampung, atau kue yang selalu dibeli mendiang ayah. Letakkan hidangan itu di meja, dan pernikahanmu akan terasa seperti rumah.',
         ],
       ],
       [
