@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Cek weton. Pengunjung mengisi satu kelahiran, membaca watak bayinya gratis, lalu membayar untuk hasil lengkap.
+ * Cek weton. Pengunjung mengisi satu kelahiran, membaca petikan watak bayinya gratis, lalu membayar untuk hasil lengkap.
  * Hasil lengkapnya dirender index.php lewat payment/kasera-result.php.
  */
 require_once __DIR__ . '/lib/PaymentService.php';
@@ -10,7 +10,6 @@ require_once __DIR__ . '/lib/ArticleData.php';
 require_once __DIR__ . '/lib/BirthArticle.php';
 require_once __DIR__ . '/lib/KalenderJawa.php';
 require_once __DIR__ . '/lib/WatakBayi.php';
-require_once __DIR__ . '/lib/WatakBayiTanggal.php';
 require_once __DIR__ . '/lib/ArtikelHitung.php';
 require __DIR__ . '/templates/hasil/alat.php';
 
@@ -43,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Cek Weton Online: Hitung Weton dan Neptu dari Tanggal Lahir | Weton Online</title>
-    <meta name="description" content="Cek weton dari tanggal lahir. Lihat hari, pasaran, dan neptumu, lalu baca watak bayi menurut Primbon Jawa secara gratis. Ada juga tabel neptu 35 weton dan cara menghitungnya.">
+    <meta name="description" content="Cek weton dari tanggal lahir. Lihat hari, pasaran, dan neptumu, lalu baca petikan watak bayi menurut Primbon Jawa secara gratis. Ada juga tabel neptu 35 weton dan cara menghitungnya.">
     <?php if ($lahir !== null): ?><meta name="robots" content="noindex"><?php endif; ?>
     <link rel="canonical" href="https://weton.online/cek-weton.php">
     <link rel="icon" type="image/png" href="/assets/favicon.png">

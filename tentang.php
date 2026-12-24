@@ -86,7 +86,7 @@ $isiKitab = [
     </section>
 
     <section class="hl-dua" aria-label="Gratis dan berbayar">
-        <article class="hl-kertas"><h2>Yang gratis</h2><ul class="hl-centang"><li>Weton, neptu, dan watak bayi</li><li>Pertemuan weton dan jumlah neptu berdua</li><li>Kalender Masehi, Hijriah, dan Jawa</li><li>Semua artikel</li></ul></article>
+        <article class="hl-kertas"><h2>Yang gratis</h2><ul class="hl-centang"><li>Weton, neptu, dan petikan watak bayi</li><li>Pertemuan weton dan jumlah neptu berdua</li><li>Kalender Masehi, Hijriah, dan Jawa</li><li>Semua artikel</li></ul></article>
         <article class="hl-gelap"><h2>Yang berbayar</h2><ul class="hl-centang"><li>Hasil cek weton lengkap, dua belas bab, <?= $rupiah(PaymentService::AMOUNT) ?></li><li>Hasil cek jodoh lengkap, <?= PaymentService::JODOH_BERBAYAR ? $rupiah(PaymentService::JODOH_AMOUNT) : 'sedang gratis' ?></li><li>Sekali bayar dengan QRIS, tanpa akun dan tanpa email</li></ul></article>
     </section>
 

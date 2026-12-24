@@ -9,7 +9,7 @@ Kalkulator Weton serta data Primbon tetap berbasis file PHP; MySQL dipakai untuk
 2. Satu-satunya konfigurasi aplikasi adalah environment variables yang dibaca oleh [config/config.php](config/config.php). Untuk local, salin `.env.example` menjadi `.env` lalu isi nilainya; loader kecil di `config/config.php` hanya mengisi environment variable yang belum ada. Untuk deployment, gunakan key yang sama pada panel hosting atau `.env` yang diunggah terpisah dari source code. File `.env` tidak di-commit.
 3. Atur `KASERA_ENV`, `KASERA_API_KEY`, `KASERA_WEBHOOK_SECRET`, `APP_URL`, dan kredensial `DB_*`. Daftarkan URL webhook HTTPS `https://domain-anda/api/kasera/notification` pada dashboard Kasera untuk mode test dan live (secret tiap mode berbeda).
 
-Beranda (`index.php`) hanya memuat isian cepat yang dikirim ke `cek-weton.php`. Halaman itu menampilkan bab Watak Bayi gratis lalu tombol bayar. Hasil lengkapnya dirender `index.php` lewat `payment/kasera-result.php`.
+Beranda (`index.php`) hanya memuat isian cepat yang dikirim ke `cek-weton.php`. Halaman itu menampilkan petikan Watak Bayi gratis lalu tombol bayar. Hasil lengkapnya dirender `index.php` lewat `payment/kasera-result.php`.
 
 Ada dua produk: pembacaan weton lengkap (`PaymentService::AMOUNT`, order `WETON-…`) dan kecocokan jodoh (`PaymentService::JODOH_AMOUNT`, order `JODOH-…`). Pembayaran jodoh dinyalakan atau dimatikan lewat `PaymentService::JODOH_BERBAYAR`. Untuk pesanan jodoh, data pria disimpan di `birth_date` dan `birth_time`, sedangkan data wanita ikut di kolom `weton`.
 

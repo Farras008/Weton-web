@@ -6,7 +6,7 @@ $tanya = [
     ['Bagaimana kalau tidak tahu jam lahirnya?', 'Coba kedua pilihan jam dan bandingkan. Weton dan neptunya bisa dilihat gratis. Orang tua biasanya masih ingat apakah kelahiran itu sebelum atau sesudah magrib.'],
     ['Apakah weton bayi bisa dicek?', 'Bisa. Masukkan tanggal lahir bayi, dan tanggal wetonan berikutnya ikut muncul. Banyak keluarga Jawa memakainya untuk menentukan hari selapanan, 35 hari setelah lahir.'],
     ['Apakah weton menentukan nasib?', 'Tidak. Weton adalah warisan budaya yang dipakai untuk bercermin dan berhati-hati. Keputusan tentang pekerjaan, kesehatan, dan pasangan tetap di tanganmu.'],
-    ['Berapa biayanya?', "Weton, neptu, dan watak bayi bisa dibaca gratis. Hasil lengkap dua belas bab $harga sekali bayar dengan QRIS, tanpa akun dan tanpa email."],
+    ['Berapa biayanya?', "Weton, neptu, dan petikan watak bayi bisa dibaca gratis. Hasil lengkap dua belas bab $harga sekali bayar dengan QRIS, tanpa akun dan tanpa email."],
 ];
 $nilai = ['Neptu hari' => ['Minggu' => 5, 'Senin' => 4, 'Selasa' => 3, 'Rabu' => 7, 'Kamis' => 8, 'Jumat' => 6, 'Sabtu' => 9], 'Neptu pasaran' => ['Legi' => 5, 'Pahing' => 9, 'Pon' => 7, 'Wage' => 4, 'Kliwon' => 8]];
 ?>
