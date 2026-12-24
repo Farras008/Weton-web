@@ -1,15 +1,7 @@
 <?php
 /** Etalase isi hasil lengkap di tampilan awal: angka, tujuh hitungan yang masih tertutup, dan cuplikan tiap bab. */
 $tahunIni = (int) ArtikelHitung::hariIni()->format('Y');
-$tertutup = [
-    ['dua', 'Sisa sembilan', 'Saling mencintai, banyak rezeki, banyak godaan, dan ' . (count(BacaanJodohData::ARTI_SEMBILAN) - 3) . ' kemungkinan lain'],
-    ['tunas', 'Hitungan empat', 'Gonto, Gembili, Sri, atau Punggel'],
-    ['matahari', 'Pertemuan hari', 'Kaya, dicintai orang banyak, atau sering bertengkar'],
-    ['mahkota', 'Hitungan tujuh', 'Dari Wasesa Segara sampai Lebu Katiup Angin'],
-    ['padi', 'Hitungan lima', 'Sri, Dana, Lara, Pati, atau Lungguh'],
-    ['kalender', 'Tanggal lahir Jawa', 'Wali, Penghulu, atau Pengantin'],
-    ['bintang', 'Hitungan tiga', 'Begja, Lara, atau Pati'],
-];
+$gambarTopik = [15 => 'hati', 16 => 'tunas', 17 => 'matahari', 22 => 'rumah', 23 => 'padi', 24 => 'dua', 25 => 'bintang'];
 ?>
 <section class="jd-etalase" id="isi-hasil" aria-labelledby="etalase-title">
     <header>
@@ -26,7 +18,7 @@ $tertutup = [
         <article class="jd-b-hitungan">
             <h3>Tujuh kartu nasib pasangan</h3>
             <p>Setiap kartu berisi petikan Primbon, maknanya untuk kalian, dan yang bisa dilakukan. Kartu mana yang keluar bergantung pada weton kalian.</p>
-            <ol><?php foreach ($tertutup as [$g, $nama, $bisa]): ?><li><?= $ikon($g) ?><b aria-hidden="true">?</b><strong><?= $nama ?></strong><span><?= $bisa ?></span></li><?php endforeach; ?></ol>
+            <ol><?php foreach (BacaanJodohData::TOPIK as $no => [$nama, , $bisa]): ?><li><?= $ikon($gambarTopik[$no]) ?><b aria-hidden="true">?</b><strong><?= $nama ?></strong><span><?= $bisa ?></span></li><?php endforeach; ?></ol>
         </article>
 
         <article class="jd-b-simpul">

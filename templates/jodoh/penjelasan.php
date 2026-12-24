@@ -12,9 +12,11 @@ $tanya = [
 <section class="jd-jelas" aria-labelledby="jelas-title">
     <div class="jd-contoh">
         <h2 id="jelas-title">Cara menghitung jodoh dari weton</h2>
-        <p>Setiap hari dan pasaran punya angka yang disebut neptu. Neptu kedua calon dijumlahkan, lalu sisa pembagiannya dicari artinya dalam kitab. Kita ambil satu contoh.</p>
+        <p>Setiap hari dan pasaran punya angka yang disebut neptu. Neptu kedua calon dijumlahkan, dibagi dengan angka tertentu, lalu sisanya dicari artinya dalam kitab. Angka pembaginya berbeda-beda, dan tiap pembagi membaca satu urusan.</p>
+        <dl class="jd-tabel"><?php foreach (BacaanJodohData::TOPIK as $no => [$topik, $cara]): ?><div><dt><?= $topik ?></dt><dd><?= $cara ?>. <small>No. <?= $no ?></small></dd></div><?php endforeach; ?></dl>
+        <h3>Contoh sepasang calon</h3>
         <p>Pihak pria lahir Rabu Pon. Rabu bernilai 7 dan Pon bernilai 7, jadi neptunya 14. Pihak wanita lahir Kamis Pahing, dengan nilai 8 dan 9, jadi neptunya 17. Jumlah mereka 31.</p>
-        <p>Dibagi lima, 31 bersisa 1. Hitungan lima menyebut sisa satu sebagai Sri, tanda rumah yang berkecukupan. Dengan hitungan sembilan ceritanya berbeda: 14 bersisa 5 dan 17 bersisa 8, dan kitab membaca pertemuan 5 dengan 8 sebagai banyak rintangan.</p>
+        <p>Untuk kecukupan dan ketenteraman, 31 dibagi lima dan bersisa 1. Sisa satu disebut Sri, tanda rumah yang berkecukupan. Untuk nasib hubungan ceritanya berbeda: 14 bersisa 5 dan 17 bersisa 8, dan kitab membaca pertemuan 5 dengan 8 sebagai banyak rintangan.</p>
         <p>Dari contoh ini terlihat bahwa satu hitungan saja belum cukup. Orang tua dulu membandingkan beberapa hasil sebelum memberi restu. Setelah restu turun, barulah keluarga membicarakan <a href="<?= ArticleData::temaPath('pengantin') ?>">adat pengantin</a> dari lamaran sampai panggih.</p>
     </div>
 

@@ -29,7 +29,7 @@ if ($r === null) unset($daftarIsi['rezeki']);
     <section class="bd-bab" id="hitungan" aria-labelledby="hitungan-title">
         <p class="eyebrow">Primbon Jawa No. <?= $e(BacaanDalam::gabung(array_map('strval', $nomor))) ?></p>
         <h3 id="hitungan-title">Kata kitab tentang kalian</h3>
-        <p class="bd-awal">Panel hijau berarti baik. Panel cokelat berarti kitab memberi peringatan, dan di sana kami tuliskan juga cara menjaganya.</p>
+        <p class="bd-awal">Setiap kartu menjawab satu pertanyaan tentang kalian. Caranya hampir selalu sama: neptu berdua dijumlahkan, dibagi dengan angka tertentu, lalu sisanya dicari artinya dalam kitab. Panel hijau berarti baik. Panel cokelat berarti kitab memberi peringatan, dan di sana kami tuliskan juga cara menjaganya.</p>
         <?php foreach ($h as $x) {
             $isi = [];
             if ($x['petikan'] !== null) $isi[] = ['petikan', 'Petikan Primbon', $x['petikan']];
@@ -42,8 +42,8 @@ if ($r === null) unset($daftarIsi['rezeki']);
             $kartu($gambar($x), $x['cara'], $x['nama'], $x['arti'], $isi, $kelasNilai[$x['nilai']], '<span class="bd-lencana">No. ' . $x['no'] . ', ' . lcfirst(BacaanJodoh::NAMA_NILAI[$x['nilai']]) . '</span>');
             echo '</div>';
         } ?>
-        <?php if (!in_array(22, $nomor, true)): ?><p class="jd-catatan">Hitungan tujuh (No. 22) tidak kami tampilkan. Jumlah neptu <?= $baca['jumlah'] ?> habis dibagi sepuluh, dan kitab tidak memberi hasil untuk keadaan itu.</p><?php endif; ?>
-        <?php if (!in_array(24, $nomor, true)): ?><p class="jd-catatan">Dua hitungan dengan tanggal Jawa (No. 24 dan 25) tidak kami tampilkan, karena salah satu dari kalian lahir sebelum 24 Maret 1936, ketika kalender Jawa memakai kurup yang berbeda.</p><?php endif; ?>
+        <?php if (!in_array(22, $nomor, true)): ?><p class="jd-catatan">Gambaran rumah tangga (No. 22) tidak kami tampilkan. Jumlah neptu <?= $baca['jumlah'] ?> habis dibagi sepuluh, dan kitab tidak memberi hasil untuk keadaan itu.</p><?php endif; ?>
+        <?php if (!in_array(24, $nomor, true)): ?><p class="jd-catatan">Kemantapan pasangan dan keberuntungan berdua (No. 24 dan 25) tidak kami tampilkan, karena salah satu dari kalian lahir sebelum 24 Maret 1936, ketika kalender Jawa memakai kurup yang berbeda.</p><?php endif; ?>
     </section>
 
     <section class="bd-bab" id="watak" aria-labelledby="watak-title">

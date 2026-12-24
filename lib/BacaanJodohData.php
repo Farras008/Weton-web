@@ -8,6 +8,17 @@ declare(strict_types=1);
  */
 final class BacaanJodohData
 {
+    /** Topik tiap hitungan untuk pembaca: [topik, cara hitung singkat, kemungkinan hasil]. */
+    public const TOPIK = [
+        15 => ['Nasib hubungan', 'Neptu masing-masing dibagi 9, lalu kedua sisanya dipasangkan', 'Saling mencintai, banyak rezeki, banyak godaan, dan lainnya'],
+        16 => ['Anak dan rezeki', 'Jumlah neptu dibagi 4', 'Gonto, Gembili, Sri, atau Punggel'],
+        17 => ['Kecocokan hari lahir', 'Hari lahir kalian dicocokkan dalam tabel, tanpa dibagi', 'Kaya, dicintai orang banyak, sering bertengkar, dan lainnya'],
+        22 => ['Gambaran rumah tangga', 'Jumlah neptu dibagi 10, atau dibagi 7 kalau sisanya lebih dari 7', 'Dari Wasesa Segara sampai Lebu Katiup Angin'],
+        23 => ['Kecukupan dan ketenteraman', 'Jumlah neptu dibagi 5', 'Sri, Dana, Lara, Pati, atau Lungguh'],
+        24 => ['Kemantapan pasangan', 'Neptu ditambah tanggal, bulan, dan tahun Jawa, lalu dibagi 9', 'Wali, Penghulu, atau Pengantin'],
+        25 => ['Keberuntungan berdua', 'Angka tanggal Jawa yang sama dibagi 3', 'Begja, Lara, atau Pati'],
+    ];
+
     /** No. 15: sisa pembagian sembilan kedua neptu, diurutkan dari yang kecil. */
     public const SEMBILAN = [
         '1-1' => 'cinta', '1-2' => 'baik', '1-3' => 'kuat', '1-4' => 'celaka', '1-5' => 'cerai', '1-6' => 'sulit', '1-7' => 'musuh', '1-8' => 'sengsara', '1-9' => 'lindung',

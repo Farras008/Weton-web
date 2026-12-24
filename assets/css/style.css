@@ -1045,6 +1045,12 @@ button:hover { transform: translateY(-1px); }
 .jd-contoh p { color: #40564b; font-size: 17px; line-height: 1.8; }
 .jd-contoh { max-width: 760px; }
 .jd-contoh p { margin-top: 14px; }
+.jd-contoh h3 { margin-top: 34px; color: var(--forest); font-family: 'Playfair Display', Georgia, serif; font-size: 26px; line-height: 1.2; letter-spacing: -.02em; }
+.jd-tabel { margin-top: 22px; border-bottom: 1px solid #dfcfaa; }
+.jd-tabel div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 22px; padding: 13px 0; border-top: 1px solid #dfcfaa; }
+.jd-tabel dt { color: var(--forest); font-size: 17px; font-weight: 700; line-height: 1.5; }
+.jd-tabel dd { color: #40564b; font-size: 16px; line-height: 1.6; }
+.jd-tabel small { color: #765a25; font-size: 14px; white-space: nowrap; }
 .jd-contoh a { color: #765a25; font-weight: 700; text-underline-offset: 4px; }
 .jd-tanya { max-width: 760px; margin-top: 52px; }
 .jd-tanya h2 { margin-bottom: 8px; }
@@ -1060,6 +1066,7 @@ button:hover { transform: translateY(-1px); }
     .jd-papan li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .jd-papan a { padding: 14px 14px 15px; }
     .jd-papan strong { font-size: 19px; overflow-wrap: anywhere; }
+    .jd-tabel div { grid-template-columns: minmax(0, 1fr); }
     .jd-musim { padding: 20px 17px 8px; }
     .jd-musim li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; }
     .jd-musim li > div { grid-column: 1 / -1; grid-row: 2; }

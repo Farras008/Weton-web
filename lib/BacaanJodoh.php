@@ -79,35 +79,35 @@ final class BacaanJodoh
 
         $sembilan = [$sisa($np, 9), $sisa($nw, 9)];
         [$judul, $nilai, $petikan, $makna, $saran] = BacaanJodohData::ARTI_SEMBILAN[BacaanJodohData::SEMBILAN[min($sembilan) . '-' . max($sembilan)]];
-        $hasil[] = ['no' => 15, 'cara' => 'Sisa sembilan', 'nama' => $judul, 'arti' => "Sisa pria $sembilan[0], sisa wanita $sembilan[1]", 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => $saran,
+        $hasil[] = ['no' => 15, 'cara' => BacaanJodohData::TOPIK[15][0], 'nama' => $judul, 'arti' => "Sisa pria $sembilan[0], sisa wanita $sembilan[1]", 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => $saran,
             'hitung' => "Neptu pria $np dan neptu wanita $nw masing-masing dibagi sembilan. Kedua sisanya, $sembilan[0] dan $sembilan[1], dicari bersama dalam tabel."];
 
         [$nama, $arti, $nilai, $petikan, $makna, $saran] = BacaanJodohData::EMPAT[$sisa($jumlah, 4)];
-        $hasil[] = ['no' => 16, 'cara' => 'Hitungan empat', 'nama' => $nama, 'arti' => ucfirst($arti), 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => $saran, 'hitung' => self::caraBagi($jumlah, 4)];
+        $hasil[] = ['no' => 16, 'cara' => BacaanJodohData::TOPIK[16][0], 'nama' => $nama, 'arti' => ucfirst($arti), 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => $saran, 'hitung' => self::caraBagi($jumlah, 4) . ' Urutannya: sisa 1 Gonto, 2 Gembili, 3 Sri, dan habis dibagi Punggel.'];
 
         $urut = [$p['hari'], $w['hari']];
         usort($urut, static fn(string $a, string $b): int => array_search($a, self::HARI, true) <=> array_search($b, self::HARI, true));
         [$petikan, $nilai, $makna] = BacaanJodohData::HARI[implode('-', $urut)];
-        $hasil[] = ['no' => 17, 'cara' => 'Pertemuan hari', 'nama' => $p['neptu']['hari'] . ' dan ' . $w['neptu']['hari'], 'arti' => $p['dalam']['lambangHari'][0] . ' bertemu ' . lcfirst($w['dalam']['lambangHari'][0]), 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => null, 'hitung' => null];
+        $hasil[] = ['no' => 17, 'cara' => BacaanJodohData::TOPIK[17][0], 'nama' => $p['neptu']['hari'] . ' dan ' . $w['neptu']['hari'], 'arti' => $p['dalam']['lambangHari'][0] . ' bertemu ' . lcfirst($w['dalam']['lambangHari'][0]), 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => null, 'hitung' => "Hari lahir kalian, {$p['neptu']['hari']} dan {$w['neptu']['hari']}, langsung dicari dalam tabel tanpa dibagi."];
 
         try { $tujuh = Marriage22::calculate($jumlah); } catch (LogicException) { $tujuh = null; }
         if ($tujuh !== null) {
             [$arti, $nilai, $petikan, $makna, $saran, $penolak] = BacaanJodohData::TUJUH[$tujuh['nama']];
-            $hasil[] = ['no' => 22, 'cara' => 'Hitungan tujuh', 'nama' => $tujuh['nama'], 'arti' => $arti, 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => $saran, 'contoh' => BacaanJodohData::SEHARI_HARI[$tujuh['nama']], 'penolak' => $penolak, 'hitung' => self::caraBagi($jumlah, $jumlah % 10 > 7 ? 7 : 10)];
+            $hasil[] = ['no' => 22, 'cara' => BacaanJodohData::TOPIK[22][0], 'nama' => $tujuh['nama'], 'arti' => $arti, 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => $saran, 'contoh' => BacaanJodohData::SEHARI_HARI[$tujuh['nama']], 'penolak' => $penolak, 'hitung' => $jumlah % 10 > 7 ? self::caraBagi($jumlah, 10) . ' Kitab hanya mengenal tujuh hasil, jadi pembaginya diganti 7 dan ' . ($jumlah % 7 === 0 ? 'hasilnya habis dibagi, yang berarti urutan ketujuh.' : 'sisanya menjadi ' . $jumlah % 7 . '.') : self::caraBagi($jumlah, 10)];
         }
 
         $lima = Marriage23::calculate($jumlah)['nama'];
         [$arti, $nilai, $makna, $saran] = BacaanJodohData::LIMA[$lima];
-        $hasil[] = ['no' => 23, 'cara' => 'Hitungan lima', 'nama' => $lima, 'arti' => $arti, 'nilai' => $nilai, 'petikan' => 'Yang baik jatuh pada Sri, Dana, dan Lungguh, sebaliknya pada: Lara, Pati.', 'contoh' => BacaanJodohData::SEHARI_HARI[$lima], 'makna' => $makna, 'saran' => $saran, 'hitung' => self::caraBagi($jumlah, 5)];
+        $hasil[] = ['no' => 23, 'cara' => BacaanJodohData::TOPIK[23][0], 'nama' => $lima, 'arti' => $arti, 'nilai' => $nilai, 'petikan' => 'Yang baik jatuh pada Sri, Dana, dan Lungguh, sebaliknya pada: Lara, Pati.', 'contoh' => BacaanJodohData::SEHARI_HARI[$lima], 'makna' => $makna, 'saran' => $saran, 'hitung' => self::caraBagi($jumlah, 5) . ' Urutannya: sisa 1 Sri, 2 Dana, 3 Lara, 4 Pati, dan habis dibagi Lungguh.'];
 
         // No. 24 dan 25 memerlukan tanggal, bulan, dan tahun Jawa; hanya tersedia untuk kelahiran sejak 24 Maret 1936.
         if ($p['dalam']['jawa'] !== null && $w['dalam']['jawa'] !== null) {
             $besar = $jumlah + self::neptuTanggal($p['dalam']['jawa']) + self::neptuTanggal($w['dalam']['jawa']);
             $asal = "Neptu hari, pasaran, tanggal, bulan, dan tahun Jawa kalian berjumlah $besar.";
             [$nama, $nilai, $petikan, $makna] = BacaanJodohData::TIGA_WALI[$besar % 3];
-            $hasil[] = ['no' => 24, 'cara' => 'Tanggal lahir Jawa', 'nama' => $nama, 'arti' => 'Satu dari tiga orang di meja akad', 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => null, 'hitung' => "$asal Dibagi sembilan, sisanya " . $besar % 9 . '.'];
+            $hasil[] = ['no' => 24, 'cara' => BacaanJodohData::TOPIK[24][0], 'nama' => $nama, 'arti' => 'Satu dari tiga orang di meja akad', 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => null, 'hitung' => "$asal Dibagi sembilan, " . ($besar % 9 === 0 ? 'tidak bersisa.' : 'sisanya ' . $besar % 9 . '.') . ' Sisa 1, 4, atau 7 berarti Wali. Sisa 2, 5, atau 8 berarti Penghulu. Sisa 3, 6, atau habis dibagi berarti Pengantin.'];
             [$nama, $nilai, $petikan, $makna] = BacaanJodohData::TIGA_BEGJA[$besar % 3];
-            $hasil[] = ['no' => 25, 'cara' => 'Hitungan tiga', 'nama' => $nama, 'arti' => 'Dari jumlah yang sama', 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => null, 'hitung' => "$asal Dibagi tiga, " . ($besar % 3 === 0 ? 'tidak bersisa.' : 'sisanya ' . $besar % 3 . '.')];
+            $hasil[] = ['no' => 25, 'cara' => BacaanJodohData::TOPIK[25][0], 'nama' => $nama, 'arti' => 'Dari jumlah yang sama', 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => null, 'hitung' => "$asal Dibagi tiga, " . ($besar % 3 === 0 ? 'tidak bersisa.' : 'sisanya ' . $besar % 3 . '.') . ' Urutannya: sisa 1 Begja, 2 Lara, dan habis dibagi Pati.'];
         }
         return $hasil;
     }
@@ -126,7 +126,7 @@ final class BacaanJodoh
     private static function simpulan(array $hitungan, array $nilai): array
     {
         $banyak = count($hitungan);
-        $sebut = static fn(int $n): string => BacaanDalam::gabung(array_map(static fn(array $h): string => "{$h['nama']} (No. {$h['no']})", array_values(array_filter($hitungan, static fn(array $h): bool => $h['nilai'] === $n))));
+        $sebut = static fn(int $n): string => BacaanDalam::gabung(array_map(static fn(array $h): string => lcfirst($h['cara']) . ($h['no'] === 17 ? '' : ' (' . $h['nama'] . ')'), array_values(array_filter($hitungan, static fn(array $h): bool => $h['nilai'] === $n))));
         $porsi = ($nilai[2] + $nilai[1] / 2) / $banyak;
         [$judul, $teks] = match (true) {
             $porsi >= .7 => ['Banyak yang merestui', 'Sebagian besar hitungan kitab menilai pertemuan kalian baik. Orang tua dulu akan lega membaca hasil seperti ini, lalu langsung membicarakan hari akadnya.'],
