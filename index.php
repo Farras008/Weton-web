@@ -476,15 +476,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
         </section>
     <?php endif; ?>
     <?php if ($_SERVER['REQUEST_METHOD'] !== 'POST'): ?>
-    <section class="guide-hub" id="panduan" aria-labelledby="guide-hub-title">
-        <div class="guide-hub-heading"><div><p class="eyebrow">Panduan Weton</p><h2 id="guide-hub-title">Mulai belajar dari yang paling dasar.</h2></div><p>Artikel ringkas untuk memahami weton, pasaran, dan neptu dengan konteks budaya yang mudah diikuti.</p></div>
-        <div class="guide-grid">
-            <?php foreach (ArticleData::ARTICLES as $slug => $article): ?>
-                <article class="guide-card"><p class="guide-category"><?= htmlspecialchars($article['category']) ?></p><h3><a href="<?= htmlspecialchars(ArticleData::path($slug)) ?>"><?= htmlspecialchars($article['title']) ?></a></h3><p><?= htmlspecialchars($article['description']) ?></p><footer><span><?= htmlspecialchars($article['reading_time']) ?></span><a href="<?= htmlspecialchars(ArticleData::path($slug)) ?>" aria-label="Baca <?= htmlspecialchars($article['title']) ?>">Baca artikel <span aria-hidden="true">→</span></a></footer></article>
-            <?php endforeach; ?>
-        </div>
-        <p class="guide-note">Artikel baru akan terus ditambahkan. Mulai dari panduan dasar, baca <a href="/artikel/">artikel weton menurut tanggal lahir</a>, lalu gunakan kalkulator saat Anda siap mengetahui weton kelahiran.</p>
-    </section>
+    <?php require __DIR__ . '/templates/beranda.php'; ?>
     <?php endif; ?>
 </main>
 <footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav aria-label="Navigasi footer"><a href="#hitung-weton">Hitung Weton</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Kebijakan Privasi</a><a href="/kontak.php">Kontak</a></nav></footer>

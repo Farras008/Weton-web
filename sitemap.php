@@ -10,7 +10,7 @@ if ($bagian === '') {
     $sitemaps = array_merge(['utama', 'weton', 'budaya'], array_map('strval', BirthArticle::TAHUN_SITEMAP));
 } elseif ($bagian === 'utama') {
     $urls = [
-        '/' => '2026-12-22',
+        '/' => '2026-12-24',
         '/cek-kecocokan-jodoh.php' => '2026-12-22',
         '/artikel/' => BirthArticle::DIPERBARUI,
         '/tentang.php' => '2026-08-17',
