@@ -94,17 +94,19 @@ final class BacaanDalam
      * Tanggal baik untuk 90 hari ke depan. Untuk menikah pencarian diteruskan sampai 600 hari bila perlu,
      * karena hanya empat bulan Jawa yang dianggap baik.
      *
-     * @param string $naas weton hari naas pemilik hasil, dilewati untuk semua keperluan
+     * @param string|string[] $naas weton hari naas pemilik hasil (atau kedua calon pengantin), dilewati untuk semua keperluan
+     * @param int $batasNikah jumlah hari pencarian tanggal menikah sebelum daftar boleh berhenti
      */
-    public static function tanggalBaik(DateTimeImmutable $kini, string $naas, int $banyak = 6): array
+    public static function tanggalBaik(DateTimeImmutable $kini, string|array $naas, int $banyak = 6, int $batasNikah = 90): array
     {
+        $naas = (array) $naas;
         $hasil = ['nikah' => [], 'pindah' => [], 'usaha' => []];
         $adaSelasaKliwon = [];
         for ($i = 1; $i <= 600; $i++) {
             $dekat = $i <= 90;
             // Setelah 90 hari, cukup lengkapi daftar nikah bila tanggal pertamanya memang baru ada sesudah itu.
             $awal = $hasil['nikah'][0]['selisih'] ?? null;
-            if (!$dekat && $awal !== null && ($awal <= 90 || $i > $awal + 60)) break;
+            if ($i > $batasNikah && $awal !== null && ($awal <= $batasNikah || $i > $awal + 60)) break;
             $d = $kini->modify("+$i days");
             $j = KalenderJawa::get($d);
             $b = array_search($j['bulan'], KalenderJawa::BULAN, true) + 1;
@@ -112,10 +114,10 @@ final class BacaanDalam
             $w = str_replace('Minggu', 'Ahad', $tampil);
             [$hari, $pasaran] = explode(' ', $w);
 
-            if ($tampil === $naas || self::pantangan($w, $j['wuku'], $b, $j['tanggal']) !== '') continue;
+            if (in_array($tampil, $naas, true) || self::pantangan($w, $j['wuku'], $b, $j['tanggal']) !== '') continue;
             $kelompok = intdiv($b % 12, 3);
             $rahayu = in_array($hari, BacaanDalamData::RAHAYU[$kelompok], true);
-            $baris = static fn(string $catatan): array => ['selisih' => $i, 'tanggal' => self::tgl($d), 'weton' => $tampil, 'jawa' => $j['tanggal'] . ' ' . $j['bulan'] . ' ' . $j['tahun'], 'catatan' => $catatan];
+            $baris = static fn(string $catatan): array => ['selisih' => $i, 'tanggal' => self::tgl($d), 'weton' => $tampil, 'jawa' => $j['tanggal'] . ' ' . $j['bulan'] . ' ' . $j['tahun'], 'bulan' => $j['bulan'] . ' ' . $j['tahun'], 'catatan' => $catatan];
 
             if (in_array($b, BacaanDalamData::BULAN_NIKAH, true) && !in_array($b, BacaanDalamData::BULAN_HINDAR[$j['namaTahun']], true)
                 && ($rahayu || in_array($hari, BacaanDalamData::SARJU[$kelompok], true))
@@ -392,7 +394,7 @@ final class BacaanDalam
             uasort($ada, static fn(array $a, array $b): int => count($b) <=> count($a));
             if (count(reset($ada) ?: []) > 1) $ada = array_filter($ada, static fn(array $a): bool => count($a) > 1);
             $hasil = [];
-            foreach (array_slice($ada, 0, $banyak, true) as $sifat => $asal) $hasil[] = ['isi' => $daftar[$sifat], 'asal' => $asal];
+            foreach (array_slice($ada, 0, $banyak, true) as $sifat => $asal) $hasil[] = ['kunci' => $sifat, 'isi' => $daftar[$sifat], 'asal' => $asal];
             return $hasil;
         };
         return ['dibaca' => $dibaca, 'kuat' => $pilih(BacaanDalamData::KEKUATAN, 3), 'jaga' => $pilih(BacaanDalamData::JAGA, 2)];

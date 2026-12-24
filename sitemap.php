@@ -15,10 +15,10 @@ if ($bagian === '') {
         '/' => '2026-12-24',
         // Isi halaman ini memang berganti setiap hari.
         '/kalender/' => ArtikelHitung::hariIni()->format('Y-m-d'),
-        '/cek-kecocokan-jodoh.php' => '2026-12-22',
+        '/cek-kecocokan-jodoh.php' => '2026-12-24',
         '/artikel/' => BirthArticle::DIPERBARUI,
         '/tentang.php' => '2026-08-17',
-        '/kebijakan-privasi.php' => '2026-08-17',
+        '/kebijakan-privasi.php' => '2026-12-24',
         '/kontak.php' => '2026-08-17',
     ];
     foreach (ArticleData::ARTICLES as $slug => $article) $urls[ArticleData::canonicalPath($slug)] = $article['modified_at'];

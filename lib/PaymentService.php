@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/FullWetonReport.php';
+require_once __DIR__ . '/BacaanJodoh.php';
 
 final class PaymentDatabaseException extends RuntimeException
 {
@@ -28,10 +29,39 @@ final class PaymentService
 {
     /** Price for new Kasera payment requests; historic orders keep their stored amount. */
     public const AMOUNT = 2000;
+    /** Harga pembacaan kecocokan jodoh. */
+    public const JODOH_AMOUNT = 3000;
+    /** false: hasil kecocokan jodoh terbuka gratis selama uji coba. true: pengunjung membayar JODOH_AMOUNT lebih dulu. */
+    public const JODOH_BERBAYAR = false;
+
     public static function create(string $birthDate, string $birthTime): array
     {
-        $report = FullWetonReport::build($birthDate, $birthTime); $orderId = 'WETON-' . gmdate('Ymd') . '-' . strtoupper(bin2hex(random_bytes(6))); $accessToken = bin2hex(random_bytes(32)); $n = $report['neptu'];
-        $data = ['merchant_order_id'=>$orderId,'access_token_hash'=>hash('sha256',$accessToken),'birth_date'=>$birthDate,'birth_time'=>$birthTime,'weton'=>$n['weton'],'neptu_hari'=>$n['neptuHari'],'neptu_pasaran'=>$n['neptuPasaran'],'total_neptu'=>$n['totalNeptu'],'amount'=>self::AMOUNT];
+        return self::insert('WETON', self::AMOUNT, $birthDate, $birthTime, FullWetonReport::build($birthDate, $birthTime)['neptu']);
+    }
+
+    /** Pesanan kecocokan jodoh: data pria di kolom kelahiran, data wanita ikut di kolom weton. */
+    public static function createJodoh(string $priaLahir, string $priaWaktu, string $wanitaLahir, string $wanitaWaktu): array
+    {
+        $pria = BacaanJodoh::ringkas(BacaanJodoh::tanggalLahir($priaLahir, $priaWaktu, 'pria'), $priaWaktu);
+        $wanita = BacaanJodoh::ringkas(BacaanJodoh::tanggalLahir($wanitaLahir, $wanitaWaktu, 'wanita'), $wanitaWaktu);
+        return self::insert('JODOH', self::JODOH_AMOUNT, $priaLahir, $priaWaktu, ['weton' => $pria['weton'] . ' + ' . $wanita['weton'] . "|$wanitaLahir|$wanitaWaktu"] + $pria);
+    }
+
+    /** @return array{0: array{0: DateTimeImmutable, 1: string}, 1: array{0: DateTimeImmutable, 1: string}}|null data pria dan wanita, atau null untuk pesanan lain */
+    public static function pasangan(array $payment): ?array
+    {
+        if (!str_starts_with((string) $payment['merchant_order_id'], 'JODOH-')) return null;
+        if (!preg_match('/\|(\d{4}-\d{2}-\d{2})\|(siang|malam)$/', (string) $payment['weton'], $m)) throw new RuntimeException('Data pasangan pada pesanan tidak lengkap.');
+        return [
+            [BacaanJodoh::tanggalLahir((string) $payment['birth_date'], (string) $payment['birth_time'], 'pria'), (string) $payment['birth_time']],
+            [BacaanJodoh::tanggalLahir($m[1], $m[2], 'wanita'), $m[2]],
+        ];
+    }
+
+    private static function insert(string $kode, int $amount, string $birthDate, string $birthTime, array $n): array
+    {
+        $orderId = $kode . '-' . gmdate('Ymd') . '-' . strtoupper(bin2hex(random_bytes(6))); $accessToken = bin2hex(random_bytes(32));
+        $data = ['merchant_order_id'=>$orderId,'access_token_hash'=>hash('sha256',$accessToken),'birth_date'=>$birthDate,'birth_time'=>$birthTime,'weton'=>$n['weton'],'neptu_hari'=>$n['neptuHari'],'neptu_pasaran'=>$n['neptuPasaran'],'total_neptu'=>$n['totalNeptu'],'amount'=>$amount];
         try {
             database()->prepare("INSERT INTO payments (merchant_order_id,access_token_hash,birth_date,birth_time,weton,neptu_hari,neptu_pasaran,total_neptu,amount,status) VALUES (:merchant_order_id,:access_token_hash,:birth_date,:birth_time,:weton,:neptu_hari,:neptu_pasaran,:total_neptu,:amount,'PENDING')")->execute($data);
         } catch (PDOException $e) {

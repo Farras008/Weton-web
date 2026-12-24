@@ -1,5 +1,5 @@
 <?php
-$source = file_get_contents(__DIR__ . '/../index.php');
+$source = file_get_contents(__DIR__ . '/../index.php') . file_get_contents(__DIR__ . '/../templates/qris.php');
 foreach (['maxlength="2"', 'maxlength="4"', 'inputmode="numeric"', "replace(/\\D/g,'').slice(0,Number(input.dataset.dateDigits))", 'new Date(y,m,0).getDate()'] as $expected) {
     if (!str_contains($source, $expected)) throw new RuntimeException('Birth-date input constraint missing: ' . $expected);
 }

@@ -12,6 +12,13 @@ if (!PaymentService::sessionCanAccess($order, $_SESSION['weton_access'][$order] 
 $payment = PaymentService::findByOrderId($order);
 if (!$payment) { http_response_code(404); exit('Transaksi tidak ditemukan.'); }
 
+// Pesanan kecocokan jodoh punya halaman hasil sendiri.
+$pasanganLunas = PaymentService::pasangan($payment);
+if ($pasanganLunas !== null) {
+    require __DIR__ . '/../cek-kecocokan-jodoh.php';
+    exit;
+}
+
 // Reuse the established full report markup from index.php using only trusted,
 // server-authorized transaction data.
 $renderPaidReport = true;

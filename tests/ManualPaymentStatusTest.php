@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 
-$page = file_get_contents(__DIR__ . '/../index.php');
+$page = file_get_contents(__DIR__ . '/../templates/qris.php');
+foreach (['index.php', 'cek-kecocokan-jodoh.php'] as $file) {
+    if (!str_contains(file_get_contents(__DIR__ . '/../' . $file), "/templates/qris.php'")) throw new RuntimeException($file . ' does not load the QRIS window.');
+}
 $statusEndpoint = file_get_contents(__DIR__ . '/../payment/kasera-status.php');
 $resultEndpoint = file_get_contents(__DIR__ . '/../payment/kasera-result.php');
 
