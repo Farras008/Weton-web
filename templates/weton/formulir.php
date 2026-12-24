@@ -20,7 +20,7 @@ require __DIR__ . '/../roda.php';
         <output data-weton aria-live="polite" data-kosong="<?= $e($kosong) ?>"><?= $e($kosong) ?></output>
         <?php require __DIR__ . '/../isian-weton.php'; ?>
         <button type="submit">Lihat wetonku <span class="button-arrow" aria-hidden="true">→</span></button>
-        <p class="jd-kaki">Weton, neptu, dan tanggal Jawamu gratis. Hasil lengkapnya <?= $harga ?>, sekali bayar.</p>
+        <p class="jd-kaki">Weton, neptu, dan watak bayi gratis. Hasil lengkapnya <?= $harga ?>, sekali bayar.</p>
     </form>
     <?php if ($error !== ''): ?><div class="error jd-galat" id="hasil" tabindex="-1" role="alert"><?= $e($error) ?></div><?php endif; ?>
 </article>

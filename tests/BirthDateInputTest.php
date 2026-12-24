@@ -16,10 +16,10 @@ foreach ([[$data('29', '2', '2023'), 'tidak ada di kalender'], [$data('31', '4',
     $html = $buka($kirim);
     if (!str_contains($html, $pesan) || str_contains($html, 'data-kasera-payment-form')) throw new RuntimeException('Isian salah tidak ditolak: ' . json_encode($kirim));
 }
-foreach ([[$data('17', '5', '1998'), ['Kamu lahir pada Minggu Pahing', '20 Sura 1931', 'Pahang', 'value="1998-05-17"']], [$data('17', '5', '1998', 'malam'), ['Kamu lahir pada Senin Pon', '21 Sura 1931', 'value="malam"']], [$data('29', '2', '2024'), ['Kamu lahir pada Kamis']], [$data('5', '5', '1930'), ['Kamu lahir pada Senin']]] as [$kirim, $isi]) {
+foreach ([[$data('17', '5', '1998'), ['Kamu lahir pada Minggu Pahing', 'Neptu 14', 'Tanggal 17', 'Segala jenis pekerjaan dapat dikerjakannya', 'Banyak sahabatnya', 'value="1998-05-17"']], [$data('17', '5', '1998', 'malam'), ['Kamu lahir pada Senin Pon', 'Neptu 11', 'Tanggal 17', 'value="malam"']], [$data('29', '2', '2024'), ['Kamu lahir pada Kamis']], [$data('5', '5', '1930'), ['Kamu lahir pada Senin']]] as [$kirim, $isi]) {
     $html = $buka($kirim);
     foreach ([...$isi, 'data-produk="weton"', 'content="noindex"'] as $x) if (!str_contains($html, $x)) throw new RuntimeException('Pratinjau weton salah: ' . $x);
-    foreach (['Petikan Primbon', 'id="benang-merah"', 'Tanggal baik tiga bulan'] as $x) if (str_contains($html, $x)) throw new RuntimeException('Isi berbayar bocor di pratinjau: ' . $x);
+    foreach (['Nampaknya angkuh', 'samudana', 'Sura 1931', 'Wetonan berikutnya', 'id="benang-merah"', 'Tanggal baik tiga bulan'] as $x) if (str_contains($html, $x)) throw new RuntimeException('Isi berbayar bocor di pratinjau: ' . $x);
 }
 if (str_contains($buka(null), 'data-kasera-payment-form')) throw new RuntimeException('Tombol bayar tampil sebelum tanggal diisi.');
 echo "Birth date input tests passed\n";

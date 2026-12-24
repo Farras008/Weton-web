@@ -33,7 +33,7 @@ $kosong = "Hari ini {$hariIni['weton']}";
     <article class="mk-weton">
         <div class="mk-gambar"><?php foreach (['padi', 'bintang', 'wuku', 'pohon', 'kompas'] as $gambar) echo $ikon($gambar); ?></div>
         <h2>Cek Weton</h2>
-        <p>Weton, neptu, tanggal Jawa, dan wukumu terlihat gratis. Hasil lengkapnya dua belas bab, dari watak sampai kalender pribadi.</p>
+        <p>Weton, neptu, dan watak bayi bisa dibaca gratis. Hasil lengkapnya dua belas bab, dari watak sampai kalender pribadi.</p>
         <ul><li>Benang merah sifatmu</li><li>Pekerjaan dan musim rezeki</li><li>Tanggal dan jam baikmu</li></ul>
         <a href="/cek-weton.php">Cek wetonku <span aria-hidden="true">→</span></a><small>Hasil lengkap <?= $rupiah(PaymentService::AMOUNT) ?></small>
     </article>
