@@ -28,6 +28,7 @@ $ikon = static function (string $nama): string {
         'awas' => '<path d="M24 7 43 40H5Z"/><path d="M24 19v10M24 34v1"/>',
         'kalender' => '<rect x="8" y="11" width="32" height="29" rx="4"/><path d="M8 20h32M16 7v8M32 7v8M16 27h3M23 27h3M30 27h3M16 33h3M23 33h3"/>',
         'rumah' => '<path d="m5 25 12-7 3-8h8l3 8 12 7M11 23v17h26V23M20 40V29h8v11M17 18h14"/>',
+        'padi' => '<path d="M24 43V16"/><path d="M24 16c-4-3-4-8 0-12 4 4 4 9 0 12ZM24 25c-6 0-9-4-9-9 6 0 9 4 9 9ZM24 25c6 0 9-4 9-9-6 0-9 4-9 9ZM24 35c-6 0-9-4-9-9 6 0 9 4 9 9ZM24 35c6 0 9-4 9-9-6 0-9 4-9 9Z"/>',
         'wuku' => '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="7"/><path d="M24 7v10M24 31v10M7 24h10M31 24h10M12 12l7 7M29 29l7 7M36 12l-7 7M19 29l-7 7"/>',
     ][$nama] ?? '';
     return '<svg class="bd-ikon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $garis . '</svg>';

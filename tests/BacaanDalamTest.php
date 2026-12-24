@@ -84,6 +84,25 @@ for ($i = 0, $mulai = new DateTimeImmutable('2026-12-24'); $i < 400; $i += 5) {
 sama('Taliwangke', BacaanDalam::pantangan('Senin Kliwon', 'Wuye', 7, 1), 'Taliwangke wuku Wuye');
 sama('Samparwangke', BacaanDalam::pantangan('Senin Pon', 'Sinta', 7, 1), 'Samparwangke wuku Sinta');
 
+// Pal Srigati: tiap nilai di tabel punya arti, dan bacaannya cocok untuk contoh yang diketahui.
+$nilai = array_unique(array_merge(...array_map('array_values', array_values(PalSrigati::PAL_SRIGATI))));
+sort($nilai);
+sama($nilai, array_keys(BacaanDalamData::SRIGATI), 'Arti nilai Pal Srigati');
+foreach (PalSrigati::PAL_SRIGATI as $n => $isi) {
+    if (in_array(8, $isi, true) !== in_array($n, [8, 16], true)) throw new RuntimeException('Pemilik nilai 8 keliru.');
+    if (in_array(9, $isi, true) !== ($n === 11)) throw new RuntimeException('Pemilik nilai 9 keliru.');
+}
+$s = $baca('1998-05-17')['srigati'];
+sama(['24–30', '2022–2028', 5, '17 Mei 2028', 1, '30–36'], [$s['ini']['usia'], $s['ini']['tahun'], $s['ini']['nilai'], $s['sampai'], $s['nanti']['nilai'], $s['nanti']['usia']], 'Pal Srigati 17 Mei 1998');
+sama(1, count(array_filter(array_column($s['baris'], 'aktif'))), 'Satu masa aktif');
+sama(1, count(array_filter(array_column($tua['srigati']['baris'], 'aktif'))), 'Satu masa aktif untuk umur 96');
+
+foreach (['2026-12-24' => 0, '2015-08-11' => 0, '1998-05-17' => 1, '1967-01-02' => 1, '1966-01-02' => 2, '1900-01-01' => 2] as $tgl => $umur) {
+    $s = $baca((string) $tgl)['srigati'];
+    sama($umur, $s['umur'], "Golongan umur $tgl");
+    sama(10, count($s['baris']), "Jumlah musim $tgl");
+}
+
 // Semua kunci tanda dikenal dan semua tabel lengkap.
 $sifat = array_merge(array_keys(BacaanDalamData::KEKUATAN), array_keys(BacaanDalamData::JAGA));
 foreach (BacaanDalamData::TANDA as $jenis => $tabel) foreach ($tabel as $kunci => $tanda) {

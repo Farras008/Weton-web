@@ -56,6 +56,7 @@ final class BacaanDalam
             ],
             'kerja' => self::kerja($hari, $pasaran),
             'lintasan' => self::lintasan($lahir, $hari, $total, $kini),
+            'srigati' => self::srigati($lahir, $total, $kini),
             'waktu' => self::waktu($weton, $hari, $pasaran, $total, $kini, $jawa !== null),
             'benang' => self::benang([
                 'hari' => $hari, 'pasaran' => $pasaran, 'weton' => "$hari $pasaran", 'neptu' => $total, 'tanggal' => (int) $lahir->format('j'),
@@ -234,6 +235,66 @@ final class BacaanDalam
         if ($lain !== []) $teks .= ' Bidang ' . self::gabung(array_map($nama, $lain)) . ' juga ikut disebut, dan bisa menjadi pekerjaan kedua atau cara baru menjalankan bidang utamamu.';
 
         return ['hari' => $h, 'wiji' => $w, 'jumlah' => $jumlah, 'sisa' => $jumlah % 5, 'pasaran' => $p, 'simpulan' => $teks];
+    }
+
+    /** Pal Srigati: arti nilai sekarang, perbandingan dengan masa sebelum dan sesudahnya, puncak, dan seluruh lintasan. */
+    private static function srigati(DateTimeImmutable $lahir, int $total, DateTimeImmutable $kini): array
+    {
+        $tahun = (int) $lahir->format('Y');
+        $kunci = PalSrigati::getPeriodKeyForDateOfBirth($lahir, $kini);
+        $baris = [];
+        for ($k = 6, $akhir = min(108, max(60, $kunci + 12)); $k <= $akhir; $k += 6) {
+            $nilai = PalSrigati::getValue($total, $k);
+            $baris[$k] = ['usia' => $k - 6 . '–' . $k, 'tahun' => $tahun + $k - 6 . '–' . ($tahun + $k), 'nilai' => $nilai, 'nama' => BacaanDalamData::SRIGATI[$nilai][0], 'aktif' => $k === $kunci];
+        }
+        $ini = $baris[$kunci];
+        $gambar = static fn(int $n): string => BacaanDalamData::SRIGATI[$n][1];
+        // Saran mengikuti umur: anak dalam asuhan, orang dewasa, dan orang tua di atas 60 tahun.
+        $umur = $kunci <= 18 ? 0 : ($kunci <= 60 ? 1 : 2);
+        $pilih = static fn(string $anak, string $dewasa, string $tua): string => [$anak, $dewasa, $tua][$umur];
+
+        $dulu = null;
+        if (isset($baris[$kunci - 6])) {
+            $n = $baris[$kunci - 6]['nilai'];
+            $dulu = match (true) {
+                $n > $ini['nilai'] => "Enam tahun sebelumnya nilaimu $n, digambarkan sebagai {$gambar($n)}. Sekarang angkanya turun ke {$ini['nilai']}. Kalau masa ini terasa lebih berat daripada yang lalu, hitungan ini membacanya sebagai pergantian musim.",
+                $n < $ini['nilai'] => "Enam tahun sebelumnya nilaimu $n, digambarkan sebagai {$gambar($n)}. Sekarang angkanya naik ke {$ini['nilai']}, jadi jalan rezekimu dibaca lebih longgar daripada masa yang lalu.",
+                default => "Enam tahun sebelumnya nilaimu juga $n. Masa sekarang dibaca sebagai kelanjutan, dengan irama yang sudah kamu kenal.",
+            };
+        }
+
+        $nanti = null;
+        if (isset($baris[$kunci + 6])) {
+            $n = $baris[$kunci + 6]['nilai'];
+            $selisih = $n - $ini['nilai'];
+            $nanti = $baris[$kunci + 6] + ['mulai' => self::tgl($lahir->modify("+$kunci years")), 'teks' => match (true) {
+                $selisih >= 3 => "Nilainya naik jauh, dari {$ini['nilai']} ke $n. Gambarannya berpindah dari {$gambar($ini['nilai'])} ke {$gambar($n)}. " . $pilih('Sisa masa sekarang baik dipakai untuk belajar dan mengenali bakat.', 'Sisa masa sekarang baik dipakai untuk bersiap: rapikan utang, tambah keterampilan, dan rawat kenalan, supaya kamu siap ketika pintunya terbuka.', 'Sisa masa sekarang baik dipakai untuk menjaga kesehatan, supaya kelonggaran itu bisa dinikmati.'),
+                $selisih > 0 => "Nilainya naik dari {$ini['nilai']} ke $n, dari {$gambar($ini['nilai'])} ke {$gambar($n)}. Perubahannya pelan, jadi teruskan kebiasaan baik yang sudah berjalan" . $pilih('.', ' dan jangan buru-buru menambah beban.', ' dan biarkan orang yang lebih muda membantu.'),
+                $selisih === 0 => "Nilainya tetap $n, masih digambarkan sebagai {$gambar($n)}. Kebiasaan yang kamu bangun sekarang akan ikut terbawa selama enam tahun lagi, jadi pilih yang baik.",
+                $selisih > -3 => "Nilainya turun sedikit, dari {$ini['nilai']} ke $n, dari {$gambar($ini['nilai'])} ke {$gambar($n)}. " . $pilih('Membiasakan menabung sejak kecil akan sangat membantu.', 'Mulai kurangi pengeluaran yang tidak perlu sebelum masa itu datang.', 'Sederhanakan kebutuhan pelan-pelan, dan bicarakan dengan keluarga terdekat.'),
+                default => "Nilainya turun jauh, dari {$ini['nilai']} ke $n. Gambarannya berpindah dari {$gambar($ini['nilai'])} ke {$gambar($n)}. " . $pilih('Keluarga bisa menyiapkan tabungan sekolah selagi lapang.', 'Simpan hasil masa sekarang selagi lapang, karena masa berikutnya meminta hidup yang lebih sederhana.', 'Simpan sebagian untuk kesehatan selagi lapang, dan jangan sungkan menerima bantuan anak cucu.'),
+            }];
+        }
+
+        // Puncak dan titik terendah hanya dicari pada masa yang belum dilewati.
+        $sisa = array_filter($baris, static fn(int $k): bool => $k > $kunci, ARRAY_FILTER_USE_KEY);
+        $puncak = null;
+        if (count($sisa) > 1) {
+            $tinggi = max(array_column($sisa, 'nilai'));
+            $rendah = min(array_column($sisa, 'nilai'));
+            $masa = static fn(int $n): string => self::gabung(array_map(static fn(array $b): string => "umur {$b['usia']} ({$b['tahun']})", array_values(array_filter($sisa, static fn(array $b): bool => $b['nilai'] === $n))));
+            $pertama = array_values(array_filter($sisa, static fn(array $b): bool => $b['nilai'] === $tinggi))[0];
+            $puncak = $pertama + ['teks' => match (true) {
+                $ini['nilai'] > $tinggi => "Masa sekarang adalah nilai tertinggimu sampai umur " . array_key_last($baris) . ". Sesudahnya, nilai terbaik adalah $tinggi, yang jatuh pada {$masa($tinggi)}." . $pilih(' Kebiasaan baik dari masa ini akan menjadi bekal sampai dewasa.', ' Karena itu, hasil yang kamu simpan sekarang akan sangat berarti nanti.', ' Nikmati kelonggaran ini bersama keluarga.'),
+                $tinggi === $rendah => "Semua masa di depanmu bernilai $tinggi, digambarkan sebagai {$gambar($tinggi)}. Perjalanan rezekimu dibaca rata, tanpa lonjakan.",
+                default => "Nilai tertinggi yang menunggumu adalah $tinggi, digambarkan sebagai {$gambar($tinggi)}. Nilai itu jatuh pada {$masa($tinggi)}. " . $pilih('Yang dipelajari sejak sekarang akan terpakai ketika masa itu tiba.', 'Rencana besar yang butuh modal dan bantuan banyak orang bisa kamu arahkan ke masa itu.', 'Masa itu baik untuk mengumpulkan keluarga dan membagikan yang kamu punya.'),
+            }, 'jaga' => $tinggi === $rendah ? null : "Nilai terendahnya $rendah, yang jatuh pada {$masa($rendah)}. " . $pilih('Kebiasaan hidup sederhana akan membuatnya lebih ringan.', 'Siapkan cadangan sebelum masa itu datang, supaya kamu bisa menjalaninya dengan tenang.', 'Bicarakan kebutuhanmu dengan keluarga sebelum masa itu datang.')];
+        }
+
+        return [
+            'neptu' => $total, 'usia' => max(0, (int) $lahir->diff($kini)->format('%r%y')), 'ini' => $ini, 'arti' => BacaanDalamData::SRIGATI[$ini['nilai']],
+            'sampai' => self::tgl($lahir->modify("+$kunci years")), 'umur' => $umur, 'dulu' => $dulu, 'nanti' => $nanti, 'puncak' => $puncak, 'baris' => array_slice(array_values($baris), -10),
+        ];
     }
 
     /** Pal Yama dan Pal Iladuni per dua belas tahun, dipadukan dengan nilai Pal Srigati per enam tahun. */

@@ -205,6 +205,34 @@ final class BacaanDalamData
         'Ini masa mewariskan cerita, doa, dan nasihat.',
     ];
 
+    /** No. 96: [nama, artinya, tingkat, makna, saran] untuk tiap nilai Pal Srigati. Gambaran sawahnya tafsir kami; kitab hanya menyebut angka besar dan kecil. */
+    public const SRIGATI = [
+        1 => ['Bera', 'sawah yang sedang diistirahatkan', 'Paling sempit',
+            'Petani membiarkan sawahnya bera supaya tanah pulih sebelum ditanami lagi. Angka 1 kami baca seperti itu. Uang terasa pas-pasan, kabar baik jarang lewat, dan hasil kerja belum sebanding dengan tenaga yang keluar. Orang Jawa menyebut cara menjalaninya prihatin: hidup secukupnya, menahan keinginan, dan memperbanyak doa.',
+            'Jaga pengeluaran tetap dan tunda keputusan besar yang memakai uang pinjaman. Pakai waktunya untuk belajar satu keterampilan, karena tanah yang cukup istirahat akan lebih subur ketika ditanami.'],
+        2 => ['Nyebar', 'benih yang baru disebar', 'Sempit',
+            'Benih sudah ada di tanah, tetapi belum ada yang bisa dimakan. Angka 2 menggambarkan rezeki kecil yang datang sedikit demi sedikit. Kebutuhan pokok bisa tertutup kalau diatur, sedangkan kesenangan masih harus menunggu. Rasa lelah mudah muncul karena orang lain belum melihat hasil usahamu.',
+            'Pilih satu atau dua usaha, lalu rawat sampai jadi. Terlalu banyak benih yang disebar membuat airnya tidak cukup untuk semua.'],
+        3 => ['Tandur', 'bibit yang mulai ditanam', 'Mulai bergerak',
+            'Orang menanam padi sambil berjalan mundur, selangkah demi selangkah, sampai satu petak penuh. Angka 3 menggambarkan jalan rezeki yang mulai terbuka, tetapi setiap langkahnya meminta tenaga. Ada hasil kecil yang memberi semangat, dan masih banyak petak yang harus ditanami.',
+            'Buat jadwal kerja yang tetap, lalu simpan sebagian kecil setiap ada pemasukan. Menanam lebih cepat selesai kalau dikerjakan bersama, jadi terima ajakan orang yang bisa kamu percaya.'],
+        4 => ['Ijo', 'sawah yang mulai menghijau', 'Cukup',
+            'Sawah yang hijau membuat pemiliknya tenang. Angka 4 menggambarkan hidup yang cukup: kebutuhan terpenuhi, kenalan bertambah, dan rencana yang dulu tertunda mulai bisa dijalankan. Padi muda juga mengundang hama, jadi waspadai godaan belanja dan janji untung cepat.',
+            'Perbaiki alat kerja, rumah, atau kesehatanmu selagi keadaan longgar. Sisihkan cadangan sebelum menaikkan gaya hidup.'],
+        5 => ['Meteng', 'padi yang mulai berisi', 'Baik',
+            'Petani menyebut padi yang mulai berisi sedang meteng, hamil. Di beberapa desa, keluarga petani mengadakan selamatan keleman pada masa ini. Angka 5 dalam tabel Pal Srigati sudah termasuk tinggi, karena sebagian besar angkanya berada di bawah itu. Usaha yang kamu rawat mulai menampakkan isi, dan orang mulai berani menitipkan kepercayaan.',
+            'Selesaikan yang sudah kamu mulai sebelum membuka yang baru. Ingat siapa saja yang membantumu, lalu balas kebaikannya selagi kamu mampu.'],
+        6 => ['Kuning', 'padi yang menguning', 'Lapang',
+            'Padi yang menguning merunduk karena berisi. Angka 6 menggambarkan masa yang lapang: hasil kerja terlihat, peluang datang dari orang yang mengenalmu, dan hati lebih senang. Burung juga datang ketika padi menguning, jadi akan ada orang yang mendekat karena hasilmu.',
+            'Simpan hasilnya dalam bentuk yang tahan lama, misalnya tabungan, alat kerja, atau pendidikan. Tetaplah merunduk seperti padinya, supaya orang ikut senang melihatmu berhasil.'],
+        8 => ['Panen', 'saat padi dipotong', 'Sangat lapang',
+            'Angka 8 jarang muncul. Dalam tabel Pal Srigati hanya pemilik neptu 8 dan 16 yang mendapatkannya. Panen dikerjakan beramai-ramai, dan yang ikut bekerja pulang membawa bagian. Masa ini dibaca sebagai waktu menerima hasil dari kerja bertahun-tahun dengan hati yang ringan.',
+            'Berani mengambil kesempatan yang sudah lama kamu siapkan. Bagi hasilnya kepada orang yang ikut bekerja, dan sisihkan benih untuk musim berikutnya.'],
+        9 => ['Lumbung kebak', 'lumbung yang penuh', 'Paling lapang',
+            'Ini angka tertinggi, dan hanya pemilik neptu 11 yang mendapatkannya. Lumbung yang penuh membuat satu keluarga tenang sampai musim berikutnya. Masa ini dibaca sebagai puncak keberuntungan dan kegembiraan, ketika banyak pintu terbuka dalam waktu berdekatan.',
+            'Isi lumbung dipakai untuk hidup sampai panen berikutnya. Sesudah masa ini angkanya turun ke 2, jadi simpan sebagian besar hasilnya dan bantu orang yang dulu menolongmu.'],
+    ];
+
     /** No. 154: arah hidup menurut hari. */
     public const HARI_HIDUP = ['Ahad' => ['Selatan', 'Timur'], 'Senin' => ['Selatan'], 'Selasa' => ['Utara'], 'Rabu' => ['Utara', 'Timur'], 'Kamis' => ['Selatan', 'Timur'], 'Jumat' => ['Utara'], 'Sabtu' => ['Barat']];
 

@@ -37,10 +37,6 @@ $perbintangan = null;
 $watakKelahiran = null;
 $stylesheetVersion = filemtime(__DIR__ . "/assets/css/style.css");
 $visitorCount = 0;
-$palPeriodKey = null;
-$palValue = null;
-$palTimeline = [];
-$ageYears = null;
 $watakBayi = null;
 $watakBayiTanggal = null;
 $jodohRekomendasi = null;
@@ -103,31 +99,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
             $dalam = $reading['dalam']; $watakPasaran = $reading['watakPasaran']; $perbintangan = $reading['perbintangan']; $watakKelahiran = $reading['watakKelahiran'];
             $tanggalWetonTampil = $tanggalWeton->format("j") . " " . $bulanList[(int) $tanggalWeton->format("n")] . " " . $tanggalWeton->format("Y");
 
-            // Pal Srigati: compute using original date of birth (not shifted by malam)
-                try {
-                $ageInterval = $dob->diff(new DateTimeImmutable('now'));
-                $ageYears = $ageInterval->y;
-                $palPeriodKey = PalSrigati::getPeriodKeyForDateOfBirth($dob);
-                if (isset(PalSrigati::PAL_SRIGATI[$neptu["totalNeptu"]])) {
-                    $palValue = PalSrigati::getValue($neptu["totalNeptu"], $palPeriodKey);
-                    // limit timeline display to ages up to 60
-                    $palTimeline = PalSrigati::timelineForNeptu($neptu["totalNeptu"], 60);
-                } else {
-                    $palValue = null;
-                    $palTimeline = [];
-                }
-                    // Watak Bayi (No. 105)
-                    if (isset(WatakBayi::WATAK_BAYI[$neptu["totalNeptu"]])) {
             $watakBayi = $reading['watakBayi']; $watakBayiTanggal = $reading['watakBayiTanggal']; $jodohRekomendasi = $reading['jodoh'];
-                    } else {
-                        $watakBayi = null;
-                    }
-            } catch (Throwable $e) {
-                $palPeriodKey = null;
-                $palValue = null;
-                $palTimeline = [];
-                    $watakBayi = null;
-            }
         }
     }
 
@@ -391,57 +363,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
             <?php endif; ?>
             <?php require __DIR__ . '/templates/hasil/kerja.php'; ?>
 
-            <?php if (in_array($selectedService, ['rezeki', 'complete'], true)): ?>
-            <section class="pal-srigati-section" id="rezeki" aria-labelledby="pal-title">
-                <div class="pal-intro">
-                    <p class="eyebrow">Primbon Jawa No. 96</p>
-                    <h3 id="pal-title">Pal Srigati</h3>
-                    <p>Perubahan rejeki penghidupan dalam siklus enam tahunan menurut Primbon Jawa.</p>
-                </div>
-
-                <div class="pal-grid">
-                    <article class="pal-current-card">
-                        <p class="pal-card-kicker">Pal Srigati saat ini</p>
-                        <p class="pal-value"><?= $palValue !== null ? htmlspecialchars((string)$palValue) : '-' ?></p>
-                        <p class="pal-value-caption">Nilai periode kehidupanmu</p>
-                        <div class="pal-stat-grid">
-                            <div><small>Neptu kelahiran</small><strong><?= htmlspecialchars($neptu["totalNeptu"]) ?></strong></div>
-                            <div><small>Usia saat ini</small><strong><?= htmlspecialchars((string) ($ageYears ?? "-")) ?> <em>th</em></strong></div>
-                            <div><small>Periode aktif</small><strong><?= $palPeriodKey !== null ? ((int) $palPeriodKey - 6) . '–' . (int) $palPeriodKey : '-' ?> <em>th</em></strong></div>
-                        </div>
-                        <p class="pal-interpretation">
-                            <?php if ($palValue === 1): ?>
-                                Menurut keterangan Primbon, angka 1 merupakan nilai terendah dalam perhitungan Pal Srigati.
-                            <?php elseif ($palValue === 9): ?>
-                                Menurut keterangan Primbon, angka 9 merupakan nilai tertinggi dalam perhitungan Pal Srigati.
-                            <?php else: ?>
-                                Menurut keterangan Primbon, angka yang lebih besar menunjukkan keadaan yang lebih beruntung dan menyenangkan.
-                            <?php endif; ?>
-                        </p>
-                        <p class="pal-scale">Skala: 1 sampai 9 (1 = terendah, 9 = tertinggi)</p>
-                    </article>
-
-                    <aside class="pal-timeline">
-                        <div class="pal-timeline-heading"><div><p>Lintasan hidup</p><h4>Timeline enam tahunan</h4></div><span>Nilai 1 sampai 9</span></div>
-                        <div class="pal-timeline-list">
-                            <?php foreach ($palTimeline as $ageKey => $row): ?>
-                                <?php $isCurrent = $ageKey === $palPeriodKey; ?>
-                                <div class="pal-timeline-item<?= $isCurrent ? ' current' : '' ?>" style="--nilai: <?= (int) $row['value'] ?>">
-                                    <div class="pal-timeline-label"><?= htmlspecialchars($row['label']) ?> <span>tahun</span></div>
-                                    <div class="pal-timeline-bar" aria-hidden="true"></div>
-                                    <div class="pal-timeline-value"><?= htmlspecialchars((string)$row['value']) ?></div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </aside>
-                </div>
-
-                <footer class="pal-source">
-                    <p>Sumber: Primbon Jawa, No. 96 Pal Srigati.</p>
-                    <p>Pal Srigati merupakan perhitungan tradisional Primbon Jawa mengenai perubahan rejeki penghidupan dalam siklus enam tahunan berdasarkan jumlah neptu hari dan pekan kelahiran.</p>
-                </footer>
-            </section>
-            <?php endif; ?>
+            <?php if (in_array($selectedService, ['rezeki', 'complete'], true)) require __DIR__ . '/templates/hasil/rezeki.php'; ?>
 
             <?php require __DIR__ . '/templates/hasil/lintasan.php'; ?>
 

@@ -881,6 +881,21 @@ button:hover { transform: translateY(-1px); }
 
 @media (min-width: 761px) { .service-result-complete .jodoh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+.service-result-complete .pal-current-card { display: flex; flex-direction: column; justify-content: center; }
+.service-result-complete .pal-card-kicker { font-size: 13px; letter-spacing: .08em; }
+.pal-value span { margin-left: 10px; color: #d3dfd3; font-family: 'DM Sans', Arial, sans-serif; font-size: 16px; letter-spacing: 0; }
+.pal-nama { margin-top: 12px; color: var(--gold-light); font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 700; line-height: 1.15; }
+.service-result-complete .pal-value-caption { margin-top: 4px; color: #e2e9dd; font-size: 15px; }
+.service-result-complete .pal-stat-grid { grid-template-columns: .7fr .8fr 1.5fr; }
+.service-result-complete .pal-stat-grid small { color: #d3dfd3; font-size: 12px; letter-spacing: .03em; }
+.service-result-complete .pal-stat-grid .pal-tingkat { font-size: 18px; line-height: 1.5; }
+.service-result-complete .pal-interpretation { color: #e8eee3; }
+.service-result-complete .pal-timeline-item { grid-template-columns: 92px minmax(0, 1fr) 108px; padding: 7px 10px; }
+.pal-timeline-label small, .pal-timeline-value small { display: block; color: #5b6b61; font-size: 13px; font-weight: 400; }
+.service-result-complete .pal-timeline-value { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: baseline; text-align: left; }
+.service-result-complete .pal-timeline-value small { font-size: 14px; }
+.pal-timeline-item.current small { color: #40564b; }
+
 .service-result-complete .jodoh-card { align-content: start; gap: 14px; padding: 0 24px 24px; overflow: hidden; border: 1px solid #ddca98; border-radius: 18px; }
 .jodoh-kepala { margin: 0 -24px 4px; padding: 24px; text-align: center; background: radial-gradient(circle at 50% 10%, rgba(217,175,86,.17), transparent 11rem), linear-gradient(145deg, #165343, #092d25); }
 .jodoh-alternatif .jodoh-kepala { background: linear-gradient(145deg, #3c5f45, #1f3a2b); }
