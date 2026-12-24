@@ -1,15 +1,9 @@
 <?php
-/** Daftar isi dan benang merah di awal hasil lengkap. Memakai $dalam dari BacaanDalam. */
-require __DIR__ . '/alat.php';
+/** Bab benang merah. Memakai $dalam dari BacaanDalam dan alat dari muka.php. */
 $benang = $dalam['benang'];
 $namaKuat = array_map(static fn(array $k): string => lcfirst($k['isi'][0]), $benang['kuat']);
 $namaJaga = array_map(static fn(array $k): string => lcfirst($k['isi'][0]), $benang['jaga']);
-$daftarIsi = ['benang-merah' => 'Benang merah', 'neptu' => 'Neptu dan arah', 'tanggal-jawa' => 'Tanggal Jawa', 'watak' => 'Watak', 'wuku' => 'Wuku', 'perlambang' => 'Perlambang hidup', 'bintang' => 'Perbintangan', 'pekerjaan' => 'Pekerjaan', 'rezeki' => 'Rezeki', 'lintasan' => 'Lintasan umur', 'kalender-pribadi' => 'Kalender pribadi', 'jodoh' => 'Jodoh'];
 ?>
-<nav class="bd-isi" aria-label="Isi pembacaan"><p>Isi pembacaanmu</p><ol>
-    <?php foreach ($daftarIsi as $id => $judul): ?><li><a href="#<?= $id ?>"><?= $e($judul) ?></a></li><?php endforeach; ?>
-</ol></nav>
-
 <section class="bd-bab bd-benang" id="benang-merah" aria-labelledby="benang-title">
     <h3 id="benang-title">Benang merah wetonmu</h3>
     <p class="bd-awal">Kami membaca <?= $benang['dibaca'] ?> hitungan yang berbeda untuk kelahiranmu, lalu mencari sifat yang muncul berulang kali. <?php if ($namaKuat !== []): ?>Yang paling sering kembali adalah <?= $e(BacaanDalam::gabung($namaKuat)) ?>.<?php endif; ?><?php if ($namaJaga !== []): ?> Di sisi lain, hitungan itu juga mengingatkan soal <?= $e(BacaanDalam::gabung($namaJaga)) ?>.<?php endif; ?> Rincian tiap hitungan ada di bab-bab berikutnya.</p>

@@ -3,7 +3,7 @@
 $kunci = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 $n = BirthArticle::neptu($waktu === 'malam' ? $lahir->modify('+1 day') : $lahir);
 ?>
-<section class="weton-detail service-result-complete jd-hasil" id="hasil" tabindex="-1" aria-labelledby="hasil-judul">
+<section class="weton-detail service-result-complete jd-hasil hw hw-pratinjau" id="hasil" tabindex="-1" aria-labelledby="hasil-judul">
     <header class="detail-intro"><p class="eyebrow">Kamu lahir pada <?= $e($n['weton']) ?></p><h2 id="hasil-judul">Watak bayi menurut Primbon</h2></header>
     <?php if ($waktu === 'malam'): ?><p class="bd-awal">Kamu lahir <?= $e($tglTeks($lahir)) ?> malam. Hari Jawa berganti saat matahari terbenam, jadi wetonmu mengikuti hari berikutnya.</p><?php endif; ?>
     <?php $kartu($gambarHari[$n['hari']], 'Watak bayi', 'Neptu ' . $n['totalNeptu'], "{$n['hari']} {$n['neptuHari']} ditambah {$n['pasaran']} {$n['neptuPasaran']}", [['petikan', 'Petikan Primbon', WatakBayi::get($n['totalNeptu'])['sumber']]]); ?>

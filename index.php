@@ -119,6 +119,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6150985802567042" crossorigin="anonymous"></script>
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= urlencode((string) $stylesheetVersion) ?>">
+    <?php if (!empty($renderPaidReport)): ?><link rel="stylesheet" href="/assets/css/hasil.css?v=<?= filemtime(__DIR__ . '/assets/css/hasil.css') ?>"><?php endif; ?>
     <script defer src="/assets/js/script.js"></script>
     <?php if (empty($renderPaidReport)): ?><script defer src="/assets/js/formulir-weton.js?v=<?= filemtime(__DIR__ . '/assets/js/formulir-weton.js') ?>"></script><?php endif; ?>
 
@@ -133,126 +134,14 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
     <?php if ($error !== ""): ?>
         <div class="error page-error" id="hasil" tabindex="-1"><?= htmlspecialchars($error) ?></div>
     <?php elseif ($neptu !== null): ?>
-        <section class="weton-detail service-result-<?= htmlspecialchars($selectedService, ENT_QUOTES, 'UTF-8') ?>" id="hasil" aria-live="polite" tabindex="-1">
-            <div class="detail-intro">
-                <p class="eyebrow">Lembaran wetonmu</p>
-                <h2><?= htmlspecialchars($neptu["weton"]) ?></h2>
-                <p>
-                    <?php if ($bergantiHari): ?>
-                        Perhitungan mengikuti hari berikutnya, yaitu <?= htmlspecialchars($tanggalWetonTampil) ?>.
-                    <?php else: ?>
-                        Perhitungan menggunakan tanggal lahirmu, yaitu <?= htmlspecialchars($tanggalWetonTampil) ?>.
-                    <?php endif; ?>
-                </p>
-            </div>
-
+        <section class="weton-detail hw service-result-<?= htmlspecialchars($selectedService, ENT_QUOTES, 'UTF-8') ?>" id="hasil" aria-live="polite" tabindex="-1">
+            <?php require __DIR__ . '/templates/hasil/muka.php'; ?>
             <?php require __DIR__ . '/templates/hasil/pembuka.php'; ?>
 
-            <div class="detail-grid" id="neptu">
-                <section class="neptu-section" aria-labelledby="neptu-title">
-                    <div class="neptu-heading"><span aria-hidden="true">✦</span><div><h3 id="neptu-title">Perhitungan neptu</h3><p>Nilai dasar hari dan pasaran wetonmu.</p></div></div>
-                    <div class="neptu-math" aria-label="<?= htmlspecialchars($neptu["neptuHari"] . " ditambah " . $neptu["neptuPasaran"] . " sama dengan " . $neptu["totalNeptu"]) ?>">
-                        <div><small><?= htmlspecialchars($neptu["hari"]) ?></small><strong><?= $neptu["neptuHari"] ?></strong></div><span aria-hidden="true">+</span>
-                        <div><small><?= htmlspecialchars($neptu["pasaran"]) ?></small><strong><?= $neptu["neptuPasaran"] ?></strong></div><span aria-hidden="true">=</span>
-                        <div class="neptu-total"><small>Total neptu</small><strong><?= $neptu["totalNeptu"] ?></strong></div>
-                    </div>
-                    <p class="neptu-caption"><strong><?= htmlspecialchars($neptu["weton"]) ?></strong> memiliki total neptu <strong><?= $neptu["totalNeptu"] ?></strong>.</p>
-                </section>
-
-                <?php if (in_array($selectedService, ['direction', 'complete'], true)): ?><section class="kejayaan-card" aria-labelledby="kejayaan-title">
-                    <h3 id="kejayaan-title">Arah kejayaan</h3>
-                    <p class="kejayaan-copy">Berdasarkan total neptu <?= $neptu["totalNeptu"] ?>, arah mata angin yang digunakan adalah:</p>
-                    <p class="arah-value"><?= htmlspecialchars($arahKejayaan["display"]) ?></p>
-                    <div class="arah-chips">
-                        <?php foreach ($arahKejayaan["arah"] as $arah): ?><span><?= htmlspecialchars($arah) ?></span><?php endforeach; ?>
-                    </div>
-                </section><?php endif; ?>
-            </div>
-
+            <?php require __DIR__ . '/templates/hasil/neptu.php'; ?>
             <?php require __DIR__ . '/templates/hasil/tanggal.php'; ?>
 
-            <?php if (in_array($selectedService, ['character', 'complete'], true)): ?>
-            <section class="watak-section" id="watak" aria-labelledby="watak-title">
-                <div class="watak-intro">
-                    <p class="eyebrow">Primbon Jawa</p>
-                    <h3 id="watak-title">Watak wetonmu</h3>
-                    <p>Menilik watak dari hari dan pasaran kelahiran menurut Primbon Jawa.</p>
-                </div>
-                <div class="watak-grid">
-                    <article class="watak-card">
-                        <p class="watak-label">Watak hari</p>
-                        <h4><?= htmlspecialchars($watakHari["nama"]) ?></h4>
-                        <blockquote><?= htmlspecialchars($watakHari["sumber"]) ?></blockquote>
-                        <p class="makna-label">Makna</p>
-                        <p class="makna-copy"><?= htmlspecialchars($watakHari["makna"]) ?></p>
-                    </article>
-                    <article class="watak-card">
-                        <p class="watak-label">Watak pasaran</p>
-                        <h4><?= htmlspecialchars($watakPasaran["nama"]) ?></h4>
-                        <blockquote><?= htmlspecialchars($watakPasaran["sumber"]) ?></blockquote>
-                        <p class="makna-label">Makna</p>
-                        <p class="makna-copy"><?= htmlspecialchars($watakPasaran["makna"]) ?></p>
-                    </article>
-                </div>
-                <footer class="watak-source">
-                    <p>Sumber: Primbon Jawa, No. 109 Watak Hari dan No. 110 Watak Pekan/Pasaran.</p>
-                </footer>
-            </section>
-
-            <section class="watak-kelahiran-section" aria-labelledby="watak-kelahiran-title">
-                <div class="watak-kelahiran-intro">
-                    <p class="eyebrow">Primbon Jawa No. 100</p>
-                    <h3 id="watak-kelahiran-title">Watak kelahiran</h3>
-                    <p>Petikan watak menurut hari dan pasaran kelahiran dalam Primbon Jawa.</p>
-                </div>
-                <article class="watak-kelahiran-card">
-                    <div class="weton-name"><p>Weton kelahiran</p><h4><?= htmlspecialchars($neptu["weton"]) ?></h4></div>
-                    <div class="watak-kelahiran-body">
-                        <p class="petikan-label">Petikan Primbon</p>
-                        <blockquote><?= htmlspecialchars($watakKelahiran["sumber"]) ?></blockquote>
-                        <p class="makna-label">Makna</p>
-                        <p class="watak-kelahiran-makna"><?= htmlspecialchars($watakKelahiran["makna"]) ?></p>
-                    </div>
-                </article>
-                <footer class="watak-kelahiran-source"><p>Sumber: Primbon Jawa, No. 100, Watak bayi menurut hari dan pekan kelahiran.</p></footer>
-            </section>
-
-            <section class="watak-bayi-section" aria-labelledby="watak-bayi-title">
-                <div class="watak-bayi-intro">
-                    <p class="eyebrow">Primbon Jawa No. 105</p>
-                    <h3 id="watak-bayi-title">Watak Bayi</h3>
-                    <p>Melihat watak kelahiran dari jumlah neptu dan tanggal lahir menurut Primbon Jawa.</p>
-                </div>
-
-                <article class="watak-kelahiran-card">
-                    <div class="weton-name"><p>Watak menurut neptu</p><h4>NEPTU <?= htmlspecialchars($neptu["totalNeptu"]) ?></h4></div>
-                    <div class="watak-kelahiran-body">
-                        <p class="petikan-label">Petikan Primbon</p>
-                        <blockquote><?= $watakBayi !== null ? htmlspecialchars($watakBayi['sumber']) : '-' ?></blockquote>
-                        <p class="makna-label">Makna</p>
-                        <p class="watak-kelahiran-makna"><?= $watakBayi !== null ? htmlspecialchars($watakBayi['makna']) : '-' ?></p>
-                    </div>
-                </article>
-
-                <p class="watak-bayi-reading-label">Watak menurut tanggal lahir</p>
-                <?php if ($watakBayiTanggal !== null): ?>
-                    <article class="watak-kelahiran-card watak-tanggal-card">
-                        <div class="weton-name"><p>Primbon Jawa No. 101</p><h4>TANGGAL <?= htmlspecialchars((string) $tgl) ?></h4></div>
-                        <div class="watak-kelahiran-body">
-                            <p class="petikan-label">Petikan Primbon</p>
-                            <blockquote><?= htmlspecialchars($watakBayiTanggal["sumber"]) ?></blockquote>
-                            <p class="makna-label">Makna</p>
-                            <p class="watak-kelahiran-makna"><?= htmlspecialchars($watakBayiTanggal["makna"]) ?></p>
-                        </div>
-                    </article>
-                <?php else: ?>
-                    <div class="watak-bayi-unavailable">Data watak untuk tanggal <?= htmlspecialchars((string) $tgl) ?> belum tersedia dalam sumber yang digunakan.</div>
-                <?php endif; ?>
-
-                <footer class="watak-bayi-source"><p>Sumber: Primbon Jawa, No. 105, Watak Bayi.</p><p>Sumber: Primbon Jawa, No. 101, Watak bayi menurut tanggal kelahiran.</p></footer>
-            </section>
-            <?php endif; ?>
-
+            <?php require __DIR__ . '/templates/hasil/watak.php'; ?>
             <?php require __DIR__ . '/templates/hasil/wuku.php'; ?>
 
             <?php if ($selectedService === 'complete'): ?>
@@ -263,7 +152,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                     <p>Jejak bintang dalam perhitungan Primbon Jawa.</p>
                 </div>
                 <div class="perbintangan-panel">
-                    <div class="bintang-utama"><p>Bintangmu</p><h4><span aria-hidden="true">✦</span> <?= htmlspecialchars($perbintangan["bintang"]) ?> <span aria-hidden="true">✦</span></h4><small>Neptu <?= $neptu["totalNeptu"] ?></small></div>
+                    <div class="bintang-utama"><?= $ikon('bintang') ?><p>Bintangmu</p><h4><span aria-hidden="true">✦</span> <?= htmlspecialchars($perbintangan["bintang"]) ?> <span aria-hidden="true">✦</span></h4><small>Neptu <?= $neptu["totalNeptu"] ?></small></div>
                     <div class="bintang-content">
                         <p class="petikan-label">Petikan Primbon</p>
                         <blockquote><?= htmlspecialchars($perbintangan["sumber"]) ?></blockquote>
