@@ -5,4 +5,7 @@ if (!str_contains($result, '$renderPaidReport = true') || !str_contains($result,
 foreach (['weton-detail', 'perbintangan-section', 'pal-srigati-section', 'jodoh-section'] as $section) {
     if (!str_contains($index, $section)) throw new RuntimeException('Complete report layout is missing ' . $section);
 }
+foreach (['pembuka', 'tanggal', 'wuku', 'kerja', 'lintasan', 'waktu'] as $bab) {
+    if (!str_contains($index, "/templates/hasil/$bab.php")) throw new RuntimeException('Complete report is missing chapter ' . $bab);
+}
 echo "Paid report layout tests passed\n";

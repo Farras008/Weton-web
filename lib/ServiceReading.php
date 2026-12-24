@@ -12,6 +12,7 @@ require_once __DIR__ . '/WatakBayi.php';
 require_once __DIR__ . '/WatakBayiTanggal.php';
 require_once __DIR__ . '/MarriageCalculator.php';
 require_once __DIR__ . '/PalSrigati.php';
+require_once __DIR__ . '/BacaanDalam.php';
 
 /** Shared calculation boundary for focused services and the complete reading. */
 final class ServiceReading
@@ -42,6 +43,7 @@ final class ServiceReading
             'watakBayiTanggal' => WatakBayiTanggal::get((int) $birthDate->format('j')),
             'jodoh' => MarriageCalculator::getPartnerRecommendations($neptu['totalNeptu']),
             'palSrigati' => isset(PalSrigati::PAL_SRIGATI[$neptu['totalNeptu']]) ? ['periodKey' => $period, 'value' => PalSrigati::getValue($neptu['totalNeptu'], $period), 'timeline' => PalSrigati::timelineForNeptu($neptu['totalNeptu'], 60)] : null,
+            'dalam' => BacaanDalam::baca($birthDate, $wetonDate, $neptu),
         ];
     }
 }

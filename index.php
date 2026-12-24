@@ -100,7 +100,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
             $reading = ServiceReading::calculate($dob, $waktuLahir);
             $tanggalWeton = $reading['tanggalWeton']; $hari = $reading['hari']; $pasaran = $reading['pasaran'];
             $neptu = $reading['neptu']; $arahKejayaan = $reading['arahKejayaan']; $watakHari = $reading['watakHari'];
-            $watakPasaran = $reading['watakPasaran']; $perbintangan = $reading['perbintangan']; $watakKelahiran = $reading['watakKelahiran'];
+            $dalam = $reading['dalam']; $watakPasaran = $reading['watakPasaran']; $perbintangan = $reading['perbintangan']; $watakKelahiran = $reading['watakKelahiran'];
             $tanggalWetonTampil = $tanggalWeton->format("j") . " " . $bulanList[(int) $tanggalWeton->format("n")] . " " . $tanggalWeton->format("Y");
 
             // Pal Srigati: compute using original date of birth (not shifted by malam)
@@ -252,7 +252,9 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                 </p>
             </div>
 
-            <div class="detail-grid">
+            <?php require __DIR__ . '/templates/hasil/pembuka.php'; ?>
+
+            <div class="detail-grid" id="neptu">
                 <section class="neptu-section" aria-labelledby="neptu-title">
                     <div class="neptu-heading"><span aria-hidden="true">✦</span><div><h3 id="neptu-title">Perhitungan neptu</h3><p>Nilai dasar hari dan pasaran wetonmu.</p></div></div>
                     <div class="neptu-math" aria-label="<?= htmlspecialchars($neptu["neptuHari"] . " ditambah " . $neptu["neptuPasaran"] . " sama dengan " . $neptu["totalNeptu"]) ?>">
@@ -273,8 +275,10 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                 </section><?php endif; ?>
             </div>
 
+            <?php require __DIR__ . '/templates/hasil/tanggal.php'; ?>
+
             <?php if (in_array($selectedService, ['character', 'complete'], true)): ?>
-            <section class="watak-section" aria-labelledby="watak-title">
+            <section class="watak-section" id="watak" aria-labelledby="watak-title">
                 <div class="watak-intro">
                     <p class="eyebrow">Primbon Jawa</p>
                     <h3 id="watak-title">Watak wetonmu</h3>
@@ -298,8 +302,6 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
                 <footer class="watak-source">
                     <p>Sumber: Primbon Jawa, No. 109 Watak Hari dan No. 110 Watak Pekan/Pasaran.</p>
-                    <p>Bagian “Makna” merupakan penjelasan dalam bahasa modern berdasarkan keterangan dalam sumber Primbon Jawa.</p>
-                    <p>Interpretasi ini merupakan bagian dari tradisi Primbon Jawa dan bukan penilaian ilmiah mengenai kepribadian seseorang.</p>
                 </footer>
             </section>
 
@@ -318,7 +320,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                         <p class="watak-kelahiran-makna"><?= htmlspecialchars($watakKelahiran["makna"]) ?></p>
                     </div>
                 </article>
-                <footer class="watak-kelahiran-source"><p>Sumber: Primbon Jawa, No. 100, Watak bayi menurut hari dan pekan kelahiran.</p><p>Bagian “Makna” merupakan penjelasan dalam bahasa modern berdasarkan keterangan dalam sumber Primbon Jawa.</p><p>Interpretasi ini merupakan bagian dari tradisi Primbon Jawa dan bukan penilaian ilmiah mengenai kepribadian seseorang.</p></footer>
+                <footer class="watak-kelahiran-source"><p>Sumber: Primbon Jawa, No. 100, Watak bayi menurut hari dan pekan kelahiran.</p></footer>
             </section>
 
             <section class="watak-bayi-section" aria-labelledby="watak-bayi-title">
@@ -353,12 +355,14 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                     <div class="watak-bayi-unavailable">Data watak untuk tanggal <?= htmlspecialchars((string) $tgl) ?> belum tersedia dalam sumber yang digunakan.</div>
                 <?php endif; ?>
 
-                <footer class="watak-bayi-source"><p>Sumber: Primbon Jawa, No. 105, Watak Bayi.</p><p>Sumber: Primbon Jawa, No. 101, Watak bayi menurut tanggal kelahiran.</p><p>Bagian “Makna” merupakan penjelasan dalam bahasa modern berdasarkan keterangan sumber Primbon Jawa.</p><p>Interpretasi ini merupakan bagian dari tradisi Primbon Jawa dan bukan penilaian ilmiah mengenai kepribadian seseorang.</p></footer>
+                <footer class="watak-bayi-source"><p>Sumber: Primbon Jawa, No. 105, Watak Bayi.</p><p>Sumber: Primbon Jawa, No. 101, Watak bayi menurut tanggal kelahiran.</p></footer>
             </section>
             <?php endif; ?>
 
+            <?php require __DIR__ . '/templates/hasil/wuku.php'; ?>
+
             <?php if ($selectedService === 'complete'): ?>
-            <section class="perbintangan-section" aria-labelledby="perbintangan-title">
+            <section class="perbintangan-section" id="bintang" aria-labelledby="perbintangan-title">
                 <div class="perbintangan-intro">
                     <p class="eyebrow">Primbon Jawa No. 117</p>
                     <h3 id="perbintangan-title">Perbintangan</h3>
@@ -377,16 +381,18 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                         <div><dt>Musuh</dt><dd>Bintang <?= htmlspecialchars($perbintangan["musuh"]) ?></dd></div>
                         <div><dt>Kesaktian</dt><dd><?= htmlspecialchars($perbintangan["kesaktian"]) ?></dd></div>
                         <div><dt>Syarat</dt><dd><?= htmlspecialchars($perbintangan["syarat"]) ?></dd></div>
-                        <div><dt>Kejayaan</dt><dd><?= htmlspecialchars($perbintangan["kejayaan"]) ?></dd></div>
-                        <div><dt>Kemalangan</dt><dd><?= htmlspecialchars($perbintangan["kemalangan"]) ?><small>Menurut keterangan sumber Primbon Jawa.</small></dd></div>
+                        <div><dt>Kejayaan</dt><dd><?= htmlspecialchars(str_replace(" — ", ", ", $perbintangan["kejayaan"])) ?></dd></div>
+                        <div><dt>Kemalangan</dt><dd><?= htmlspecialchars(str_replace(" — ", ", ", $perbintangan["kemalangan"])) ?><small>Menurut keterangan sumber Primbon Jawa.</small></dd></div>
                         <div><dt>Penyakit</dt><dd><?= htmlspecialchars($perbintangan["penyakit"]) ?><small>Menurut keterangan sumber Primbon Jawa; bukan penilaian medis.</small></dd></div>
                     </dl>
                 </div>
-                <footer class="perbintangan-source"><p>Sumber: Primbon Jawa, No. 117 Perbintangan.</p><p>Bagian “Makna” merupakan penjelasan dalam bahasa modern berdasarkan keterangan sumber Primbon Jawa.</p><p>Perbintangan merupakan bagian dari tradisi Primbon Jawa dan tidak dimaksudkan sebagai kepastian ilmiah mengenai masa depan, kesehatan, atau kehidupan seseorang.</p></footer>
+                <footer class="perbintangan-source"><p>Sumber: Primbon Jawa, No. 117 Perbintangan.</p></footer>
             </section>
             <?php endif; ?>
+            <?php require __DIR__ . '/templates/hasil/kerja.php'; ?>
+
             <?php if (in_array($selectedService, ['rezeki', 'complete'], true)): ?>
-            <section class="pal-srigati-section" aria-labelledby="pal-title">
+            <section class="pal-srigati-section" id="rezeki" aria-labelledby="pal-title">
                 <div class="pal-intro">
                     <p class="eyebrow">Primbon Jawa No. 96</p>
                     <h3 id="pal-title">Pal Srigati</h3>
@@ -401,7 +407,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                         <div class="pal-stat-grid">
                             <div><small>Neptu kelahiran</small><strong><?= htmlspecialchars($neptu["totalNeptu"]) ?></strong></div>
                             <div><small>Usia saat ini</small><strong><?= htmlspecialchars((string) ($ageYears ?? "-")) ?> <em>th</em></strong></div>
-                            <div><small>Periode aktif</small><strong><?= $palPeriodKey !== null ? htmlspecialchars((string) ((int) $palPeriodKey - 6)) . ' sampai ' . htmlspecialchars((string) $palPeriodKey) : '-' ?> <em>th</em></strong></div>
+                            <div><small>Periode aktif</small><strong><?= $palPeriodKey !== null ? ((int) $palPeriodKey - 6) . '–' . (int) $palPeriodKey : '-' ?> <em>th</em></strong></div>
                         </div>
                         <p class="pal-interpretation">
                             <?php if ($palValue === 1): ?>
@@ -420,8 +426,9 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                         <div class="pal-timeline-list">
                             <?php foreach ($palTimeline as $ageKey => $row): ?>
                                 <?php $isCurrent = $ageKey === $palPeriodKey; ?>
-                                <div class="pal-timeline-item<?= $isCurrent ? ' current' : '' ?>">
-                                    <div class="pal-timeline-label"><?= htmlspecialchars($row['label']) ?> tahun</div>
+                                <div class="pal-timeline-item<?= $isCurrent ? ' current' : '' ?>" style="--nilai: <?= (int) $row['value'] ?>">
+                                    <div class="pal-timeline-label"><?= htmlspecialchars($row['label']) ?> <span>tahun</span></div>
+                                    <div class="pal-timeline-bar" aria-hidden="true"></div>
                                     <div class="pal-timeline-value"><?= htmlspecialchars((string)$row['value']) ?></div>
                                 </div>
                             <?php endforeach; ?>
@@ -432,13 +439,14 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                 <footer class="pal-source">
                     <p>Sumber: Primbon Jawa, No. 96 Pal Srigati.</p>
                     <p>Pal Srigati merupakan perhitungan tradisional Primbon Jawa mengenai perubahan rejeki penghidupan dalam siklus enam tahunan berdasarkan jumlah neptu hari dan pekan kelahiran.</p>
-                    <p>Interpretasi ini merupakan bagian dari tradisi Primbon Jawa dan bukan kepastian mengenai kondisi rejeki, kehidupan, atau masa depan seseorang.</p>
                 </footer>
             </section>
             <?php endif; ?>
 
+            <?php require __DIR__ . '/templates/hasil/lintasan.php'; ?>
+
             <?php if (in_array($selectedService, ['jodoh', 'complete'], true)): ?>
-            <section class="jodoh-section" aria-labelledby="jodoh-title">
+            <section class="jodoh-section" id="jodoh" aria-labelledby="jodoh-title">
                 <div class="jodoh-intro"><p class="eyebrow">Primbon Jawa No. 22 &amp; 23</p><h3 id="jodoh-title">Jodoh &amp; Pernikahan</h3><p>Melihat kemungkinan pasangan berdasarkan jumlah neptu kelahiran menurut perhitungan Primbon Jawa.</p></div>
                 <div class="jodoh-user-neptu">
                     <div class="jodoh-user-neptu-value"><span>Neptumu</span><strong><?= $neptu["totalNeptu"] ?></strong></div>
@@ -472,10 +480,12 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                         <p><strong>Neptu <?= $jodoh["partnerNeptu"] ?></strong>, <?= htmlspecialchars(implode(", ", $jodoh["wetonPasangan"])) ?>; <?php if ($jodoh["result22"] !== null): ?><?= htmlspecialchars($jodoh["result22"]["nama"]) ?> dan <?php endif; ?><?= htmlspecialchars($jodoh["result23"]["nama"]) ?>.</p>
                     <?php endforeach; endforeach; ?>
                 </div></details>
-                <footer class="jodoh-source"><p>Sumber: Primbon Jawa, No. 22 dan No. 23 Perhitungan untuk suami istri (Pernikahan).</p><p>Perhitungan ini merupakan bagian dari tradisi Primbon Jawa dan digunakan sebagai bahan refleksi budaya. Hasil perhitungan bukan kepastian mengenai kecocokan, masa depan, atau keberlangsungan sebuah hubungan.</p></footer>
+                <footer class="jodoh-source"><p>Sumber: Primbon Jawa, No. 22 dan No. 23 Perhitungan untuk suami istri (Pernikahan).</p></footer>
             </section>
 
             <?php endif; ?>
+
+            <?php require __DIR__ . '/templates/hasil/waktu.php'; ?>
         </section>
     <?php endif; ?>
     <?php if ($_SERVER['REQUEST_METHOD'] !== 'POST'): ?>

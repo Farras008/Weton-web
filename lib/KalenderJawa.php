@@ -34,15 +34,20 @@ final class KalenderJawa
             $bulan++;
         }
 
-        // Wuku berganti tiap Minggu; 1 Februari 1998 adalah awal wuku Sinta.
-        $minggu = (int) floor((int) (new DateTimeImmutable('1998-02-01', $utc))->diff($hari)->format('%r%a') / 7);
-
         return [
             'tanggal' => $sisa + 1,
             'bulan' => self::BULAN[$bulan],
             'tahun' => $tahun + $i,
             'namaTahun' => self::TAHUN[$i][0],
-            'wuku' => self::WUKU[(($minggu % 30) + 30) % 30],
+            'wuku' => self::wuku($hari),
         ];
+    }
+
+    /** Wuku berganti tiap Minggu; 1 Februari 1998 adalah awal wuku Sinta. Putarannya tidak bergantung pada kurup. */
+    public static function wuku(DateTimeImmutable $date): string
+    {
+        $utc = new DateTimeZone('UTC');
+        $selisih = (int) (new DateTimeImmutable('1998-02-01', $utc))->diff(new DateTimeImmutable($date->format('Y-m-d'), $utc))->format('%r%a');
+        return self::WUKU[(((int) floor($selisih / 7)) % 30 + 30) % 30];
     }
 }
