@@ -63,6 +63,12 @@ pastikan(KalenderHijriah::bacaTabel('<html>') === null, 'Bukan JSON seharusnya d
 $bersih();
 KalenderHijriah::segarkan($d('2027-02-06 19:30'), static fn(): array => [0, '', '']);
 pastikan($hij('2027-02-08') === '1 Ramadan 1448 H', 'Jaringan mati merusak kalender.');
+pastikan(Kalender::pemeriksaan() === '', 'Sumber yang gagal tidak boleh dicatat berhasil.');
+$bersih();
+KalenderHijriah::segarkan($d('2026-12-24 08:05'), static fn(string $url): array => str_contains($url, 'kemenag') ? [403, 'ditolak', ''] : [304, '', '']);
+pastikan(Kalender::pemeriksaan() === 'Data Hijriah terakhir diperiksa: MABIMS.dev pada 24 Desember 2026 pukul 08.05 WIB.', 'Catatan pemeriksaan salah: ' . Kalender::pemeriksaan());
+KalenderHijriah::segarkan($d('2026-12-24 15:00'), $jaringan('<rss></rss>'));
+pastikan(str_contains(Kalender::pemeriksaan(), 'MABIMS.dev pada 24 Desember 2026 pukul 15.00') && str_contains(Kalender::pemeriksaan(), 'Kementerian Agama pada 24 Desember 2026 pukul 15.00'), 'Kedua sumber harus tercatat.');
 file_put_contents(KalenderHijriah::$berkas, '{rusak');
 KalenderHijriah::lupakan();
 pastikan($hij('2026-12-24') === '15 Rajab 1448 H', 'Simpanan rusak tidak ditangani.');

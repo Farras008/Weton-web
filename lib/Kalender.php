@@ -82,6 +82,17 @@ final class Kalender
         return null;
     }
 
+    /** Kapan tiap sumber Hijriah terakhir berhasil dibaca; kosong kalau belum pernah. */
+    public static function pemeriksaan(): string
+    {
+        $teks = [];
+        foreach (KalenderHijriah::data()['sumber'] as $nama => $waktu) {
+            $w = (new DateTimeImmutable('@' . (int) $waktu))->setTimezone(new DateTimeZone('Asia/Jakarta'));
+            $teks[] = $nama . ' pada ' . self::tgl($w) . ' pukul ' . $w->format('H.i') . ' WIB';
+        }
+        return $teks === [] ? '' : 'Data Hijriah terakhir diperiksa: ' . implode(', ', $teks) . '.';
+    }
+
     /** Kalimat tentang selisih tanggal Jawa dan Hijriah pada satu hari. */
     public static function selisih(array $h): string
     {

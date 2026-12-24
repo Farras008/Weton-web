@@ -714,6 +714,7 @@ button:hover { transform: translateY(-1px); }
 .kal-legenda { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 5px 0; font-size: 14px; font-weight: 600; }
 .kal-legenda span::before { display: inline-block; width: 9px; height: 9px; margin-right: 8px; background: currentColor; border-radius: 50%; content: ''; }
 .kal-ganti { margin: 8px 5px 0; color: #4d6157; font-size: 14px; line-height: 1.7; }
+.kal-periksa { margin: 4px 5px 0; color: #5b665d; font-size: 13px; line-height: 1.6; }
 .kal-rinci { position: sticky; top: 20px; padding: 24px 24px 22px; color: #e4ecdf; background: var(--forest); border-radius: 12px; }
 .kal-rinci h3 { color: var(--gold-light); font-family: 'Playfair Display', Georgia, serif; font-size: 29px; line-height: 1.15; }
 .kal-rinci dl { margin-top: 12px; }

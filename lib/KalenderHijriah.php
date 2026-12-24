@@ -32,7 +32,7 @@ final class KalenderHijriah
 
     private static ?array $data = null;
 
-    /** @return array{awal: array<string, string>, isbat: array<string, array{tanggal: string, url: string}>, cek: int, etag: string} */
+    /** @return array{awal: array<string, string>, isbat: array<string, array{tanggal: string, url: string}>, cek: int, etag: string, sumber: array<string, int>} sumber: waktu terakhir tiap sumber berhasil dibaca */
     public static function data(): array
     {
         if (self::$data !== null) return self::$data;
@@ -40,7 +40,7 @@ final class KalenderHijriah
         $awal = is_array($isi['awal'] ?? null) && self::sah($isi['awal']) ? $isi['awal'] : self::AWAL;
         $isbat = is_array($isi['isbat'] ?? null) ? $isi['isbat'] : [];
         foreach ($isbat as $kunci => $i) $awal = self::terapkan($awal, $kunci, $i['tanggal']) ?? $awal;
-        return self::$data = ['awal' => $awal, 'isbat' => $isbat, 'cek' => (int) ($isi['cek'] ?? 0), 'etag' => (string) ($isi['etag'] ?? '')];
+        return self::$data = ['awal' => $awal, 'isbat' => $isbat, 'cek' => (int) ($isi['cek'] ?? 0), 'etag' => (string) ($isi['etag'] ?? ''), 'sumber' => is_array($isi['sumber'] ?? null) ? $isi['sumber'] : []];
     }
 
     public static function lupakan(): void
@@ -109,6 +109,8 @@ final class KalenderHijriah
 
     public static function perluCek(DateTimeInterface $kini): bool
     {
+        // Simpanan tanpa catatan sumber berasal dari versi lama, jadi langsung diperbarui.
+        if (self::data()['sumber'] === [] && $kini->getTimestamp() - self::data()['cek'] >= 600) return true;
         return $kini->getTimestamp() - self::data()['cek'] >= (self::jendelaIsbat($kini) ? 600 : 21600);
     }
 
@@ -122,16 +124,20 @@ final class KalenderHijriah
         if (!self::perluCek($kini)) return false;
 
         $isi = is_readable(self::$berkas) ? json_decode((string) file_get_contents(self::$berkas), true) : null;
-        $simpan = ['cek' => $kini->getTimestamp(), 'etag' => (string) ($isi['etag'] ?? ''), 'awal' => $isi['awal'] ?? self::AWAL, 'isbat' => $isi['isbat'] ?? []];
+        $simpan = ['cek' => $kini->getTimestamp(), 'etag' => (string) ($isi['etag'] ?? ''), 'awal' => $isi['awal'] ?? self::AWAL, 'isbat' => $isi['isbat'] ?? [], 'sumber' => $isi['sumber'] ?? []];
 
         [$kode, $badan, $etag] = $ambil(self::SUMBER_TABEL, $simpan['etag']);
         if ($kode === 200 && ($baru = self::bacaTabel($badan)) !== null) {
             $simpan['awal'] = $baru;
             $simpan['etag'] = $etag;
+            $simpan['sumber']['MABIMS.dev'] = $kini->getTimestamp();
+        } elseif ($kode === 304) {
+            $simpan['sumber']['MABIMS.dev'] = $kini->getTimestamp();
         }
-        if (self::jendelaIsbat($kini) !== null) {
-            [$kode, $badan] = $ambil(self::SUMBER_ISBAT, '');
-            if ($kode === 200) $simpan['isbat'] = array_merge($simpan['isbat'], self::bacaIsbat($badan));
+        [$kode, $badan] = $ambil(self::SUMBER_ISBAT, '');
+        if ($kode === 200 && str_contains($badan, '<rss')) {
+            $simpan['isbat'] = array_merge($simpan['isbat'], self::bacaIsbat($badan));
+            $simpan['sumber']['Kementerian Agama'] = $kini->getTimestamp();
         }
 
         $sementara = self::$berkas . '.' . getmypid() . '.tmp';

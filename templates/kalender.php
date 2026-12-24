@@ -58,6 +58,8 @@ $daftarBesar = static function (array $baris, bool $denganTahun) use ($e, $namaB
             </table>
             <p class="kal-legenda"><span class="hij">Hijriah, versi Kementerian Agama</span><span class="jaw">Jawa</span></p>
             <p class="kal-ganti"><?php $ganti = []; foreach ($daftar as $x) { if (($x['hijriah']['tanggal'] ?? 0) === 1) $ganti[] = '1 ' . $x['hijriah']['nama'] . ' jatuh ' . $x['hari'] . ', ' . Kalender::tgl($x['tanggal'], false); if ($x['jawa']['tanggal'] === 1) $ganti[] = '1 ' . $x['jawa']['bulan'] . ' (Jawa) jatuh ' . $x['hari'] . ', ' . Kalender::tgl($x['tanggal'], false); } echo $e($ganti ? implode('. ', $ganti) . '.' : ''); ?></p>
+            <?php if (($periksa = Kalender::pemeriksaan()) !== ''): ?><p class="kal-periksa"><?= $e($periksa) ?></p><?php endif; ?>
+
             <h3 class="kal-sub">Hari libur dan hari besar <?= $e(BirthArticle::BULAN[(int) $awal->format('n')]) ?></h3>
             <?= $besarBulan ? $daftarBesar($besarBulan, false) : '<p class="kal-kosong">Tidak ada libur nasional atau hari besar di bulan ini.</p>' ?>
         </div>
