@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/lib/ArticleData.php';
 require_once __DIR__ . '/lib/BirthArticle.php';
+require_once __DIR__ . '/lib/ArtikelHitung.php';
+require_once __DIR__ . '/lib/Kalender.php';
 
 $baseUrl = 'https://weton.online';
 $bagian = (string) ($_GET['bagian'] ?? '');
@@ -11,6 +13,8 @@ if ($bagian === '') {
 } elseif ($bagian === 'utama') {
     $urls = [
         '/' => '2026-12-24',
+        // Isi halaman ini memang berganti setiap hari.
+        '/kalender/' => ArtikelHitung::hariIni()->format('Y-m-d'),
         '/cek-kecocokan-jodoh.php' => '2026-12-22',
         '/artikel/' => BirthArticle::DIPERBARUI,
         '/tentang.php' => '2026-08-17',
@@ -18,6 +22,8 @@ if ($bagian === '') {
         '/kontak.php' => '2026-08-17',
     ];
     foreach (ArticleData::ARTICLES as $slug => $article) $urls[ArticleData::canonicalPath($slug)] = $article['modified_at'];
+    // Bulan yang sudah lewat tetap bisa dibuka, tetapi tidak ditawarkan ke mesin pencari.
+    foreach (Kalender::semuaBulan() as $bulan) if ($bulan >= ArtikelHitung::hariIni()->modify('first day of this month')) $urls[Kalender::path($bulan)] = Kalender::TERBIT;
 } elseif ($bagian === 'weton') {
     foreach (array_keys(ArtikelWatakWeton::DATA) as $weton) $urls[BirthArticle::wetonPath($weton)] = BirthArticle::DIPERBARUI;
 } elseif ($bagian === 'budaya') {

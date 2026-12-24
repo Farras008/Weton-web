@@ -95,7 +95,7 @@ if ($jejak !== null) {
 <main class="site-shell">
     <header class="site-header">
         <a class="brand" href="/" aria-label="Weton Online, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a>
-        <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/#hitung-weton">Home</a><a href="/cek-kecocokan-jodoh.php">Cek Kecocokan Jodoh</a><a href="<?= ArticleData::listingPath() ?>"<?= $isListing ? ' aria-current="page"' : '' ?>>Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav>
+        <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/#hitung-weton">Home</a><a href="/kalender/">Kalender</a><a href="/cek-kecocokan-jodoh.php">Cek Kecocokan Jodoh</a><a href="<?= ArticleData::listingPath() ?>"<?= $isListing ? ' aria-current="page"' : '' ?>>Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav>
     </header>
     <?php if ($isListing): ?>
         <?php require __DIR__ . '/templates/daftar-artikel.php'; ?>

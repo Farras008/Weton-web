@@ -1,5 +1,6 @@
 .env
 /data/visitor_count.txt
+/data/hijriah.json*
 /vendor/
 *.log
 .DS_Store

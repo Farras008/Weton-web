@@ -18,6 +18,10 @@ RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
 RewriteRule ^index\.php$ / [R=301,L]
 RewriteRule ^artikel$ /artikel/ [R=301,L]
+RewriteRule ^kalender$ /kalender/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+kalender\.php[\s?] [NC]
+RewriteRule ^kalender\.php$ /kalender/? [R=301,L]
+RewriteRule ^kalender/([a-z]+-[0-9]{4})$ /kalender/$1/ [R=301,L]
 RewriteRule ^artikel/([a-z0-9-]+)$ /artikel/$1/ [R=301,L]
 
 # DOKU Checkout API endpoints. Keep these public paths stable: they are used in
@@ -38,3 +42,7 @@ RewriteRule ^artikel\.php$ /artikel/%1/? [R=301,L,NE]
 # URL artikel yang singkat dan konsisten untuk pembaca maupun mesin pencari.
 RewriteRule ^artikel/?$ artikel.php [L,QSA]
 RewriteRule ^artikel/([a-z0-9-]+)/?$ artikel.php?slug=$1 [L,QSA]
+
+# Kalender Masehi, Hijriah, dan Jawa.
+RewriteRule ^kalender/$ kalender.php [L]
+RewriteRule ^kalender/([a-z]+-[0-9]{4})/$ kalender.php?bulan=$1 [L]

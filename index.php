@@ -16,6 +16,9 @@ require_once __DIR__ . "/lib/WatakBayi.php";
 require_once __DIR__ . "/lib/WatakBayiTanggal.php";
 require_once __DIR__ . "/lib/MarriageCalculator.php";
 require_once __DIR__ . "/lib/ServiceReading.php";
+require_once __DIR__ . "/lib/KalenderHijriah.php";
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST") KalenderHijriah::segarkanNanti();
 
 $hari = "";
 $pasaran = "";
@@ -158,7 +161,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
 
 <main class="site-shell">
-<header class="site-header"><a class="brand" href="/" aria-label="Weton Jawa, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav site-nav-home" id="main-navigation" aria-label="Navigasi utama"><a href="#hitung-weton" aria-current="page">Home</a><a href="/cek-kecocokan-jodoh.php">Cek Kecocokan Jodoh</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav></header>
+<header class="site-header"><a class="brand" href="/" aria-label="Weton Jawa, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav site-nav-home" id="main-navigation" aria-label="Navigasi utama"><a href="#hitung-weton" aria-current="page">Home</a><a href="/kalender/">Kalender</a><a href="/cek-kecocokan-jodoh.php">Cek Kecocokan Jodoh</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav></header>
     <section class="hero">
         <div class="hero-copy">
             <p class="eyebrow">Warisan kalender Jawa</p>

@@ -1,12 +1,14 @@
 <?php
 /** Beranda di bawah form perhitungan. $sekarang boleh diisi untuk pengujian. */
 require_once __DIR__ . '/../lib/Beranda.php';
+require_once __DIR__ . '/../lib/Kalender.php';
 $e = static fn(string|int $v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $sekarang ??= new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta'));
 $kini = $sekarang->setTime(0, 0);
 $tgl = static fn(DateTimeImmutable $d): string => $d->format('j') . ' ' . BirthArticle::BULAN[(int) $d->format('n')] . ' ' . $d->format('Y');
 $n = BirthArticle::neptu($kini);
 $j = KalenderJawa::get($kini);
+$hijriah = KalenderHijriah::get($kini);
 $besok = BirthArticle::neptu($kini->modify('+1 day'))['weton'];
 [$awalBulan, $bulanBaru] = Beranda::bulanBerikutnya($kini);
 $kliwon = BirthArticle::wetonBerikutnya('Jumat Kliwon', $kini, 1)[0];
@@ -19,10 +21,11 @@ $urutanPasaran = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
 ?>
 <section class="hari-ini" aria-labelledby="hari-ini-judul">
     <div class="hari-ini-utama">
-        <p class="hari-ini-tanggal">Hari ini, <?= $e($tgl($kini)) ?></p>
+        <p class="hari-ini-tanggal">Hari ini, <?= $e($tgl($kini) . ($hijriah ? ' atau ' . $hijriah['teks'] : '')) ?></p>
         <h2 id="hari-ini-judul"><a href="<?= BirthArticle::wetonPath($n['weton']) ?>"><?= $e($n['weton']) ?></a></h2>
         <p class="hari-ini-watak"><?= $e(ArtikelWatakWeton::get($n['weton'])['ringkas']) ?></p>
         <p class="hari-ini-malam"><?= (int) $sekarang->format('G') >= 18 ? 'Matahari sudah terbenam, jadi menurut hitungan Jawa malam ini sudah masuk ' : 'Setelah pukul 18.00, hitungan Jawa masuk ' ?><strong><?= $e($besok) ?></strong>.</p>
+        <p class="hari-ini-kalender"><a href="<?= Kalender::path() ?>">Buka kalender Masehi, Hijriah, dan Jawa</a></p>
     </div>
     <dl class="hari-ini-data">
         <div><dt>Neptu</dt><dd><a href="<?= ArticleData::path('neptu-' . $n['totalNeptu']) ?>"><?= $n['totalNeptu'] ?></a></dd></div>
