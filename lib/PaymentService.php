@@ -30,9 +30,9 @@ final class PaymentService
     /** Price for new Kasera payment requests; historic orders keep their stored amount. */
     public const AMOUNT = 2000;
     /** Harga pembacaan kecocokan jodoh. */
-    public const JODOH_AMOUNT = 3000;
+    public const JODOH_AMOUNT = 2000;
     /** false: hasil kecocokan jodoh terbuka gratis selama uji coba. true: pengunjung membayar JODOH_AMOUNT lebih dulu. */
-    public const JODOH_BERBAYAR = false;
+    public const JODOH_BERBAYAR = true;
 
     public static function create(string $birthDate, string $birthTime): array
     {

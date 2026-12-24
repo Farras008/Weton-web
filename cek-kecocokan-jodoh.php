@@ -64,6 +64,7 @@ $temu = static function (array $orang) use ($e, $ikon, $gambarHari, $tglTeks): v
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
     <?php if ($pasangan !== null && $baca === null): ?><script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script><?php endif; ?>
     <script defer src="/assets/js/script.js"></script>
+    <?php if ($baca === null): ?><script defer src="/assets/js/jodoh.js?v=<?= filemtime(__DIR__ . '/assets/js/jodoh.js') ?>"></script><?php endif; ?>
 </head>
 <body>
 <main class="site-shell">
@@ -72,30 +73,7 @@ $temu = static function (array $orang) use ($e, $ikon, $gambarHari, $tglTeks): v
 <?php if ($baca !== null): ?>
     <?php require __DIR__ . '/templates/jodoh/hasil.php'; ?>
 <?php else: ?>
-    <article class="compatibility-page jd-halaman">
-        <header class="compatibility-hero">
-            <p class="eyebrow">Hitungan jodoh Primbon Jawa</p>
-            <h1>Cek kecocokan <em>jodoh</em></h1>
-            <p>Sebelum lamaran, orang tua Jawa biasanya menanyakan weton kedua calon. Masukkan kelahiran kalian, dan kami bacakan pertemuannya lewat tujuh hitungan kitab, dari watak berdua sampai hari akad.</p>
-        </header>
-        <form class="compatibility-form" id="isi-data" method="post" action="/cek-kecocokan-jodoh.php#hasil">
-            <?php foreach (['pria', 'wanita'] as $peran): ?>
-            <fieldset>
-                <legend>Data <?= $peran ?></legend>
-                <label for="<?= $peran ?>_tanggal">Tanggal lahir</label>
-                <div class="tanggal-group compatibility-date">
-                    <input type="text" name="<?= $peran ?>_tanggal" id="<?= $peran ?>_tanggal" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="17" aria-label="Tanggal lahir <?= $peran ?>" required value="<?= $e($input[$peran . '_tanggal']) ?>">
-                    <select name="<?= $peran ?>_bulan" aria-label="Bulan lahir <?= $peran ?>" required><option value="">Pilih Bulan</option><?php foreach ($bulanList as $angka => $nama): ?><option value="<?= $angka ?>"<?= $input[$peran . '_bulan'] === (string) $angka ? ' selected' : '' ?>><?= $nama ?></option><?php endforeach; ?></select>
-                    <input type="text" name="<?= $peran ?>_tahun" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1998" aria-label="Tahun lahir <?= $peran ?>" required value="<?= $e($input[$peran . '_tahun']) ?>">
-                </div>
-                <div class="waktu-field"><label for="<?= $peran ?>_waktu">Waktu kelahiran</label><select name="<?= $peran ?>_waktu" id="<?= $peran ?>_waktu" required><option value="">Pilih waktu kelahiran</option><option value="siang"<?= $input[$peran . '_waktu'] === 'siang' ? ' selected' : '' ?>>Pagi sampai sore (sebelum 18.00)</option><option value="malam"<?= $input[$peran . '_waktu'] === 'malam' ? ' selected' : '' ?>>Malam (18.00 atau setelahnya)</option></select></div>
-            </fieldset>
-            <?php endforeach; ?>
-            <p class="jd-malam">Kelahiran pukul 18.00 atau sesudahnya dihitung sebagai hari berikutnya, karena hari Jawa berganti saat matahari terbenam.</p>
-            <button type="submit"><?= PaymentService::JODOH_BERBAYAR ? 'Lihat pertemuan weton kalian' : 'Buka hasil lengkap kalian' ?> <span class="button-arrow" aria-hidden="true">→</span></button>
-        </form>
-        <?php if ($error !== ''): ?><div class="error compatibility-error" id="hasil" tabindex="-1" role="alert"><?= $e($error) ?></div><?php endif; ?>
-    </article>
+    <?php require __DIR__ . '/templates/jodoh/formulir.php'; ?>
     <?php if ($orang !== null) require __DIR__ . '/templates/jodoh/pratinjau.php'; ?>
     <?php if ($orang === null || $banyakHitungan === 7) require __DIR__ . '/templates/jodoh/etalase.php'; ?>
     <?php require __DIR__ . '/templates/jodoh/penjelasan.php'; ?>
