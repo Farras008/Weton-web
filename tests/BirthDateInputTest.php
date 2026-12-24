@@ -1,12 +1,25 @@
 <?php
-$source = file_get_contents(__DIR__ . '/../index.php') . file_get_contents(__DIR__ . '/../templates/qris.php');
-foreach (['maxlength="2"', 'maxlength="4"', 'inputmode="numeric"', "replace(/\\D/g,'').slice(0,Number(input.dataset.dateDigits))", 'new Date(y,m,0).getDate()'] as $expected) {
-    if (!str_contains($source, $expected)) throw new RuntimeException('Birth-date input constraint missing: ' . $expected);
-}
-$isValid = static function (int $day, int $month, int $year): bool {
-    return $year >= 1900 && $year <= 2100 && $month >= 1 && $month <= 12 && $day >= 1 && $day <= cal_days_in_month(CAL_GREGORIAN, $month, $year);
+/** Halaman cek weton dirender untuk beberapa kiriman: isian yang salah ditolak server, yang benar tampil tanpa isi berbayar. */
+$isian = file_get_contents(__DIR__ . '/../templates/isian-weton.php');
+foreach (['maxlength="2"', 'maxlength="4"', 'inputmode="numeric"', 'name="waktu"'] as $x) if (!str_contains($isian, $x)) throw new RuntimeException('Batas isian tanggal hilang: ' . $x);
+if (!str_contains(file_get_contents(__DIR__ . '/../assets/js/formulir-weton.js'), "replace(/\\D/g, '')")) throw new RuntimeException('Huruf masih bisa diketik di isian tanggal.');
+
+$buka = static function (?array $kirim): string {
+    $_SERVER['REQUEST_METHOD'] = $kirim === null ? 'GET' : 'POST';
+    $_POST = $kirim ?? [];
+    ob_start();
+    require __DIR__ . '/../cek-weton.php';
+    return ob_get_clean();
 };
-foreach ([[29, 2, 2024, true], [29, 2, 2023, false], [31, 4, 2024, false], [31, 12, 2024, true]] as [$day, $month, $year, $expected]) {
-    if ($isValid($day, $month, $year) !== $expected) throw new RuntimeException('Calendar validation failed for ' . $day . '-' . $month . '-' . $year);
+$data = static fn(string $t, string $b, string $y, string $w = 'siang'): array => ['tanggal' => $t, 'bulan' => $b, 'tahun' => $y, 'waktu' => $w];
+foreach ([[$data('29', '2', '2023'), 'tidak ada di kalender'], [$data('31', '4', '2024'), 'tidak ada di kalender'], [$data('1', '1', '1899'), 'tidak ada di kalender'], [$data('a', '1', '1999'), 'tidak ada di kalender'], [$data('1', '1', '2099'), 'belum terjadi'], [$data('1', '1', '1999', 'subuh'), 'Pilih jam'], [$data('', '1', '1999'), 'Lengkapi'], [['tanggal' => ['1']], 'Lengkapi']] as [$kirim, $pesan]) {
+    $html = $buka($kirim);
+    if (!str_contains($html, $pesan) || str_contains($html, 'data-kasera-payment-form')) throw new RuntimeException('Isian salah tidak ditolak: ' . json_encode($kirim));
 }
+foreach ([[$data('17', '5', '1998'), ['Kamu lahir pada Minggu Pahing', '20 Sura 1931', 'Pahang', 'value="1998-05-17"']], [$data('17', '5', '1998', 'malam'), ['Kamu lahir pada Senin Pon', '21 Sura 1931', 'value="malam"']], [$data('29', '2', '2024'), ['Kamu lahir pada Kamis']], [$data('5', '5', '1930'), ['Kamu lahir pada Senin']]] as [$kirim, $isi]) {
+    $html = $buka($kirim);
+    foreach ([...$isi, 'data-produk="weton"', 'content="noindex"'] as $x) if (!str_contains($html, $x)) throw new RuntimeException('Pratinjau weton salah: ' . $x);
+    foreach (['Petikan Primbon', 'id="benang-merah"', 'Tanggal baik tiga bulan'] as $x) if (str_contains($html, $x)) throw new RuntimeException('Isi berbayar bocor di pratinjau: ' . $x);
+}
+if (str_contains($buka(null), 'data-kasera-payment-form')) throw new RuntimeException('Tombol bayar tampil sebelum tanggal diisi.');
 echo "Birth date input tests passed\n";

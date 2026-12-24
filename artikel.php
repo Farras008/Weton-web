@@ -88,6 +88,9 @@ if ($jejak !== null) {
     <link rel="canonical" href="<?= htmlspecialchars($canonical) ?>">
     <link rel="icon" type="image/png" href="<?= htmlspecialchars($assetBase) ?>/favicon.png">
     <link rel="stylesheet" href="<?= htmlspecialchars($assetBase) ?>/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= htmlspecialchars($assetBase) ?>/css/artikel.css?v=<?= filemtime(__DIR__ . '/assets/css/artikel.css') ?>">
+    <?php if ($isListing || $tema || $birthMonth || $birthYear): ?><link rel="stylesheet" href="<?= htmlspecialchars($assetBase) ?>/css/artikel-daftar.css?v=<?= filemtime(__DIR__ . '/assets/css/artikel-daftar.css') ?>"><?php endif; ?>
+    <?php if ($birthArticle || $wetonInduk): ?><link rel="stylesheet" href="<?= htmlspecialchars($assetBase) ?>/css/artikel-kelahiran.css?v=<?= filemtime(__DIR__ . '/assets/css/artikel-kelahiran.css') ?>"><?php endif; ?>
     <script defer src="/assets/js/script.js"></script>
     <?php if ($structuredData): ?><script type="application/ld+json"><?= json_encode($structuredData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script><?php endif; ?>
 </head>
@@ -95,20 +98,18 @@ if ($jejak !== null) {
 <main class="site-shell">
     <header class="site-header">
         <a class="brand" href="/" aria-label="Weton Online, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a>
-        <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/#hitung-weton">Home</a><a href="/kalender/">Kalender</a><a href="/cek-kecocokan-jodoh.php">Cek Kecocokan Jodoh</a><a href="<?= ArticleData::listingPath() ?>"<?= $isListing ? ' aria-current="page"' : '' ?>>Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav>
+        <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/">Home</a><a href="/cek-weton.php">Cek Weton</a><a href="/cek-kecocokan-jodoh.php">Cek Jodoh</a><a href="/kalender/">Kalender</a><a href="<?= ArticleData::listingPath() ?>"<?= $isListing ? ' aria-current="page"' : '' ?>>Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav>
     </header>
     <?php if ($isListing): ?>
         <?php require __DIR__ . '/templates/daftar-artikel.php'; ?>
     <?php elseif ($tema): require __DIR__ . '/templates/daftar-tema.php'; ?>
-    <?php elseif (isset($article['tema'])): require __DIR__ . '/templates/artikel-tema.php'; ?>
+    <?php elseif ($article): require __DIR__ . '/templates/artikel-tema.php'; ?>
     <?php elseif ($birthArticle): require __DIR__ . '/templates/artikel-tanggal.php'; ?>
     <?php elseif ($wetonInduk): require __DIR__ . '/templates/induk-weton.php'; ?>
     <?php elseif ($birthMonth): require __DIR__ . '/templates/daftar-bulan.php'; ?>
     <?php elseif ($birthYear): require __DIR__ . '/templates/daftar-tanggal.php'; ?>
-    <?php elseif (!$article): ?>
-        <article class="static-page article-page"><p class="eyebrow">Artikel</p><h1>Artikel tidak ditemukan</h1><p class="static-lead">Artikel yang Anda cari belum tersedia atau tautannya sudah berubah.</p><a class="text-button" href="<?= ArticleData::listingPath() ?>">Lihat semua artikel <span aria-hidden="true">→</span></a></article>
     <?php else: ?>
-        <article class="static-page longform-page editorial-page article-page"><header class="page-hero"><p class="eyebrow"><?= htmlspecialchars($article['category']) ?></p><h1><?= htmlspecialchars($article['title']) ?></h1><p class="static-lead"><?= htmlspecialchars($article['intro']) ?></p><p class="article-meta"><?= htmlspecialchars($article['reading_time']) ?> · Weton Online</p></header><div class="page-divider"></div><div class="article-body"><?php foreach ($article['sections'] as [$heading, $paragraphs]): ?><section><h2><?= htmlspecialchars($heading) ?></h2><?php foreach ($paragraphs as $paragraph): ?><?= ArticleData::render($paragraph) ?><?php endforeach; ?></section><?php endforeach; ?></div><aside class="article-disclaimer"><strong>Baca dengan bijak</strong><p>Informasi ini membahas tradisi Jawa sebagai bahan pengetahuan dan refleksi, bukan kepastian atau nasihat profesional.</p></aside><section class="page-callout"><h2>Ingin tahu wetonmu?</h2><p>Masukkan tanggal lahir untuk melihat hari, pasaran, dan neptu wetonmu.</p><a class="text-button" href="/#hitung-weton">Hitung Weton <span aria-hidden="true">→</span></a></section></article>
+        <div class="ar ar-panduan ar-kosong"><header class="ar-muka"><div class="ar-muka-isi"><div><p class="ar-kategori">Artikel</p><h1>Artikel tidak ditemukan</h1><p class="ar-pembuka">Artikel yang Anda cari belum tersedia atau tautannya sudah berubah.</p><p><a class="ar-tombol" href="<?= ArticleData::listingPath() ?>">Lihat semua artikel</a></p></div></div></header></div>
     <?php endif; ?>
 </main>
 <footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav><a href="<?= ArticleData::listingPath() ?>">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Kebijakan Privasi</a></nav></footer>

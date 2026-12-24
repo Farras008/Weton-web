@@ -178,17 +178,26 @@ class ArticleData
             return '<ul>' . implode('', array_map(static fn(string $v): string => '<li>' . $e($v) . '</li>', $block['daftar'])) . '</ul>';
         }
         if (isset($block['lambang'])) {
-            return '<dl class="article-symbols">' . implode('', array_map(static fn(string $k, string $v): string => '<div><dt>' . $e($k) . '</dt><dd>' . $e($v) . '</dd></div>', array_keys($block['lambang']), $block['lambang'])) . '</dl>';
+            static $ikonLambang = null;
+            $ikonLambang ??= (static function (): Closure { require __DIR__ . '/../templates/hasil/alat.php'; return $ikon; })();
+            $gambar = ['Burung' => 'angin', 'Pohon' => 'pohon', 'Dewa' => 'mahkota', 'Arah' => 'kompas', 'Arah kala' => 'kompas', 'Warna' => 'bintang', 'Peredaran' => 'matahari', 'Binatang' => 'mata', 'Neptu' => 'wuku', 'Arti' => 'bicara'];
+            return '<dl class="ar-lambang">' . implode('', array_map(static fn(string $k, string $v): string => '<div>' . $ikonLambang($gambar[$k] ?? 'lampu') . '<dt>' . $e($k) . '</dt><dd>' . $e($v) . '</dd></div>', array_keys($block['lambang']), $block['lambang'])) . '</dl>';
         }
         if (isset($block['kutip'])) {
             return '<blockquote class="article-quote"><strong>' . $e($block['kutip'][0]) . '</strong><p>' . $e($block['kutip'][1]) . '</p></blockquote>';
         }
         if (isset($block['tanya'])) {
-            return '<div class="article-faq">' . implode('', array_map(static fn(string $k, string $v): string => '<details><summary>' . $e($k) . '</summary><p>' . $e($v) . '</p></details>', array_keys($block['tanya']), $block['tanya'])) . '</div>';
+            return '<div class="ar-tanya">' . implode('', array_map(static fn(string $k, string $v): string => '<details><summary>' . $e($k) . '</summary><p>' . $e($v) . '</p></details>', array_keys($block['tanya']), $block['tanya'])) . '</div>';
         }
         [$kolom, $baris] = $block['tabel'];
-        return '<div class="article-table" tabindex="0"><table><thead><tr>' . implode('', array_map(static fn(string $v): string => $v === '' ? '<td></td>' : '<th scope="col">' . $e($v) . '</th>', $kolom)) . '</tr></thead><tbody>'
-            . implode('', array_map(static fn(array $r): string => '<tr>' . implode('', array_map(static fn(string $v): string => '<td>' . $e($v) . '</td>', $r)) . '</tr>', $baris)) . '</tbody></table></div>';
+        // Kata penilaian dan angka neptu tampil sebagai lencana agar cepat dipindai.
+        $sel = static fn(string $v, int $i): string => match (true) {
+            in_array($v, ['Baik', 'Boleh', 'Dihindari'], true) => '<b class="ar-tanda ar-tanda-' . strtolower($v) . '">' . $v . '</b>',
+            ctype_digit($v) && str_contains($kolom[$i] ?? '', 'eptu') => '<b class="ar-nilai">' . $v . '</b>',
+            default => $e($v),
+        };
+        return '<div class="ar-tabel kolom-' . count($kolom) . (count(array_unique($kolom)) < count($kolom) ? ' ar-tabel-pasang' : '') . '" tabindex="0"><table><thead><tr>' . implode('', array_map(static fn(string $v): string => $v === '' ? '<td></td>' : '<th scope="col">' . $e($v) . '</th>', $kolom)) . '</tr></thead><tbody>'
+            . implode('', array_map(static fn(array $r): string => '<tr>' . implode('', array_map(static fn(string $v, int $i): string => '<td' . (count($kolom) === 5 && $i > 0 ? ' data-kolom="' . $e($kolom[$i] ?? '') . '"' : '') . '>' . $sel($v, $i) . '</td>', $r, array_keys($r))) . '</tr>', $baris)) . '</tbody></table></div>';
     }
 
     /** Bagian pendek berisi paragraf saja; tampil sebagai subjudul agar bacaan mengalir. */

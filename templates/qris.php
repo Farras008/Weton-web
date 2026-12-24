@@ -4,18 +4,14 @@
 (() => {
  const form=document.querySelector('[data-kasera-payment-form]'); if(!form)return;
  const modal=document.querySelector('[data-qris-modal]'), image=document.querySelector('[data-qris-image]'), status=document.querySelector('[data-qris-status]'), close=document.querySelector('[data-qris-close]'), paidButton=document.querySelector('[data-qris-paid]'), submit=form.querySelector('button'); let poll,timer,activeOrder='',checkingPayment=false,terakhir='',habis=0;
- const dateInputs=form.querySelectorAll('[data-date-digits]');
- const limitNumeric=(input)=>{const value=input.value.replace(/\D/g,'').slice(0,Number(input.dataset.dateDigits));if(input.value!==value)input.value=value;};
- dateInputs.forEach(input=>input.addEventListener('input',()=>limitNumeric(input)));
- const validBirthDate=(day,month,year)=>{if(!/^\d{1,2}$/.test(day)||!/^\d{4}$/.test(year)||!/^\d{1,2}$/.test(month))return false;const d=Number(day),m=Number(month),y=Number(year);return y>=1900&&y<=2100&&m>=1&&m<=12&&d>=1&&d<=new Date(y,m,0).getDate();};
- // Data yang dikirim: pasangan sudah diperiksa server, kalkulator utama diperiksa di sini.
- const bacaForm=()=>{const f=new FormData(form);if(form.dataset.produk==='jodoh')return Object.fromEntries(f);const hari=String(f.get('tanggal')),bulan=String(f.get('bulan')),tahun=String(f.get('tahun')),kolom=form.querySelector('#tanggal');if(!validBirthDate(hari,bulan,tahun)){kolom.setCustomValidity('Masukkan tanggal lahir yang valid.');form.reportValidity();kolom.setCustomValidity('');return null;}if(!f.get('waktu_lahir'))return null;return{csrf:f.get('csrf'),birth_date:tahun+'-'+bulan.padStart(2,'0')+'-'+hari.padStart(2,'0'),birth_time:f.get('waktu_lahir')};};
+ // Data formulir sudah diperiksa server sebelum tombol bayar tampil.
+ const bacaForm=()=>Object.fromEntries(new FormData(form));
  const stop=()=>{clearInterval(poll);clearInterval(timer)}; close.onclick=()=>{modal.hidden=true;submit.disabled=false;};
  const applyPaymentStatus=(payment)=>{if(payment.paid&&payment.resultUrl){stop();location.assign(payment.resultUrl);return true;}if(payment.status==='PENDING'){status.textContent='Pembayaran belum terdeteksi. Tunggu sebentar lalu coba lagi.';return false;}if(['EXPIRED','FAILED'].includes(payment.status)){stop();habis=0;status.textContent='Pembayaran '+payment.status.toLowerCase()+'.';return true;}status.textContent='Status pembayaran tidak dapat dikenali.';return false;};
  const fetchPaymentStatus=async(order)=>{const response=await fetch('/payment/kasera-status.php?order='+encodeURIComponent(order),{credentials:'same-origin',headers:{'Accept':'application/json'}});if(!response.ok)throw Error('Status pembayaran belum dapat diperiksa.');return response.json();};
  paidButton.addEventListener('click',async()=>{if(checkingPayment||!activeOrder)return;checkingPayment=true;paidButton.disabled=true;paidButton.setAttribute('aria-busy','true');paidButton.textContent='Memeriksa pembayaran…';status.textContent='Memeriksa pembayaran…';try{applyPaymentStatus(await fetchPaymentStatus(activeOrder));}catch(_){status.textContent='Status pembayaran belum dapat diperiksa. Coba lagi sebentar.';}finally{checkingPayment=false;paidButton.disabled=false;paidButton.removeAttribute('aria-busy');paidButton.textContent='Saya Sudah Bayar';}});
  form.addEventListener('submit',async e=>{
-  e.preventDefault();const isi=bacaForm();if(!isi)return;
+  e.preventDefault();const isi=bacaForm();
   // Jendela yang ditutup lalu dibuka lagi memakai QRIS yang sama selama masih berlaku.
   const kunci=JSON.stringify(isi);if(kunci===terakhir&&habis>Date.now()){modal.hidden=false;return;}
   submit.disabled=true;

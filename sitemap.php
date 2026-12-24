@@ -13,6 +13,7 @@ if ($bagian === '') {
 } elseif ($bagian === 'utama') {
     $urls = [
         '/' => '2026-12-24',
+        '/cek-weton.php' => '2026-12-24',
         // Isi halaman ini memang berganti setiap hari.
         '/kalender/' => ArtikelHitung::hariIni()->format('Y-m-d'),
         '/cek-kecocokan-jodoh.php' => '2026-12-24',

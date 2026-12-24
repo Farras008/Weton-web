@@ -56,7 +56,7 @@ $temu = static function (array $orang) use ($e, $ikon, $gambarHari, $tglTeks): v
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Cek Kecocokan Jodoh Menurut Weton: 7 Hitungan Primbon Jawa | Weton Online</title>
+    <title>Cek Jodoh Menurut Weton: 7 Hitungan Primbon Jawa | Weton Online</title>
     <meta name="description" content="Cek kecocokan jodoh dari weton pria dan wanita dengan tujuh hitungan Primbon Jawa, watak berdua, musim rezeki, serta tanggal dan jam akad yang baik.">
     <?php if ($pasangan !== null): ?><meta name="robots" content="noindex"><?php endif; ?>
     <link rel="canonical" href="https://weton.online/cek-kecocokan-jodoh.php">
@@ -64,11 +64,11 @@ $temu = static function (array $orang) use ($e, $ikon, $gambarHari, $tglTeks): v
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
     <?php if ($pasangan !== null && $baca === null): ?><script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script><?php endif; ?>
     <script defer src="/assets/js/script.js"></script>
-    <?php if ($baca === null): ?><script defer src="/assets/js/jodoh.js?v=<?= filemtime(__DIR__ . '/assets/js/jodoh.js') ?>"></script><?php endif; ?>
+    <?php if ($baca === null): ?><script defer src="/assets/js/formulir-weton.js?v=<?= filemtime(__DIR__ . '/assets/js/formulir-weton.js') ?>"></script><?php endif; ?>
 </head>
 <body>
 <main class="site-shell">
-<header class="site-header"><a class="brand" href="/" aria-label="Weton Jawa, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/">Home</a><a href="/kalender/">Kalender</a><a href="/cek-kecocokan-jodoh.php" aria-current="page">Cek Kecocokan Jodoh</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav></header>
+<header class="site-header"><a class="brand" href="/" aria-label="Weton Jawa, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/">Home</a><a href="/cek-weton.php">Cek Weton</a><a href="/cek-kecocokan-jodoh.php" aria-current="page">Cek Jodoh</a><a href="/kalender/">Kalender</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav></header>
 
 <?php if ($baca !== null): ?>
     <?php require __DIR__ . '/templates/jodoh/hasil.php'; ?>
@@ -79,7 +79,7 @@ $temu = static function (array $orang) use ($e, $ikon, $gambarHari, $tglTeks): v
     <?php require __DIR__ . '/templates/jodoh/penjelasan.php'; ?>
 <?php endif; ?>
 </main>
-<footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav aria-label="Navigasi footer"><a href="/">Hitung Weton</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Kebijakan Privasi</a><a href="/kontak.php">Kontak</a></nav></footer>
+<footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav aria-label="Navigasi footer"><a href="/cek-weton.php">Cek Weton</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Kebijakan Privasi</a><a href="/kontak.php">Kontak</a></nav></footer>
 <?php if ($orang !== null && $baca === null) { $qrisHarga = $harga; require __DIR__ . '/templates/qris.php'; } ?>
 </body>
 </html>

@@ -1,14 +1,14 @@
 <?php
-/** Kartu artikel tanggal lahir bergaya berita. Butuh $newsDate; $newsLead untuk berita utama, $newsTag untuk tag judul. */
+/** Kartu artikel tanggal lahir. Butuh $newsDate; $newsLead untuk berita utama, $newsTag untuk tag judul. */
 $newsNeptu = BirthArticle::neptu($newsDate);
 $newsTag ??= 'h3';
 ?>
-<article class="news-card<?= !empty($newsLead) ? ' news-lead' : '' ?>">
-    <div class="news-thumb news-thumb-<?= strtolower($newsNeptu['pasaran']) ?>" aria-hidden="true"><small><?= BirthArticle::label($newsDate) ?></small><strong><?= $newsNeptu['weton'] ?></strong><span>Neptu <?= $newsNeptu['totalNeptu'] ?></span></div>
-    <div class="news-body">
-        <p class="news-category">Weton Kelahiran</p>
+<article class="ar-berita<?= !empty($newsLead) ? ' ar-berita-utama' : '' ?> ar-<?= strtolower($newsNeptu['pasaran']) ?>">
+    <div class="ar-berita-gambar" aria-hidden="true"><div><small><?= BirthArticle::label($newsDate) ?></small><strong><?= $newsNeptu['weton'] ?></strong></div><div class="ar-koin"><span>Neptu</span><strong><?= $newsNeptu['totalNeptu'] ?></strong></div></div>
+    <div class="ar-berita-isi">
+        <?php if (!empty($newsLead)): ?><p class="ar-label">Ulang tahun hari ini</p><?php endif; ?>
         <<?= $newsTag ?>><a href="<?= BirthArticle::path($newsDate) ?>"><?= htmlspecialchars(BirthArticle::title($newsDate)) ?></a></<?= $newsTag ?>>
-        <p class="news-excerpt"><?= htmlspecialchars(BirthArticle::excerpt($newsDate)) ?></p>
-        <p class="news-meta">Weton Online · <?= BirthArticle::WAKTU_BACA ?></p>
+        <p><?= htmlspecialchars(BirthArticle::excerpt($newsDate)) ?></p>
+        <small><?= BirthArticle::WAKTU_BACA ?></small>
     </div>
 </article>

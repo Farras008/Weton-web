@@ -29,5 +29,6 @@ for ($i = 0; $i < 60; $i++) {
 }
 foreach (array_keys($cek) as $s) pastikan(ArticleData::find($s) || BirthArticle::wetonFromSlug($s) || ArticleData::temaFromSlug($s), 'Link mati di beranda: ' . $s);
 $beranda = file_get_contents(__DIR__ . '/../index.php');
-pastikan(str_contains($beranda, "templates/beranda.php") && strpos($beranda, 'id="hitung-weton"') < strpos($beranda, 'templates/beranda.php'), 'Beranda tidak terpasang di bawah form.');
+pastikan(strpos($beranda, 'templates/muka.php') < strpos($beranda, 'templates/beranda.php'), 'Bagian depan beranda tidak terpasang di atas isi beranda.');
+pastikan(str_contains(file_get_contents(__DIR__ . '/../templates/muka.php'), 'id="hitung-weton"'), 'Isian cepat beranda hilang.');
 echo count($cek) . " link beranda passed\n";

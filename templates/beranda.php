@@ -1,5 +1,5 @@
 <?php
-/** Beranda di bawah form perhitungan. $sekarang boleh diisi untuk pengujian. */
+/** Beranda di bawah templates/muka.php. $sekarang boleh diisi untuk pengujian. */
 require_once __DIR__ . '/../lib/Beranda.php';
 require_once __DIR__ . '/../lib/Kalender.php';
 $e = static fn(string|int $v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -16,11 +16,12 @@ $kalender = Beranda::kalender($kini) ?? Beranda::kalender($kini->modify('first d
 $pepatah = Beranda::pepatah($kini);
 $cerita = Beranda::cerita($kini);
 $utama = array_key_first($cerita);
-$urutanHari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
-$urutanPasaran = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
+$gambarHari = ['Minggu' => 'matahari', 'Senin' => 'bulan', 'Selasa' => 'api', 'Rabu' => 'gunung', 'Kamis' => 'petir', 'Jumat' => 'bintang', 'Sabtu' => 'air'];
+if (!isset($ikon)) require __DIR__ . '/hasil/alat.php';
 ?>
 <section class="hari-ini" aria-labelledby="hari-ini-judul">
     <div class="hari-ini-utama">
+        <?= $ikon($gambarHari[$n['hari']]) ?>
         <p class="hari-ini-tanggal">Hari ini, <?= $e($tgl($kini) . ($hijriah ? ' atau ' . $hijriah['teks'] : '')) ?></p>
         <h2 id="hari-ini-judul"><a href="<?= BirthArticle::wetonPath($n['weton']) ?>"><?= $e($n['weton']) ?></a></h2>
         <p class="hari-ini-watak"><?= $e(ArtikelWatakWeton::get($n['weton'])['ringkas']) ?></p>
@@ -36,7 +37,7 @@ $urutanPasaran = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
         <div><dt>1 <?= $e($bulanBaru['bulan'] . ' ' . $bulanBaru['tahun']) ?></dt><dd><?= $e($tgl($awalBulan)) ?></dd></div>
     </dl>
     <ol class="hari-ini-pekan" aria-label="Lima hari berikutnya"><?php for ($i = 1; $i <= 5; $i++): $d = $kini->modify("+$i days"); $w = BirthArticle::neptu($d); ?>
-        <li><a href="<?= BirthArticle::wetonPath($w['weton']) ?>"><small><?= $i === 1 ? 'Besok' : $e($d->format('j') . ' ' . BirthArticle::BULAN[(int) $d->format('n')]) ?></small><strong><?= $e($w['weton']) ?></strong><span>Neptu <?= $w['totalNeptu'] ?></span></a></li><?php endfor; ?>
+        <li><a href="<?= BirthArticle::wetonPath($w['weton']) ?>"><small><?= $i === 1 ? 'Besok' : $e($d->format('j') . ' ' . BirthArticle::BULAN[(int) $d->format('n')]) ?></small><?= $ikon($gambarHari[$w['hari']]) ?><strong><?= $e($w['weton']) ?></strong><span>Neptu <?= $w['totalNeptu'] ?></span></a></li><?php endfor; ?>
     </ol>
 </section>
 
@@ -63,10 +64,7 @@ $urutanPasaran = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
         <p>Tujuh hari bertemu lima pasaran. Cari baris hari lahirmu, geser ke pasarannya, lalu ketuk angkanya untuk membaca watak dan ceritanya. Angka itu neptunya, makin terang warnanya makin besar neptunya. Kotak kuning adalah weton hari ini.</p>
         <p><a href="<?= ArticleData::path('cara-menghitung-weton-kelahiran') ?>">Belum tahu wetonmu? Ini cara menghitungnya</a></p>
     </div>
-    <table>
-        <thead><tr><td></td><?php foreach ($urutanPasaran as $p): ?><th scope="col"><?= $p ?></th><?php endforeach; ?></tr></thead>
-        <tbody><?php foreach ($urutanHari as $h): ?><tr><th scope="row"><?= $h ?></th><?php foreach ($urutanPasaran as $p): $w = BirthArticle::neptuWeton("$h $p"); $aktif = $w['weton'] === $n['weton']; ?><td><a href="<?= BirthArticle::wetonPath($w['weton']) ?>" style="--n:<?= $w['totalNeptu'] - 7 ?>" aria-label="<?= $e($w['weton'] . ', neptu ' . $w['totalNeptu'] . ($aktif ? ', hari ini' : '')) ?>"<?= $aktif ? ' class="aktif"' : '' ?>><?= $w['totalNeptu'] ?></a></td><?php endforeach; ?></tr><?php endforeach; ?></tbody>
-    </table>
+    <?php $wetonAktif = $n['weton']; require __DIR__ . '/tabel-weton.php'; ?>
 </section>
 
 <section class="weton-detail news-page beranda-topik" id="panduan" aria-labelledby="topik-judul">
@@ -80,6 +78,6 @@ $urutanPasaran = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
 
 <section class="beranda-ajakan" aria-labelledby="ajakan-judul">
     <h2 id="ajakan-judul">Sekarang giliran wetonmu</h2>
-    <p>Satu tanggal lahir membuka watak hari dan pasaran, arah kejayaan, perbintangan, gambaran rezeki tiap enam tahun, sampai kecocokan neptu pasangan.</p>
-    <a href="#hitung-weton">Isi tanggal lahir</a>
+    <p>Satu tanggal lahir membuka watak, arah kejayaan, perbintangan, dan musim rezeki tiap enam tahun. Tambahkan satu tanggal lagi untuk melihat kecocokan kalian berdua.</p>
+    <div><a href="/cek-weton.php">Cek weton</a><a href="/cek-kecocokan-jodoh.php">Cek jodoh</a></div>
 </section>

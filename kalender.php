@@ -62,7 +62,7 @@ $versi = static fn(string $f): string => '/assets/' . $f . '?v=' . filemtime(__D
 <main class="site-shell">
     <header class="site-header">
         <a class="brand" href="/" aria-label="Weton Online, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a>
-        <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/#hitung-weton">Home</a><a href="/kalender/" aria-current="page">Kalender</a><a href="/cek-kecocokan-jodoh.php">Cek Kecocokan Jodoh</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav>
+        <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/">Home</a><a href="/cek-weton.php">Cek Weton</a><a href="/cek-kecocokan-jodoh.php">Cek Jodoh</a><a href="/kalender/" aria-current="page">Kalender</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav>
     </header>
     <?php if ($awal === null): ?>
         <article class="static-page article-page"><h1>Bulan tidak ditemukan</h1><p class="static-lead">Kalender ini memuat bulan yang tanggal Hijriahnya sudah diterbitkan pemerintah.</p><a class="text-button" href="/kalender/">Buka kalender bulan ini</a></article>

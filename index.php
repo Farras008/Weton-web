@@ -1,7 +1,5 @@
 <?php
 
-session_start();
-
 require_once __DIR__ . "/lib/Hari.php";
 require_once __DIR__ . "/lib/Pasaran.php";
 require_once __DIR__ . "/lib/NeptuCalculator.php";
@@ -40,16 +38,7 @@ $visitorCount = 0;
 $watakBayi = null;
 $watakBayiTanggal = null;
 $jodohRekomendasi = null;
-$serviceChosen = true;
 $selectedService = 'complete';
-$serviceDefinitions = [
-    'character' => ['title' => 'Cek Watak & Karakter', 'description' => 'Kenali karakter, kecenderungan sifat, kekuatan, dan sisi yang perlu dikembangkan berdasarkan wetonmu.', 'icon' => '◒'],
-    'direction' => ['title' => 'Cek Arah Mata Angin Kejayaan', 'description' => 'Temukan arah yang dipercaya membawa peluang, keberuntungan, dan perkembangan terbaik berdasarkan wetonmu.', 'icon' => '✧'],
-    'rezeki' => ['title' => 'Cek Fase Rezeki', 'description' => 'Lihat gambaran fase perjalanan rezeki dan periode kehidupan yang memiliki karakter berbeda.', 'icon' => '◈'],
-    'jodoh' => ['title' => 'Cek Jodoh', 'description' => 'Pelajari kecenderungan kecocokan pasangan dan dinamika hubungan berdasarkan weton.', 'icon' => '♡'],
-    'complete' => ['title' => 'Cek Weton Lengkap', 'description' => 'Dapatkan pembacaan weton secara menyeluruh dengan seluruh analisis yang tersedia.', 'icon' => '✦'],
-];
-$paymentCsrf = $_SESSION['payment_csrf'] ??= bin2hex(random_bytes(32));
 
 $bulanList = [
     1 => "Januari",
@@ -119,94 +108,27 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= htmlspecialchars($serviceDefinitions[$selectedService]['title']) ?> | Weton Online</title>
-    <meta name="description" content="<?= htmlspecialchars($serviceDefinitions[$selectedService]['description']) ?>">
+    <?php if (empty($renderPaidReport)): ?>
+    <title>Weton Online: Cek Weton, Jodoh, dan Kalender Jawa</title>
+    <meta name="description" content="Cek weton dari tanggal lahir, hitung kecocokan jodoh, dan lihat kalender Jawa hari ini. Dilengkapi ratusan artikel Primbon yang mudah dibaca.">
     <link rel="canonical" href="https://weton.online/">
+    <?php else: ?>
+    <title>Hasil Cek Weton Lengkap | Weton Online</title>
+    <meta name="robots" content="noindex">
+    <?php endif; ?>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6150985802567042" crossorigin="anonymous"></script>
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= urlencode((string) $stylesheetVersion) ?>">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="/assets/js/script.js"></script>
+    <?php if (empty($renderPaidReport)): ?><script defer src="/assets/js/formulir-weton.js?v=<?= filemtime(__DIR__ . '/assets/js/formulir-weton.js') ?>"></script><?php endif; ?>
 
 </head>
 
 <body>
 
 <main class="site-shell">
-<header class="site-header"><a class="brand" href="/" aria-label="Weton Jawa, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav site-nav-home" id="main-navigation" aria-label="Navigasi utama"><a href="#hitung-weton" aria-current="page">Home</a><a href="/kalender/">Kalender</a><a href="/cek-kecocokan-jodoh.php">Cek Kecocokan Jodoh</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav></header>
-    <section class="hero">
-        <div class="hero-copy">
-            <p class="eyebrow">Warisan kalender Jawa</p>
-            <h1>Temukan <em>makna wetonmu</em></h1>
-            <p class="intro">Kenali perpaduan hari dan pasaran Jawa yang menyertai perjalanan hidupmu.</p>
-            <p class="heritage-note">Pembacaan weton lengkap dalam satu langkah sederhana.</p>
-            <p class="heritage-note">Sebuah cara sederhana untuk terhubung dengan tradisi.</p>
-            <p class="visitor-count">Sudah dicoba oleh <?= htmlspecialchars(number_format($visitorCount, 0, ",", ".")) ?> orang</p>
-        </div>
-        <?php if ($serviceChosen): ?><section class="calculator-card" id="hitung-weton" aria-labelledby="form-title">
-            <div class="card-heading"><p class="eyebrow"><?= htmlspecialchars($serviceDefinitions[$selectedService]['title']) ?></p><h2 id="form-title">Mulai pembacaanmu</h2><p>Masukkan tanggal lahir dan waktu kelahiran. Satu data cukup untuk semua pembacaan.</p></div>
-            <form method="POST" action="#hitung-weton" data-kasera-payment-form>
-                <input type="hidden" name="csrf" value="<?= htmlspecialchars($paymentCsrf, ENT_QUOTES, 'UTF-8') ?>">
-                <label for="tanggal">Tanggal lahir</label>
-                <div class="tanggal-group">
-
-            <input
-                type="text"
-                name="tanggal"
-                id="tanggal"
-                placeholder="17"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="2"
-                data-date-digits="2"
-                required
-                value="<?= htmlspecialchars((string) $tgl) ?>">
-
-            <select name="bulan" aria-label="Bulan lahir" required>
-
-                <option value="">Pilih Bulan</option>
-
-                <?php foreach ($bulanList as $key => $value): ?>
-
-                    <option value="<?= $key ?>" <?= (string) $bln === (string) $key ? "selected" : "" ?>>
-                        <?= $value ?>
-                    </option>
-
-                <?php endforeach; ?>
-
-            </select>
-
-            <input
-                type="text"
-                name="tahun"
-                aria-label="Tahun lahir"
-                placeholder="1998"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="4"
-                data-date-digits="4"
-                required
-                value="<?= htmlspecialchars((string) $thn) ?>">
-
-        </div>
-
-        <div class="waktu-field">
-            <label for="waktu_lahir">Waktu kelahiran</label>
-            <select name="waktu_lahir" id="waktu_lahir" required>
-                <option value="">Pilih waktu kelahiran</option>
-                <option value="siang" <?= $waktuLahir === "siang" ? "selected" : "" ?>>Pagi sampai sore (sebelum pukul 18.00)</option>
-                <option value="malam" <?= $waktuLahir === "malam" ? "selected" : "" ?>>Malam (pukul 18.00 atau setelahnya)</option>
-            </select>
-            <p class="field-help">Dalam perhitungan Jawa, malam setelah pukul 18.00 mengikuti hari berikutnya.</p>
-        </div>
-
-        <button type="submit">
-            Hitung Weton Lengkap <span class="button-arrow" aria-hidden="true">→</span>
-        </button>
-
-            </form>
-        </section><?php endif; ?>
-    </section>
+<header class="site-header"><a class="brand" href="/" aria-label="Weton Jawa, kembali ke halaman utama"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/"<?= empty($renderPaidReport) ? ' aria-current="page"' : '' ?>>Home</a><a href="/cek-weton.php"<?= empty($renderPaidReport) ? '' : ' aria-current="page"' ?>>Cek Weton</a><a href="/cek-kecocokan-jodoh.php">Cek Jodoh</a><a href="/kalender/">Kalender</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav></header>
+    <?php if (empty($renderPaidReport)) require __DIR__ . '/templates/muka.php'; ?>
 
     <?php if ($error !== ""): ?>
         <div class="error page-error" id="hasil" tabindex="-1"><?= htmlspecialchars($error) ?></div>
@@ -416,23 +338,8 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
     <?php require __DIR__ . '/templates/beranda.php'; ?>
     <?php endif; ?>
 </main>
-<footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav aria-label="Navigasi footer"><a href="#hitung-weton">Hitung Weton</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Kebijakan Privasi</a><a href="/kontak.php">Kontak</a></nav></footer>
+<footer class="site-footer"><p>© <?= date('Y') ?> Weton Online · Warisan kalender Jawa, hadir dalam bentuk digital.</p><nav aria-label="Navigasi footer"><a href="/cek-weton.php">Cek Weton</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Kebijakan Privasi</a><a href="/kontak.php">Kontak</a></nav></footer>
 
-<?php $qrisHarga = 'Rp2.000'; require __DIR__ . '/templates/qris.php'; ?>
-<script>
-(() => {
-    const toggle = document.querySelector('.service-card-specific');
-    const panel = document.getElementById('specific-services');
-    if (!toggle || !panel) return;
-    toggle.addEventListener('click', () => {
-        const open = panel.hidden;
-        panel.hidden = !open;
-        panel.classList.toggle('is-open', open);
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (open) panel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
-    });
-})();
-</script>
 </body>
 
 </html>
