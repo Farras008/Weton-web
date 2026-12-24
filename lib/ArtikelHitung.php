@@ -39,6 +39,9 @@ final class ArtikelHitung
             'bulan-nikah' => self::bulanNikah($kini),
             'tahun-kini' => self::tahunKini($kini),
             'mangsa-kini' => self::mangsaKini($kini),
+            'hari-weton', 'pasaran-weton', 'neptu-weton' => self::daftarWeton($jenis, $isi),
+            'kalender' => self::kalender($isi),
+            'kalender-catatan' => self::kalenderCatatan($isi),
             'mangsa-semua' => [['tabel' => [['Mangsa', 'Mulai', 'Umur', 'Keadaan dan pekerjaan petani'], array_map(static fn(array $m): array => [$m[0], $m[2] . ' ' . BirthArticle::BULAN[$m[1]], $m[3], $m[4]], self::MANGSA)]]],
             'taliwangke' => [['tabel' => [['Tanggal', 'Weton', 'Wuku'], self::hariWuku(self::TALIWANGKE, $kini, 8)]]],
             'samparwangke' => [['tabel' => [['Tanggal', 'Weton', 'Wuku'], self::hariWuku(self::SAMPARWANGKE, $kini, 7)]]],
@@ -179,6 +182,48 @@ final class ArtikelHitung
         $aktif ??= 6; // 1 Januari sampai 2 Februari masih Kapitu.
         $lanjut = self::MANGSA[($aktif + 1) % 12];
         return ['Saat ini berjalan mangsa ' . self::MANGSA[$aktif][0] . '. Gambarannya: ' . lcfirst(self::MANGSA[$aktif][4]) . '. Mangsa berikutnya, ' . $lanjut[0] . ', dimulai pada ' . $lanjut[2] . ' ' . BirthArticle::BULAN[$lanjut[1]] . '.'];
+    }
+
+    /** Weton yang harinya, pasarannya, atau neptunya sama dengan $isi, urut dari neptu terkecil. */
+    private static function daftarWeton(string $jenis, string $isi): array
+    {
+        $baris = [];
+        foreach (ArtikelWatakWeton::DATA as $weton => $_) {
+            [$hari, $pasaran] = explode(' ', $weton);
+            $n = BirthArticle::neptuWeton($weton);
+            if ($isi !== ['hari-weton' => $hari, 'pasaran-weton' => $pasaran, 'neptu-weton' => (string) $n['totalNeptu']][$jenis]) continue;
+            $baris[] = ['[' . $weton . '](' . BirthArticle::wetonPath($weton) . ')', str_replace(' ', "\u{A0}", $n['neptuHari'] . ' + ' . $n['neptuPasaran'] . ' = ' . $n['totalNeptu']), ArtikelWatakWeton::get($weton)['ringkas'], $n['totalNeptu']];
+        }
+        usort($baris, static fn(array $a, array $b): int => $a[3] <=> $b[3]);
+        return [['tabel' => [['Weton', 'Neptu', 'Gambaran singkat'], array_map(static fn(array $r): array => array_slice($r, 0, 3), $baris)]]];
+    }
+
+    /** @return list<DateTimeImmutable> semua tanggal dalam bulan "2027-01" */
+    private static function hariSebulan(string $bulan): array
+    {
+        $awal = new DateTimeImmutable($bulan . '-01');
+        return array_map(static fn(int $i): DateTimeImmutable => $awal->modify("+$i days"), range(0, (int) $awal->format('t') - 1));
+    }
+
+    private static function kalender(string $bulan): array
+    {
+        return [['tabel' => [['Tanggal', 'Weton', 'Neptu', 'Tanggal Jawa', 'Wuku'], array_map(static function (DateTimeImmutable $d): array {
+            $j = KalenderJawa::get($d);
+            return [$d->format('j'), self::wetonLink($d), (string) BirthArticle::neptu($d)['totalNeptu'], $j['tanggal'] . ' ' . $j['bulan'], $j['wuku']];
+        }, self::hariSebulan($bulan))]]];
+    }
+
+    private static function kalenderCatatan(string $bulan): array
+    {
+        $catatan = [];
+        foreach (self::hariSebulan($bulan) as $d) {
+            $j = KalenderJawa::get($d);
+            $w = BirthArticle::neptu($d)['weton'];
+            if ($j['tanggal'] === 1) $catatan[] = self::tgl($d) . ': 1 ' . self::linkBulan($j['bulan']) . ' ' . $j['tahun'] . ' ' . $j['namaTahun'] . ', ' . $w;
+            if (in_array($w, ['Jumat Kliwon', 'Selasa Kliwon', 'Jumat Legi'], true)) $catatan[] = self::tgl($d) . ': ' . self::wetonLink($d);
+            foreach (self::MANGSA as $m) if ([$m[1], $m[2]] === [(int) $d->format('n'), (int) $d->format('j')]) $catatan[] = self::tgl($d) . ': mulai mangsa ' . $m[0] . ', ' . lcfirst($m[4]);
+        }
+        return [['daftar' => $catatan]];
     }
 
     private static function hariWuku(array $daftar, DateTimeImmutable $kini, int $jumlah): array

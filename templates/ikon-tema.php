@@ -1,6 +1,9 @@
 <?php
 /** Ikon garis untuk tema artikel ($ikonTema). */
 $garis = [
+    'hari' => '<circle cx="24" cy="24" r="8"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/>',
+    'neptu' => '<rect x="7" y="8" width="34" height="32" rx="4"/><path d="M7 16h34M7 24h34M7 32h34"/><circle cx="15" cy="16" r="3"/><circle cx="23" cy="16" r="3"/><circle cx="33" cy="24" r="3"/><circle cx="25" cy="24" r="3"/><circle cx="15" cy="32" r="3"/><circle cx="33" cy="32" r="3"/>',
+    'penanggalan' => '<rect x="8" y="11" width="32" height="29" rx="4"/><path d="M8 20h32M16 7v8M32 7v8"/><path d="M28 35a7 7 0 1 1-3-11 6 6 0 0 0 3 11Z"/>',
     'wuku' => '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="7"/><path d="M24 7v10M24 31v10M7 24h10M31 24h10M12 12l7 7M29 29l7 7M36 12l-7 7M19 29l-7 7"/>',
     'bulan' => '<path d="M33 31A16 16 0 1 1 25 8a13 13 0 0 0 8 23Z"/><path d="M36 10v6M33 13h6M40 22v4M38 24h4"/>',
     'mimpi' => '<path d="M14 34h21a8 8 0 0 0 1-16 12 12 0 0 0-23-1 9 9 0 0 0 1 17Z"/><path d="M20 23h7l-7 6h7"/>',

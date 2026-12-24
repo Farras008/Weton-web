@@ -21,7 +21,7 @@ if ($bagian === '') {
 } elseif ($bagian === 'weton') {
     foreach (array_keys(ArtikelWatakWeton::DATA) as $weton) $urls[BirthArticle::wetonPath($weton)] = BirthArticle::DIPERBARUI;
 } elseif ($bagian === 'budaya') {
-    foreach (array_keys(ArticleData::TEMA) as $tema) $urls[ArticleData::temaPath($tema)] = '2026-12-22';
+    foreach (array_keys(ArticleData::TEMA) as $tema) $urls[ArticleData::temaPath($tema)] = ArtikelTopik::DIPERBARUI;
     foreach (ArticleData::artikelTema() as $slug => $article) $urls[ArticleData::canonicalPath($slug)] = $article['modified_at'];
 } elseif (ctype_digit($bagian) && in_array((int) $bagian, BirthArticle::TAHUN_SITEMAP, true)) {
     $year = (int) $bagian;

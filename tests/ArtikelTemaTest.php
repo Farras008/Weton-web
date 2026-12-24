@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/../lib/ArticleData.php';
 require_once __DIR__ . '/../lib/ArtikelHitung.php';
+const KELOMPOK_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const KELOMPOK_PASARAN = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
 function pastikan(bool $ok, string $pesan): void { if (!$ok) throw new RuntimeException($pesan); }
 $tabelPertama = static function (array $sections): array {
     foreach ($sections as [, $blok]) foreach ($blok as $b) if (isset($b['tabel'])) return $b['tabel'][1];
@@ -16,7 +18,7 @@ foreach ($semua as $slug => $a) {
     $html = '';
     foreach ($a['sections'] as [$judul, $blok]) { pastikan($blok !== [], "Bagian kosong di $slug: $judul"); foreach ($blok as $b) $html .= ArticleData::render($b); }
     pastikan(!str_contains($html, ']('), 'Link tidak terbaca di ' . $slug);
-    pastikan(substr_count($html, 'article-quote') === 1, 'Ungkapan belum ada: ' . $slug);
+    pastikan(substr_count($html, 'article-quote') >= (['hari' => 3, 'neptu' => 3, 'penanggalan' => 2][$a['tema']] ?? 1), 'Ungkapan kurang: ' . $slug);
     pastikan(count(preg_split('/\s+/', trim(strip_tags(str_replace('<', ' <', $html))))) >= 600, 'Artikel terlalu pendek: ' . $slug);
     pastikan(count(array_unique(array_column($a['sections'], 0))) === count($a['sections']), 'Judul bagian ganda: ' . $slug);
     preg_match_all('~href="([^"]+)"~', $html, $m);
@@ -29,6 +31,55 @@ foreach ($semua as $slug => $a) {
 }
 foreach (KalenderJawa::WUKU as $w) pastikan(isset($semua['wuku-' . strtolower($w)]), 'Wuku belum ada: ' . $w);
 foreach (KalenderJawa::BULAN as $b) pastikan(isset($semua['bulan-' . str_replace(' ', '-', strtolower($b))]), 'Bulan belum ada: ' . $b);
+
+// Topik: semua punya tulisan panjang, ungkapan, dan link yang hidup.
+pastikan(array_keys(ArtikelTopik::DATA) !== [] && !array_diff_key(ArticleData::TEMA, ArtikelTopik::DATA) && !array_diff_key(ArtikelTopik::DATA, ArticleData::TEMA), 'Tulisan topik tidak lengkap.');
+foreach (ArtikelTopik::DATA as $tema => [$pembuka, , $lanjut]) {
+    $html = implode(' ', array_map([ArticleData::class, 'render'], array_merge($pembuka, $lanjut)));
+    pastikan(count(preg_split('/\s+/', trim(strip_tags($html)))) >= 220 && str_contains($html, 'article-quote') && !str_contains($html, ']('), 'Tulisan topik salah: ' . $tema);
+    preg_match_all('~href="/artikel/([a-z0-9-]+)/"~', $html, $m);
+    foreach ($m[1] as $s) pastikan(ArticleData::find($s) !== null, "Link mati di topik $tema: $s");
+}
+
+// Hari, pasaran, neptu: 35 weton terbagi habis tanpa ganda.
+foreach (['hari-weton' => KELOMPOK_HARI, 'pasaran-weton' => KELOMPOK_PASARAN, 'neptu-weton' => array_map('strval', range(7, 18))] as $jenis => $isi) {
+    $w = [];
+    foreach ($isi as $v) foreach (ArtikelHitung::blok($jenis, $v)[0]['tabel'][1] as $r) $w[] = $r[0];
+    pastikan(count($w) === 35 && count(array_unique($w)) === 35, 'Pembagian weton salah: ' . $jenis);
+}
+foreach (KELOMPOK_HARI as $h) pastikan(isset($semua['watak-lahir-hari-' . strtolower($h)]), 'Hari belum ada: ' . $h);
+foreach (KELOMPOK_PASARAN as $p) pastikan(isset($semua['watak-lahir-pasaran-' . strtolower($p)]), 'Pasaran belum ada: ' . $p);
+for ($n = 7; $n <= 18; $n++) pastikan(isset($semua['neptu-' . $n]), 'Neptu belum ada: ' . $n);
+
+// Kalender: 24 bulan, tabel lengkap, dan setiap "Hari Pasaran, tanggal" dalam semua tulisan baru cocok dengan hitungan.
+foreach ([2027, 2028] as $y) foreach (BirthArticle::BULAN as $i => $b) {
+    $slug = 'kalender-jawa-' . strtolower($b) . '-' . $y;
+    pastikan(isset($semua[$slug]), 'Kalender belum ada: ' . $slug);
+    $isi = sprintf('%d-%02d', $y, $i);
+    pastikan(in_array(['hitung' => ['kalender', $isi]], $semua[$slug]['sections'][1][1], true) && $semua[$slug]['sections'][2][1][0] === ['hitung' => ['kalender-catatan', $isi]], 'Bulan kalender tertukar: ' . $slug);
+    pastikan(count(ArtikelHitung::blok('kalender', $isi)[0]['tabel'][1]) === (int) (new DateTimeImmutable($isi . '-01'))->format('t'), 'Jumlah tanggal salah: ' . $slug);
+}
+pastikan(ArtikelHitung::blok('kalender', '2027-06')[0]['tabel'][1][5] === ['6', '[Minggu Wage](/artikel/weton-minggu-wage/)', '9', '1 Sura', 'Landep'], 'Isi kalender salah.');
+$bulan = implode('|', BirthArticle::BULAN);
+$cocok = 0;
+foreach (['hari', 'neptu', 'penanggalan'] as $t) foreach (ArticleData::tema($t) as $slug => $a) {
+    $teks = preg_replace('~\[([^\]]+)\]\([^)]*\)~', '$1', json_encode($a, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    preg_match_all("~(Minggu|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu)( Legi| Pahing| Pon| Wage| Kliwon)?(?: petang)?,? (\d{1,2}) ($bulan)(?: (\d{4}))?~u", $teks, $m, PREG_SET_ORDER);
+    foreach ($m as $x) {
+        $tahun = ($x[5] ?? '') ?: (preg_match('/-(20\d\d)$/', $slug, $s) ? $s[1] : null);
+        if ($tahun === null) continue;
+        $w = BirthArticle::neptu(new DateTimeImmutable(sprintf('%d-%02d-%02d', $tahun, array_search($x[4], BirthArticle::BULAN, true), $x[3])))['weton'];
+        pastikan($x[2] === '' ? str_starts_with($w, $x[1]) : $w === $x[1] . $x[2], "Weton salah di $slug: $x[0] seharusnya $w");
+        $cocok++;
+    }
+    preg_match_all("~(\d{1,2}) ($bulan) (\d{4})(?: (?:adalah|jatuh pada|bertepatan dengan))+ (Minggu|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu) (Legi|Pahing|Pon|Wage|Kliwon)~u", $teks, $m, PREG_SET_ORDER);
+    foreach ($m as $x) {
+        $w = BirthArticle::neptu(new DateTimeImmutable(sprintf('%d-%02d-%02d', $x[3], array_search($x[2], BirthArticle::BULAN, true), $x[1])))['weton'];
+        pastikan($w === "$x[4] $x[5]", "Weton salah di $slug: $x[0] seharusnya $w");
+        $cocok++;
+    }
+}
+pastikan($cocok >= 80, "Tanggal yang diperiksa terlalu sedikit: $cocok");
 
 // Hitungan jadwal
 $kini = new DateTimeImmutable('2026-12-22');

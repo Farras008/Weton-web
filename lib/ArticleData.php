@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/ArtikelTopik.php';
 
 class ArticleData
 {
@@ -112,6 +113,9 @@ class ArticleData
 
     /** Artikel budaya dan Primbon per tema; isinya di lib/artikel/<tema>.php. */
     public const TEMA = [
+        'hari' => ['Hari dan Pasaran', 'Watak tujuh hari dan lima pasaran kelahiran'],
+        'neptu' => ['Arti Neptu', 'Watak, tokoh, dan kisah di balik neptu 7 sampai 18'],
+        'penanggalan' => ['Kalender Jawa 2027 dan 2028', 'Pasaran, weton, neptu, dan wuku setiap tanggal'],
         'wuku' => ['Wuku', 'Watak 30 wuku, weton di dalamnya, dan jadwalnya'],
         'bulan' => ['Bulan Jawa', 'Tradisi, watak, dan jadwal dari Sura sampai Besar'],
         'mimpi' => ['Arti Mimpi', 'Tafsir mimpi menurut Primbon dan cara menyikapinya'],
