@@ -2,16 +2,13 @@
     <p class="eyebrow">Primbon Jawa No. 94, 95, dan 96</p>
     <h3 id="lintasan-title">Lintasan umur dua belas tahunan</h3>
     <p class="bd-awal">Kitab membagi hidup menjadi babak dua belas tahun. Pal Yama membacanya dari neptu, dan Pal Iladuni membacanya dari hari lahir. Kalau keduanya baik, babak itu kami tandai terang. Kalau hanya satu yang baik, tandanya campuran. Setelah umur 60 tahun, putarannya kembali ke awal.</p>
-    <ol class="bd-lintas">
-        <?php foreach ($dalam['lintasan'] as $b): ?>
-            <li class="<?= $b['nada'] ?><?= $b['aktif'] ? ' kini' : '' ?>"<?= $b['aktif'] ? ' aria-current="step"' : '' ?>>
-                <header><h4><?= $b['usia'] ?> tahun</h4><p><?= $b['tahun'] ?></p><p class="bd-nada"><?= $b['label'] ?></p></header>
-                <div>
-                    <?php if ($b['aktif']): ?><p class="bd-kini">Kamu sedang di babak ini</p><?php endif; ?>
-                    <p><?= $e($b['tahap']) ?> <?= $e($b['teks']) ?></p>
-                    <?php if (!$b['aktif']): ?><p class="bd-hitung">Nilai rezeki Pal Srigati: <?= $b['srigati'][0] === $b['srigati'][1] ? 'tetap ' . $b['srigati'][0] : $b['srigati'][0] . ', lalu ' . $b['srigati'][1] ?>.</p><?php endif; ?>
-                </div>
-            </li>
-        <?php endforeach; ?>
-    </ol>
+    <div class="bd-lintas">
+        <?php foreach ($dalam['lintasan'] as $b) {
+            $isi = [];
+            if ($b['aktif']) $isi[] = ['petikan', 'Kamu sedang di babak ini', $b['iladuni'][0], ucfirst($b['iladuni'][1]) . '.'];
+            $isi[] = [$b['aktif'] ? 'Makna' : $b['iladuni'][0] . ', ' . $b['iladuni'][1], $b['tahap'] . ' ' . $b['teks']];
+            if (!$b['aktif']) $isi[] = ['Nilai rezeki Pal Srigati', $b['srigati'][0] === $b['srigati'][1] ? 'Tetap ' . $b['srigati'][0] . ' sepanjang babak ini, pada skala 1 sampai 9.' : $b['srigati'][0] . ' pada enam tahun pertama, lalu ' . $b['srigati'][1] . ' pada enam tahun berikutnya.'];
+            $kartu(['terang' => 'matahari', 'campur' => 'bulan', 'jaga' => 'awas'][$b['nada']], 'Umur', str_replace(' sampai ', '–', $b['usia']) . ' tahun', str_replace(' sampai ', '–', $b['tahun']), $isi, 'bd-' . $b['nada'] . 'an' . ($b['aktif'] ? ' bd-kini' : ''), '<span class="bd-lencana">' . $b['label'] . '</span>');
+        } ?>
+    </div>
 </section>
