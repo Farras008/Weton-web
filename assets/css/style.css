@@ -860,6 +860,12 @@ button:hover { transform: translateY(-1px); }
 .bd-kompas .u { grid-area: u; } .bd-kompas .b { grid-area: b; } .bd-kompas .t { grid-area: t; } .bd-kompas .s { grid-area: s; } .bd-kompas .g { grid-area: g; align-content: start; justify-items: start; }
 .bd-kompas .kuat { color: var(--forest); font-weight: 700; }
 .bd-kompas .kuat strong { width: 46px; height: 46px; color: var(--gold-light); font-size: 24px; line-height: 44px; text-align: center; background: #174d40; border-radius: 50%; }
+.bd-saat { display: grid; grid-template: repeat(4, auto) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; gap: 0 56px; margin: 22px 0 0; padding: 0; list-style: none; }
+.bd-saat li { display: grid; grid-template: auto 1fr / 118px minmax(0, 1fr); gap: 2px 18px; padding: 14px 0; border-top: 1px solid #e6d9ba; }
+.bd-saat strong { grid-row: 1 / 3; color: var(--forest); font-size: 16px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.bd-saat .bd-nada { display: flex; gap: 9px; align-items: center; color: var(--forest); font-weight: 700; line-height: 1.6; }
+.bd-saat span { grid-column: 2; color: #5b6b61; font-size: 15px; line-height: 1.55; }
+.bd-sela + .bd-awal { max-width: 760px; margin-top: 12px; }
 .bd-penutup > p { max-width: 760px; margin-top: 14px; }
 
 /* Bab lama pada hasil lengkap: huruf diperbesar supaya setara dengan bab baru. */
@@ -895,6 +901,8 @@ button:hover { transform: translateY(-1px); }
     .bd-bab { margin-top: 40px; padding-top: 34px; }
     .bd-benang { padding-top: 0; }
     .bd-baris, .bd-lintas li, .bd-wuku, .bd-dua, .bd-arah { grid-template-columns: minmax(0, 1fr); }
+    .bd-saat { grid-template: none / minmax(0, 1fr); grid-auto-flow: row; }
+    .bd-saat li { grid-template-columns: 104px minmax(0, 1fr); gap: 2px 12px; }
     .bd-baris { margin-top: 24px; padding-top: 24px; }
     .bd-lambang { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
     .bd-wuku-nama { padding: 28px 22px 20px; }

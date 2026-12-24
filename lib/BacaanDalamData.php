@@ -228,6 +228,66 @@ final class BacaanDalamData
         'Sabtu' => ['SB', 'SU', 'SB', 'US', 'UT'],
     ];
 
+    /** No. 3 dan 4: weton yang dihindari untuk bepergian, dipakai juga untuk pindah rumah. */
+    public const HINDARI_PERGI = ['Ahad Pahing', 'Sabtu Pon', 'Jumat Wage', 'Selasa Kliwon', 'Senin Legi', 'Kamis Wage', 'Rabu Legi', 'Kamis Pon', 'Selasa Wage', 'Sabtu Kliwon'];
+
+    /** No. 5 dan 6: hari sengkala menurut wuku. */
+    public const TALIWANGKE = ['Wuye' => 'Senin Kliwon', 'Wayang' => 'Selasa Legi', 'Landep' => 'Rabu Pahing', 'Warigalit' => 'Kamis Pon', 'Kuningan' => 'Jumat Wage', 'Kuruwelut' => 'Sabtu Kliwon'];
+    public const SAMPARWANGKE = ['Warigalit' => 'Senin Kliwon', 'Bala' => 'Senin Legi', 'Langkir' => 'Senin Pahing', 'Sinta' => 'Senin Pon', 'Tambir' => 'Senin Wage'];
+
+    /** No. 14 dan 32: hari Taliwangke menurut bulan Jawa, urut Sura sampai Besar. */
+    public const TALIWANGKE_BULAN = ['Rabu Pahing', 'Kamis Pon', 'Jumat Wage', 'Sabtu Kliwon', 'Senin Kliwon', 'Selasa Legi', 'Rabu Pahing', 'Kamis Pon', 'Jumat Wage', 'Sabtu Kliwon', 'Senin Kliwon', 'Selasa Legi'];
+
+    /** Tanggal Jawa yang dihindari, urut Sura sampai Besar: No. 14 untuk segala keperluan, No. 29 sampai 31 untuk pernikahan. */
+    public const SANGAR = [
+        14 => [[17, 27, 11, 14], [12, 22, 1, 20], [13, 23, 10, 15], [15, 25, 10, 20], [16, 26, 10, 11], [11, 21, 3, 14], [2, 22, 11, 2], [14, 24, 19, 28], [15, 25, 10, 20], [17, 27, 2, 20], [11, 21, 6, 12], [13, 23, 1, 20]],
+        29 => [[11, 6], [1, 20], [10, 20], [10, 20], [1, 11], [10, 14], [2, 14], [12, 13], [9, 20], [10, 20], [12, 13], [6, 10]],
+        30 => [[18], [10], [8], [28], [28], [18], [18], [26], [24], [2], [28], []],
+        31 => [[11], [20], [1, 15], [10, 20], [10, 11], [10, 14], [13, 27], [4, 28], [7, 20], [10], [2, 22], [6, 20]],
+    ];
+
+    /** No. 9 dan 10: hari rahayu dan sarju untuk tiga bulan berturut-turut mulai Besar, Mulud, Jumadilakhir, dan Pasa. */
+    public const RAHAYU = [['Rabu', 'Kamis'], ['Jumat'], ['Sabtu', 'Ahad'], ['Senin', 'Selasa']];
+    public const SARJU = [['Jumat'], ['Sabtu', 'Ahad'], ['Senin', 'Selasa'], ['Rabu', 'Kamis']];
+
+    /** No. 33: bulan yang baik untuk menikah. No. 11 dan 13: bulan yang dihindari menurut nama tahun. */
+    public const BULAN_NIKAH = [6, 7, 8, 12];
+    public const BULAN_HINDAR = [
+        'Alip' => [9, 11, 6], 'Ehe' => [4, 9, 11, 12, 3], 'Jimawal' => [1, 2, 3, 5, 12], 'Je' => [1, 2, 3, 10, 11],
+        'Dal' => [2, 3, 8, 11], 'Be' => [1, 2, 7], 'Wawu' => [1, 10, 11, 12, 5], 'Jimakir' => [1, 11],
+    ];
+
+    /** No. 151 dan 179: jatuhnya hari pindah rumah yang baik. */
+    public const PINDAH_ENAM = [3 => 'Satriya pinayungan', 4 => 'Mantri sinaroja'];
+    public const PINDAH_EMPAT = [1 => 'Kerta', 2 => 'Yasa'];
+
+    /** No. 152: arah yang dihindari menurut neptu hari pindah. */
+    public const PINDAH_HINDAR = [7 => 'barat', 8 => 'utara', 9 => 'timur', 10 => 'selatan', 11 => 'timur', 12 => 'barat', 13 => 'utara', 14 => 'selatan', 15 => 'barat', 16 => 'selatan', 17 => 'barat', 18 => 'utara'];
+
+    /** No. 173: jam memulai pekerjaan. */
+    public const JAM_MULAI = ['Ahad' => '6, 7, 11, 1, atau 5', 'Senin' => '8, 10, 1, 3, atau 5', 'Selasa' => '7, 10, 12, 2, atau 5', 'Rabu' => '7, 9, 11, 2, atau 4', 'Kamis' => '8, 11, 1, 3, atau 4', 'Jumat' => '8, 10, 12, 3, atau 4', 'Sabtu' => '7, 9, 12, 2, atau 4'];
+
+    /** No. 165: jam mulai, jam selesai, lalu nama saat, dari pukul 6 sampai 18. */
+    public const SAAT = [
+        'Ahad' => [[6, 8, 'ratu'], [8, 10, 'tangguh'], [10, 11, 'lara'], [11, 13, 'tresna'], [13, 15, 'pandita'], [15, 17, 'cidra'], [17, 18, 'pati']],
+        'Senin' => [[6, 8, 'tangguh'], [8, 9, 'lara'], [9, 11, 'tresna'], [11, 13, 'pandita'], [13, 15, 'cidra'], [15, 16, 'pati'], [16, 18, 'ratu']],
+        'Selasa' => [[6, 7, 'lara'], [8, 9, 'tresna'], [9, 11, 'pandita'], [11, 13, 'cidra'], [13, 14, 'pati'], [14, 16, 'ratu'], [16, 17, 'tangguh']],
+        'Rabu' => [[6, 8, 'tresna'], [8, 10, 'pandita'], [10, 12, 'cidra'], [12, 13, 'pati'], [13, 15, 'ratu'], [15, 17, 'tangguh'], [17, 18, 'lara']],
+        'Kamis' => [[6, 8, 'pandita'], [8, 10, 'cidra'], [10, 11, 'pati'], [11, 13, 'ratu'], [13, 15, 'tangguh'], [15, 16, 'lara'], [16, 18, 'tresna']],
+        'Jumat' => [[6, 8, 'cidra'], [8, 9, 'pati'], [9, 11, 'ratu'], [11, 13, 'tangguh'], [13, 14, 'lara'], [14, 16, 'tresna'], [16, 18, 'pandita']],
+        'Sabtu' => [[6, 7, 'pati'], [7, 9, 'ratu'], [9, 11, 'tangguh'], [11, 12, 'lara'], [12, 14, 'tresna'], [14, 16, 'pandita'], [16, 18, 'cidra']],
+    ];
+    /** Nama saat: [penilaian kitab, tanda, arti]. */
+    public const ARTI_SAAT = [
+        'ratu' => ['Terbaik', 'terang', 'Seperti raja yang didengar. Cocok untuk keputusan besar.'],
+        'pandita' => ['Sedang', 'campur', 'Seperti orang bijak yang dimintai nasihat. Cocok untuk berunding.'],
+        'tresna' => ['Sedang', 'campur', 'Tresna berarti kasih. Cocok untuk bertamu dan berdamai.'],
+        'tangguh' => ['Tidak dinilai', 'jaga', 'Tangguh berarti menunda. Pakai untuk bersiap.'],
+        'cidra' => ['Tidak baik', 'jaga', 'Cidra berarti ingkar. Tahan dulu janji penting.'],
+        'lara' => ['Sangat jelek', 'jaga', 'Lara berarti sakit. Waktu untuk beristirahat.'],
+        'pati' => ['Sangat jelek', 'jaga', 'Pati berarti berhenti. Jangan memulai apa pun.'],
+    ];
+
     /** Sifat yang dicari di semua hitungan: [nama, bacaan, ungkapan, arti ungkapan, saran]. */
     public const KEKUATAN = [
         'tekun' => ['Tekun bekerja', 'Kitab menyebut kesungguhanmu saat bekerja. Orang mungkin tidak langsung melihatnya, karena ketekunan jarang menimbulkan suara. Hasilnya baru terbaca setelah orang lain berhenti dan kamu masih berjalan.', 'Sepi ing pamrih, rame ing gawe', 'Sedikit pamrih, banyak bekerja.', 'Pilih satu pekerjaan yang hasilnya bisa kamu hitung tiga bulan lagi, lalu kerjakan sedikit setiap hari.'],

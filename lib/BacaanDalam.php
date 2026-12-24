@@ -80,8 +80,98 @@ final class BacaanDalam
     /** No. 104: Jumat 1 sampai Kamis 7, Kliwon 1 sampai Wage 5, dibagi tujuh. */
     public static function tujuh(string $hari, string $pasaran): int
     {
-        $n = array_search($hari, ['Jumat', 'Sabtu', 'Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis'], true) + array_search($pasaran, ['Kliwon', 'Legi', 'Pahing', 'Pon', 'Wage'], true) + 2;
-        return ($n - 1) % 7 + 1;
+        return (self::neptuKhusus($hari, $pasaran) - 1) % 7 + 1;
+    }
+
+    /** Neptu khusus yang dipakai No. 104 dan No. 151. */
+    private static function neptuKhusus(string $hari, string $pasaran): int
+    {
+        return array_search($hari, ['Jumat', 'Sabtu', 'Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis'], true) + array_search($pasaran, ['Kliwon', 'Legi', 'Pahing', 'Pon', 'Wage'], true) + 2;
+    }
+
+    /**
+     * Tanggal baik untuk 90 hari ke depan. Untuk menikah pencarian diteruskan sampai 600 hari bila perlu,
+     * karena hanya empat bulan Jawa yang dianggap baik.
+     *
+     * @param string $naas weton hari naas pemilik hasil, dilewati untuk semua keperluan
+     */
+    public static function tanggalBaik(DateTimeImmutable $kini, string $naas, int $banyak = 6): array
+    {
+        $hasil = ['nikah' => [], 'pindah' => [], 'usaha' => []];
+        $adaSelasaKliwon = [];
+        for ($i = 1; $i <= 600; $i++) {
+            $dekat = $i <= 90;
+            // Setelah 90 hari, cukup lengkapi daftar nikah bila tanggal pertamanya memang baru ada sesudah itu.
+            $awal = $hasil['nikah'][0]['selisih'] ?? null;
+            if (!$dekat && $awal !== null && ($awal <= 90 || $i > $awal + 60)) break;
+            $d = $kini->modify("+$i days");
+            $j = KalenderJawa::get($d);
+            $b = array_search($j['bulan'], KalenderJawa::BULAN, true) + 1;
+            $tampil = self::namaWeton($d);
+            $w = str_replace('Minggu', 'Ahad', $tampil);
+            [$hari, $pasaran] = explode(' ', $w);
+
+            if ($tampil === $naas || self::pantangan($w, $j['wuku'], $b, $j['tanggal']) !== '') continue;
+            $kelompok = intdiv($b % 12, 3);
+            $rahayu = in_array($hari, BacaanDalamData::RAHAYU[$kelompok], true);
+            $baris = static fn(string $catatan): array => ['selisih' => $i, 'tanggal' => self::tgl($d), 'weton' => $tampil, 'jawa' => $j['tanggal'] . ' ' . $j['bulan'] . ' ' . $j['tahun'], 'catatan' => $catatan];
+
+            if (in_array($b, BacaanDalamData::BULAN_NIKAH, true) && !in_array($b, BacaanDalamData::BULAN_HINDAR[$j['namaTahun']], true)
+                && ($rahayu || in_array($hari, BacaanDalamData::SARJU[$kelompok], true))
+                && !in_array($j['tanggal'], array_merge(...array_map(static fn(int $no): array => BacaanDalamData::SANGAR[$no][$b - 1], [29, 30, 31])), true)) {
+                $kunci = $j['tahun'] . '-' . $b;
+                $adaSelasaKliwon[$kunci] ??= self::bulanMemuat('Selasa Kliwon', $d->modify('-' . ($j['tanggal'] - 1) . ' days'), $j['bulan']);
+                if ($adaSelasaKliwon[$kunci]) $hasil['nikah'][] = $baris($rahayu ? 'Hari rahayu, tingkat terbaik' : 'Hari sarju, tingkat sedang');
+            }
+            if (!$dekat) continue;
+
+            $neptu = self::NEPTU_HARI[$hari] + self::NEPTU_PASARAN[array_search($pasaran, self::PASARAN, true)];
+            $enam = BacaanDalamData::PINDAH_ENAM[(self::neptuKhusus($hari, $pasaran) - 1) % 6 + 1] ?? null;
+            $empat = BacaanDalamData::PINDAH_EMPAT[$neptu % 4] ?? null;
+            if ($enam !== null && $empat !== null && !in_array($w, BacaanDalamData::HINDARI_PERGI, true)) {
+                $hasil['pindah'][] = $baris("$enam dan $empat. Hindari pindah ke arah " . BacaanDalamData::PINDAH_HINDAR[$neptu]);
+            }
+            if (in_array($w, BacaanDalamData::SRI, true)) {
+                $hasil['usaha'][] = $baris('Hari Sri' . ($rahayu ? ' dan hari rahayu' : '') . '. Mulai jam ' . BacaanDalamData::JAM_MULAI[$hari]);
+            }
+        }
+        // Ambil yang tersebar merata, supaya tidak menumpuk di pekan pertama.
+        return array_map(static function (array $semua) use ($banyak): array {
+            $n = count($semua);
+            if ($n <= $banyak) return $semua;
+            return array_map(static fn(int $i): array => $semua[(int) round($i * ($n - 1) / ($banyak - 1))], range(0, $banyak - 1));
+        }, $hasil);
+    }
+
+    /** Nama pantangan umum satu hari menurut No. 5, 6, 14, dan 32, atau kosong bila tidak ada. */
+    public static function pantangan(string $weton, string $wuku, int $bulan, int $tanggal): string
+    {
+        return match (true) {
+            (BacaanDalamData::TALIWANGKE[$wuku] ?? '') === $weton, BacaanDalamData::TALIWANGKE_BULAN[$bulan - 1] === $weton => 'Taliwangke',
+            (BacaanDalamData::SAMPARWANGKE[$wuku] ?? '') === $weton => 'Samparwangke',
+            in_array($tanggal, BacaanDalamData::SANGAR[14][$bulan - 1], true) => 'Tanggal sangar',
+            default => '',
+        };
+    }
+
+    /** Taliwangke dan Samparwangke dalam 90 hari ke depan. */
+    private static function hariSengkala(DateTimeImmutable $kini): array
+    {
+        $hasil = [];
+        for ($i = 0; $i <= 90; $i++) {
+            $d = $kini->modify("+$i days");
+            $j = KalenderJawa::get($d);
+            $w = self::namaWeton($d);
+            $nama = self::pantangan(str_replace('Minggu', 'Ahad', $w), $j['wuku'], array_search($j['bulan'], KalenderJawa::BULAN, true) + 1, 0);
+            if ($nama !== '') $hasil[] = [self::tgl($d), $w, $nama];
+        }
+        return $hasil;
+    }
+
+    private static function bulanMemuat(string $weton, DateTimeImmutable $awal, string $bulan): bool
+    {
+        for ($d = $awal; KalenderJawa::get($d)['bulan'] === $bulan; $d = $d->modify('+1 day')) if (self::namaWeton($d) === $weton) return true;
+        return false;
     }
 
     /** No. 92: neptu tiga pekan berturut-turut dibagi lima. @return array{0: int, 1: int} jumlah dan sisa */
@@ -213,10 +303,6 @@ final class BacaanDalam
             $k = max(1, (int) ceil($lewat / $putaran));
             return array_map(static fn(int $i): DateTimeImmutable => $awal->modify('+' . ($k + $i) * $putaran . ' days'), range(0, $jumlah - 1));
         };
-        $sriDekat = [];
-        for ($d = $kini; count($sriDekat) < 3; $d = $d->modify('+1 day')) {
-            if (in_array(str_replace('Minggu', 'Ahad', $w = self::namaWeton($d)), BacaanDalamData::SRI, true)) $sriDekat[] = [self::tgl($d), $w];
-        }
         $naas = $weton->modify('+2 days');
 
         return [
@@ -225,8 +311,8 @@ final class BacaanDalam
             'naas' => ['weton' => self::namaWeton($naas), 'tanggal' => array_map([self::class, 'tgl'], $berikut($naas, 35, 3))],
             'pawukonBerikut' => self::tgl($berikut($weton, 210, 1)[0]),
             'winduBerikut' => $asapon ? self::tgl($berikut($weton, 2835, 1)[0]) : null,
-            'jam' => BacaanDalamData::JAM[$hari],
-            'sri' => $sriDekat, 'wetonSri' => in_array("$hari $pasaran", BacaanDalamData::SRI, true),
+            'jam' => BacaanDalamData::JAM[$hari], 'saat' => BacaanDalamData::SAAT[$hari], 'mulai' => BacaanDalamData::JAM_MULAI[$hari],
+            'baik' => $baik = self::tanggalBaik($kini, self::namaWeton($naas)), 'nikahDekat' => ($baik['nikah'][0]['selisih'] ?? 0) <= 90, 'sengkala' => self::hariSengkala($kini),
             'arah' => $hitungan, 'suara' => $suara, 'terkuat' => array_keys($suara, $tertinggi, true), 'jumlahTerkuat' => $tertinggi,
         ];
     }

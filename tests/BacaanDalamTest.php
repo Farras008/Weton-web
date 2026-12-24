@@ -62,6 +62,28 @@ sama([null, null, 11], [$tua['jawa'], $tua['waktu']['winduBerikut'], $tua['benan
 if (!in_array($tua['wuku']['nama'], KalenderJawa::WUKU, true)) throw new RuntimeException('Wuku kelahiran 1930 kosong.');
 foreach (['1900-01-01', '1936-03-23', '1936-03-24', '2026-12-24', '2026-12-31'] as $tgl) foreach (['siang', 'malam'] as $waktu) $baca($tgl, $waktu);
 
+// Tanggal baik: syaratnya diperiksa ulang untuk 400 hari awal yang berbeda.
+for ($i = 0, $mulai = new DateTimeImmutable('2026-12-24'); $i < 400; $i += 5) {
+    $dari = $mulai->modify("+$i days");
+    $daftar = BacaanDalam::tanggalBaik($dari, 'Selasa Wage');
+    if ($daftar['nikah'] === [] || $daftar['usaha'] === []) throw new RuntimeException('Tanggal baik kosong mulai ' . $dari->format('Y-m-d'));
+    foreach ($daftar as $perlu => $baris) foreach ($baris as $b) {
+        $d = $dari->modify("+{$b['selisih']} days");
+        $j = KalenderJawa::get($d);
+        $w = str_replace('Minggu', 'Ahad', $b['weton']);
+        sama(BirthArticle::neptu($d)['weton'], $b['weton'], 'Weton tanggal baik');
+        $bulan = array_search($j['bulan'], KalenderJawa::BULAN, true) + 1;
+        sama('', BacaanDalam::pantangan($w, $j['wuku'], $bulan, $j['tanggal']), 'Pantangan ' . $b['tanggal']);
+        if ($b['weton'] === 'Selasa Wage') throw new RuntimeException('Hari naas masuk tanggal baik.');
+        if ($perlu === 'usaha' && !in_array($w, BacaanDalamData::SRI, true)) throw new RuntimeException('Bukan hari Sri: ' . $w);
+        if ($perlu === 'nikah' && !in_array($bulan, [6, 7, 8, 12], true)) throw new RuntimeException('Bulan nikah salah: ' . $j['bulan']);
+        if ($perlu === 'pindah' && in_array($w, BacaanDalamData::HINDARI_PERGI, true)) throw new RuntimeException('Hari larangan pergi: ' . $w);
+        if ($perlu !== 'nikah' && $b['selisih'] > 90) throw new RuntimeException('Lebih dari 90 hari.');
+    }
+}
+sama('Taliwangke', BacaanDalam::pantangan('Senin Kliwon', 'Wuye', 7, 1), 'Taliwangke wuku Wuye');
+sama('Samparwangke', BacaanDalam::pantangan('Senin Pon', 'Sinta', 7, 1), 'Samparwangke wuku Sinta');
+
 // Semua kunci tanda dikenal dan semua tabel lengkap.
 $sifat = array_merge(array_keys(BacaanDalamData::KEKUATAN), array_keys(BacaanDalamData::JAGA));
 foreach (BacaanDalamData::TANDA as $jenis => $tabel) foreach ($tabel as $kunci => $tanda) {
