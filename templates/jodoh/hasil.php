@@ -10,14 +10,19 @@ $gambar = static fn(array $x): string => match (true) {
     default => ['Gonto' => 'jam', 'Gembili' => 'tunas', 'Punggel' => 'pohon', 'Wasesa Segara' => 'air', 'Tunggak Semi' => 'tunas', 'Satriya Wibawa' => 'mahkota', 'Sumur Sinaba' => 'lampu', 'Satriya Wirang' => 'keris', 'Bumi Kapetak' => 'gunung', 'Lebu Katiup Angin' => 'angin', 'Sri' => 'padi', 'Dana' => 'koin', 'Lungguh' => 'rumah', 'Wali' => 'pohon', 'Penghulu' => 'bicara', 'Pengantin' => 'hati', 'Begja' => 'bintang', 'Lara' => 'petir', 'Pati' => 'awas'][$x['nama']],
 };
 $nomor = array_column($h, 'no');
-$daftarIsi = ['kesimpulan' => 'Kesimpulan', 'hitungan' => 'Hitungan kitab', 'watak' => 'Watak berdua', 'rezeki' => 'Rezeki berdua', 'akad' => 'Hari akad', 'merawat' => 'Merawat rumah'];
-if ($r === null) unset($daftarIsi['rezeki']);
+$bab = ['kesimpulan' => ['bintang', 'Kesimpulan'], 'hitungan' => ['kompas', 'Hitungan kitab'], 'watak' => ['hati', 'Watak berdua'], 'rezeki' => ['padi', 'Rezeki berdua'], 'akad' => ['kalender', 'Hari akad'], 'merawat' => ['rumah', 'Merawat rumah']];
+if ($r === null) unset($bab['rezeki']);
+require __DIR__ . '/../tokoh.php';
 ?>
-<section class="weton-detail service-result-complete jd-hasil" id="hasil" tabindex="-1" aria-labelledby="hasil-judul">
-    <header class="detail-intro"><p class="eyebrow">Hasil lengkap kecocokan jodoh</p><h1 id="hasil-judul"><?= $e($baca['pria']['neptu']['weton']) ?> dan <?= $e($baca['wanita']['neptu']['weton']) ?></h1></header>
+<section class="weton-detail service-result-complete jd-hasil hw hw-jodoh" id="hasil" tabindex="-1" aria-labelledby="hasil-judul">
+    <header class="jd-panggung hw-pasangan">
+        <?php $tokoh('pria'); ?>
+        <div class="jd-judul"><p>Hasil lengkap cek jodoh</p><h1 id="hasil-judul"><?= $e($baca['pria']['neptu']['weton']) ?> <em>dan <?= $e($baca['wanita']['neptu']['weton']) ?></em></h1></div>
+        <?php $tokoh('wanita'); ?>
+    </header>
     <?php $temu($baca); ?>
 
-    <nav class="bd-isi" aria-label="Isi pembacaan"><p>Isi pembacaan kalian</p><ol><?php foreach ($daftarIsi as $id => $judul): ?><li><a href="#<?= $id ?>"><?= $judul ?></a></li><?php endforeach; ?></ol></nav>
+    <nav class="hw-isi" aria-label="Isi pembacaan"><p><?= count($bab) === 6 ? 'Enam' : 'Lima' ?> bab tentang kalian</p><ol><?php foreach (array_keys($bab) as $i => $id): ?><li><a href="#<?= $id ?>"><?= $ikon($bab[$id][0]) ?><b><?= $i + 1 ?></b><?= $bab[$id][1] ?></a></li><?php endforeach; ?></ol></nav>
 
     <section class="bd-bab bd-benang" id="kesimpulan" aria-labelledby="kesimpulan-title">
         <div class="jd-simpulan">

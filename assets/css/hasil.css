@@ -34,8 +34,8 @@
 .hw > section > footer { margin-top: 22px; padding: 0; border: 0; text-align: center; }
 
 /* Warna gelap tiap bab */
-.hw > :is(#benang-merah, #watak, #perlambang, #bintang, #rezeki, #kalender-pribadi, #jodoh) { --huruf: #ece8da; --judul: #f2d590; --label: #e9cb86; background: var(--kawung) center top / 56px, radial-gradient(circle at 50% 0, rgba(242, 213, 144, .24), transparent 34rem), linear-gradient(165deg, var(--g1), var(--g2)); border-color: rgba(242, 213, 144, .42); border-top-color: #d9af56; }
-.hw > #benang-merah, .hw > #kalender-pribadi { --g1: #17513f; --g2: #072119; }
+.hw > :is(#benang-merah, #watak, #perlambang, #bintang, #rezeki, #kalender-pribadi, #jodoh, #kesimpulan, #merawat) { --huruf: #ece8da; --judul: #f2d590; --label: #e9cb86; background: var(--kawung) center top / 56px, radial-gradient(circle at 50% 0, rgba(242, 213, 144, .24), transparent 34rem), linear-gradient(165deg, var(--g1), var(--g2)); border-color: rgba(242, 213, 144, .42); border-top-color: #d9af56; }
+.hw > :is(#benang-merah, #kalender-pribadi, #kesimpulan, #merawat) { --g1: #17513f; --g2: #072119; }
 .hw > #watak, .hw > #jodoh { --g1: #6d2331; --g2: #270a11; --a1: #8a2f3c; --a2: #47131d; }
 .hw > #perlambang { --g1: #45305c; --g2: #180d25; --a1: #61437a; --a2: #2d1b3e; }
 .hw > #bintang { --g1: #1d315c; --g2: #070d1d; --a1: #2b4478; --a2: #101d3c; }
@@ -76,6 +76,8 @@
 @media (min-width: 861px) {
     .hw :is(#benang-merah, #tanggal-jawa, #watak, #perlambang, #pekerjaan) .bd-kartu:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
     .hw :is(#benang-merah, #tanggal-jawa, #watak, #perlambang, #pekerjaan) .bd-kartu:nth-of-type(even) .weton-name { order: 2; }
+    .hw .jd-jangkar:nth-of-type(even) .bd-kartu { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
+    .hw .jd-jangkar:nth-of-type(even) .weton-name { order: 2; }
 }
 
 /* Neptu dan arah */
@@ -109,6 +111,36 @@
 .hw .jodoh-group h4 { color: #f2d590; font: 700 28px/1.2 'Playfair Display', Georgia, serif; letter-spacing: -.02em; text-align: center; text-transform: none; }
 .hw .jodoh-user-neptu { padding: 30px 38px; border: 1px solid #dfbf77; border-radius: 22px; }
 .hw .jodoh-card { border-color: #dfbf77; border-radius: 22px; box-shadow: 0 18px 38px rgba(20, 5, 8, .3); }
+
+/* Cek jodoh: dua mempelai di atas panel pertemuan, lalu enam bab */
+.hw-pasangan { background: none; }
+.hw-pasangan .jd-judul p { margin: 0 0 10px; color: #f2d590; font-size: 17px; font-weight: 700; }
+.hw-pasangan .jd-judul h1 { color: #fffaf0; font-size: clamp(38px, 5.2vw, 72px); line-height: 1.06; }
+.hw-pasangan .jd-judul h1 em { display: block; color: #f2d590; }
+.hw .jd-temu { padding: 46px 40px 44px; background: var(--kawung) center top / 56px, radial-gradient(circle at 50% 50%, rgba(242, 213, 144, .34), transparent 17rem), linear-gradient(145deg, #7a2836, #2b0b12); border: 1px solid #dfbf77; border-top: 5px solid #d9af56; border-radius: 26px; box-shadow: 0 26px 60px rgba(0, 0, 0, .34); }
+.hw-jodoh .jd-temu { margin-top: 0; }
+.hw .jd-orang .bd-ikon { width: 60px; height: 60px; color: #f2d590; }
+.hw .jd-orang h3 { font-size: clamp(27px, 4vw, 48px); line-height: 1.1; }
+.hw .jd-orang small { color: #f0dfd8; }
+.hw .jd-jumlah { width: 172px; height: 172px; box-shadow: 0 0 46px rgba(242, 213, 144, .42); }
+.hw .jd-jumlah strong { font-size: 70px; }
+.hw-jodoh .hw-isi { margin-top: 28px; }
+.hw .jd-simpulan { padding: 0; background: none; border-radius: 0; }
+.hw .jd-simpulan h3 { font-size: clamp(34px, 4.6vw, 56px); letter-spacing: -.04em; }
+.hw .jd-papan { margin-top: 38px; }
+.hw .jd-papan a { padding: 20px 22px 21px; border: 1px solid #dfbf77; border-radius: 17px; box-shadow: 0 12px 26px rgba(0, 0, 0, .2); }
+.hw .jd-papan strong { font-size: 24px; }
+.hw .jd-paduan > div { background: var(--kawung) center / 56px, linear-gradient(145deg, #1b624e, #08291f); border: 1px solid #dfbf77; }
+.hw .jd-paduan > .jd-paduan-sama { background: var(--kawung) center / 56px, linear-gradient(150deg, #fdf0cc, #dfb65e); box-shadow: 0 0 46px rgba(242, 213, 144, .34); }
+.hw .jd-musim, .hw .jd-sepakat li { border-color: #dfbf77; border-radius: 22px; box-shadow: 0 18px 38px rgba(9, 25, 20, .22); }
+.hw .jd-sepakat .bd-ikon { color: #3a2a0c; background: radial-gradient(circle at 35% 28%, #fbe9bb, #dcb35a); border-radius: 50%; }
+.hw .jd-jam li { background: var(--kawung) center / 56px, linear-gradient(145deg, #1b624e, #08291f); border: 1px solid #dfbf77; text-align: center; }
+.hw .jd-obrolan li { border: 1px solid #dfbf77; }
+.hw .jd-obrolan li:nth-child(even) { background: linear-gradient(145deg, #7a2836, #2f0c14); }
+.hw-pratinjau .jd-beli { border-color: #dfbf77; box-shadow: 0 18px 38px rgba(9, 25, 20, .24); }
+
+.hw > .bd-benang { margin-top: 78px; }
+.hw .jd-musim li > p { white-space: nowrap; }
 
 /* Penutup */
 .hw > .bd-penutup { counter-increment: none; margin-top: 40px; padding: 48px 54px 52px; }
@@ -155,6 +187,10 @@
     .hw-arah { flex-direction: column; gap: 14px; padding: 28px 20px; text-align: center; }
     .hw .bd-simpul { padding: 26px 20px 28px; }
     .hw > .bd-penutup { padding: 34px 18px 36px; }
+    .hw > .bd-benang { margin-top: 64px; }
+    .hw .jd-temu { padding: 34px 18px 36px; }
+    .hw .jd-papan a { padding: 15px 15px 16px; }
+    .hw .jd-papan strong { font-size: 20px; }
     .weton-detail.hw-pratinjau { padding: 34px 14px 16px; border-radius: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .hw-isi a { transition: none; } }

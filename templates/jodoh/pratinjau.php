@@ -4,7 +4,7 @@ $kunci = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 $banyakHitungan = BacaanJodoh::banyakHitungan(...$pasangan);
 $lambang = array_map(static fn(array $o): string => BacaanDalamData::HARI[str_replace('Minggu', 'Ahad', $o['neptu']['hari'])][0], $orang);
 ?>
-<section class="weton-detail service-result-complete jd-hasil" id="hasil" tabindex="-1" aria-labelledby="hasil-judul">
+<section class="weton-detail service-result-complete jd-hasil hw hw-pratinjau" id="hasil" tabindex="-1" aria-labelledby="hasil-judul">
     <header class="detail-intro"><p class="eyebrow">Pertemuan weton kalian</p><h2 id="hasil-judul"><?= $e($lambang['pria']) ?> bertemu <?= $e(lcfirst($lambang['wanita'])) ?></h2></header>
     <?php $temu($orang); ?>
     <p class="bd-awal">Neptu kalian sudah terhitung, dan jumlahnya <?= $orang['pria']['neptu']['totalNeptu'] + $orang['wanita']['neptu']['totalNeptu'] ?>. Angka ini lalu dibagi dengan beberapa cara, dan tiap cara membaca sisi yang berbeda: rezeki, watak, keturunan, sampai kerukunan. Hasilnya bisa saling menguatkan, bisa juga berlainan.</p>

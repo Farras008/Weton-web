@@ -798,11 +798,6 @@ button:hover { transform: translateY(-1px); }
 
 /* Hasil lengkap: bab tambahan (awalan bd-). Kartunya memakai gaya .watak-kelahiran-card. */
 .service-result-complete [id] { scroll-margin-top: 24px; }
-.bd-isi { margin-top: 32px; padding: 24px 28px 26px; background: linear-gradient(145deg, #165343, #092d25); border-radius: 18px; }
-.bd-isi p { color: var(--gold-light); font-family: 'Playfair Display', Georgia, serif; font-size: 21px; }
-.bd-isi ol { display: flex; flex-wrap: wrap; gap: 9px; margin: 14px 0 0; padding: 0; list-style: none; }
-.bd-isi a { display: inline-block; padding: 8px 15px; color: #fffaf0; font-size: 15px; text-decoration: none; background: rgba(242,213,144,.1); border: 1px solid rgba(242,213,144,.34); border-radius: 20px; }
-.bd-isi a:hover, .bd-isi a:focus-visible { color: #173d31; background: var(--gold-light); }
 .bd-bab { margin-top: 56px; padding-top: 46px; border-top: 1px solid #dfcfaa; }
 .bd-benang { margin-top: 46px; padding-top: 0; border-top: 0; }
 .bd-bab > .eyebrow { color: #765a25; font-size: 13px; line-height: 1.5; }
@@ -1390,8 +1385,6 @@ button:hover { transform: translateY(-1px); }
 @media (max-width: 760px) {
     .bd-bab { margin-top: 40px; padding-top: 34px; }
     .bd-benang { padding-top: 0; }
-    .bd-isi { padding: 20px 18px 22px; }
-    .bd-isi a { padding: 8px 13px; }
     .bd-dua { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .bd-kartu .weton-name { padding: 26px 20px 24px; }
     .bd-ikon { width: 44px; height: 44px; margin-bottom: 12px; }
