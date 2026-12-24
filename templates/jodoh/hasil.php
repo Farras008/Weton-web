@@ -20,10 +20,18 @@ if ($r === null) unset($daftarIsi['rezeki']);
     <nav class="bd-isi" aria-label="Isi pembacaan"><p>Isi pembacaan kalian</p><ol><?php foreach ($daftarIsi as $id => $judul): ?><li><a href="#<?= $id ?>"><?= $judul ?></a></li><?php endforeach; ?></ol></nav>
 
     <section class="bd-bab bd-benang" id="kesimpulan" aria-labelledby="kesimpulan-title">
-        <h3 id="kesimpulan-title"><?= $e($s['judul']) ?></h3>
-        <p class="bd-awal"><?= $e($s['teks']) ?></p>
+        <div class="jd-simpulan">
+            <div class="jd-busur"><?php $warna = [2 => '#f2d590', 1 => '#a08a55', 0 => 'rgba(242,213,144,.2)']; $urutNilai = array_column($h, 'nilai'); rsort($urutNilai); ?>
+                <svg viewBox="0 0 200 112" fill="none" stroke-width="15" aria-hidden="true"><?php foreach ($urutNilai as $i => $nilai): [$a, $b] = [M_PI * (1 - ($i + .07) / $s['banyak']), M_PI * (1 - ($i + .93) / $s['banyak'])]; ?><path stroke="<?= $warna[$nilai] ?>" d="<?= sprintf('M%.1f %.1fA88 88 0 0 1 %.1f %.1f', 100 + 88 * cos($a), 102 - 88 * sin($a), 100 + 88 * cos($b), 102 - 88 * sin($b)) ?>"/><?php endforeach; ?></svg>
+                <p><strong><?= $n[2] ?></strong> dari <?= $s['banyak'] ?> hitungan menilai baik</p>
+            </div>
+            <div>
+                <h3 id="kesimpulan-title"><?= $e($s['judul']) ?></h3>
+                <p><?= $e($s['teks']) ?></p>
+                <p>Hitungan kitab sering berlainan karena tiap cara berasal dari kebiasaan yang berbeda. Orang tua dulu mempertimbangkan semuanya, lalu memutuskan bersama keluarga.</p>
+            </div>
+        </div>
         <ol class="jd-papan jd-papan-<?= count($h) ?>"><?php foreach ($h as $x): ?><li class="jd-<?= $tandaNilai[$x['nilai']] ?>"><a href="#no-<?= $x['no'] ?>"><small><?= $e($x['cara']) ?></small><strong><?= $e($x['nama']) ?></strong><span><?= BacaanJodoh::NAMA_NILAI[$x['nilai']] ?></span></a></li><?php endforeach; ?></ol>
-        <div class="bd-simpul"><p class="petikan-label"><?= $n[2] ?> dari <?= $s['banyak'] ?> hitungan menilai baik</p><p><?= $e($s['rinci']) ?> Hitungan kitab sering berlainan karena tiap cara berasal dari kebiasaan yang berbeda. Orang tua dulu mempertimbangkan semuanya, lalu memutuskan bersama keluarga.</p></div>
     </section>
 
     <section class="bd-bab" id="hitungan" aria-labelledby="hitungan-title">
@@ -51,18 +59,30 @@ if ($r === null) unset($daftarIsi['rezeki']);
         <h3 id="watak-title">Dua watak dalam satu rumah</h3>
         <?php foreach ($pihak as $peran => $sebutan) {
             $o = $baca[$peran]; $d = $o['dalam'];
-            $nama = static fn(string $j): string => ucfirst(BacaanDalam::gabung(array_map(static fn(array $x): string => lcfirst($x['isi'][0]), $d['benang'][$j]))) . '.';
             [$cara, $butuh] = BacaanJodohData::SAYANG_HARI[$o['hari']];
             // Hari atau pasaran yang sama cukup dijelaskan sekali.
             if ($peran === 'wanita' && $o['hari'] === $baca['pria']['hari']) [$cara, $butuh] = ['Hari lahirnya sama dengan pihak pria, jadi caranya menyayangi juga serupa. Kalian cepat saling mengerti, dan bisa sama-sama menunggu pihak lain mengalah lebih dulu.', 'Kebutuhannya pun mirip dengan pihak pria. Karena itu kalian perlu bergantian: hari ini satu yang ditopang, lain waktu giliran yang lain.'];
             $rumah = $peran === 'wanita' && $d['pasaran'] === $baca['pria']['dalam']['pasaran'] ? "Pasarannya juga {$d['pasaran']}. Kebiasaan yang disebut kitab untuk pihak pria berlaku pula di sini, sehingga sisi baik dan sisi sulitnya menjadi dua kali lebih terasa." : BacaanJodohData::SAYANG_PASARAN[$d['pasaran']];
             $isi = [['Cara menyayangi', $cara], ['Yang dibutuhkan', $butuh], ['Di dalam rumah', $rumah]];
-            if ($d['benang']['kuat'] !== []) $isi[] = ['Kekuatan yang paling sering disebut', $nama('kuat')];
-            if ($d['benang']['jaga'] !== []) $isi[] = ['Yang perlu dijaga', $nama('jaga')];
             $kartu($gambarHari[$o['neptu']['hari']], $sebutan, $o['neptu']['weton'], 'Peredaran ' . lcfirst($d['lambangHari'][0]) . ', pasaran ' . $d['pasaran'], $isi);
         } ?>
         <h4 class="bd-sela">Ketika kalian bertemu</h4>
-        <?php foreach ([...$wt['kuat'], ...$wt['tolong'], $wt['rawan']] as $p): ?><p class="bd-awal"><?= $e($p) ?></p><?php endforeach; ?>
+        <p class="bd-awal">Di bawah ini sifat baik yang paling sering disebut kitab untuk kalian. Yang di tengah dimiliki berdua, sedangkan yang di pinggir menjadi bekal masing-masing untuk saling melengkapi.</p>
+        <div class="jd-paduan">
+            <?php foreach (['pria' => ['Bekal pihak pria', 'Kekuatannya sudah masuk dalam milik kalian berdua.'], 'sama' => ['Milik kalian berdua', 'Belum ada yang sama persis. Kalian lebih banyak saling melengkapi.'], 'wanita' => ['Bekal pihak wanita', 'Kekuatannya sudah masuk dalam milik kalian berdua.']] as $k2 => [$judul, $kosong]): ?>
+            <div class="jd-paduan-<?= $k2 ?>"><?= $k2 === 'sama' ? $ikon('dua') : '' ?><h5><?= $judul ?></h5><?php if ($wt['kuat'][$k2] !== []): ?><ul><?php foreach ($wt['kuat'][$k2] as $x): ?><li><?= $e($x) ?></li><?php endforeach; ?></ul><?php else: ?><p><?= $kosong ?></p><?php endif; ?></div>
+            <?php endforeach; ?>
+        </div>
+        <div class="bd-dua">
+            <?php
+            $daftar('hati', 'Saat kalian saling menolong', '', $wt['tolong'] !== [] ? $wt['tolong'] : [['Ketika salah satu sedang berat', 'Tanyakan apa yang ia butuhkan: didengarkan, dibantu, atau ditemani saja.'], ['Ketika keduanya lelah', 'Tunda pembicaraan penting sampai besok. Makan dan tidur lebih dulu.']]);
+            $rawan = [];
+            foreach ($pihak as $peran => $sebutan) if (($sisa = array_diff($wt['rawan'][$peran], $wt['rawan']['sama'])) !== []) $rawan[] = [$sebutan, ucfirst(BacaanDalam::gabung(array_map('lcfirst', array_values($sisa)))) . '.'];
+            if ($wt['rawan']['sama'] !== []) array_unshift($rawan, ['Kalian berdua', ucfirst(BacaanDalam::gabung(array_map('lcfirst', $wt['rawan']['sama']))) . '. Karena bisa muncul bersamaan, buat aturannya ketika suasana sedang baik.']);
+            else $rawan[] = ['Kabar baiknya', 'Sisi rawan kalian berbeda. Ketika yang satu sedang lemah, yang lain biasanya masih bisa berpikir jernih.'];
+            $daftar('awas', 'Sisi yang perlu dijaga', '', $rawan, '', 'bd-jaga');
+            ?>
+        </div>
     </section>
 
     <?php if ($r !== null): $jenis = array_values(array_unique(array_column($r['baris'], 'jenis'))); ?>
@@ -95,8 +115,14 @@ if ($r === null) unset($daftarIsi['rezeki']);
         <p class="bd-awal">Salah satu dari kalian belum berusia <?= BacaanJodoh::USIA_NIKAH ?> tahun. Undang-undang di Indonesia menetapkan usia itu sebagai batas paling muda untuk menikah, jadi daftar tanggal akad belum kami tampilkan. Pakai waktu ini untuk saling mengenal, belajar, dan menabung.</p>
         <?php else: ?>
         <p class="bd-awal">Kami menelusuri setahun ke depan dan menyisihkan bulan, tanggal, serta hari yang dihindari kitab. Hari naas kalian berdua juga sudah dibuang. Yang tersisa hanya jatuh pada bulan Jumadilakhir, Rejeb, Ruwah, dan Besar. Kalau kalian sudah menikah, tanggal ini bisa dipakai untuk tasyakuran atau memperbarui janji.</p>
-        <div class="bd-dua"><?php foreach ($k['bulan'] as $bulan => $tanggal) $daftar('kalender', $bulan, '', array_map(static fn(array $t): array => [$t['tanggal'] . ', ' . $t['weton'], 'Akad pukul ' . $t['slamet'] . '. ' . $t['catatan'] . '.'], $tanggal)); ?></div>
-        <div class="bd-simpul"><p class="petikan-label">Memilih jam akad</p><p>Jam di atas adalah saat Slamet, pilihan utama dalam kitab. Ada juga saat Rejeki yang nilainya cukupan: <?= $e(BacaanDalam::gabung(array_map(static fn(string $p, array $j): string => "$p pukul $j[1]", array_keys(BacaanJodohData::JAM_AKAD), BacaanJodohData::JAM_AKAD))) ?>. Dulu priyayi memilih saat Slamet, sedangkan saudagar memilih saat Rejeki.</p></div>
+        <div class="bd-dua">
+            <?php foreach ($k['bulan'] as $bulan => $tanggal): ?>
+            <article class="bd-daftar jd-bulan"><header><?= $ikon('kalender') ?><h4><?= $e($bulan) ?></h4></header><ul><?php foreach ($tanggal as $t): ?><li><p><strong><?= $t['hari'] ?></strong><?= $e($t['bulanTahun']) ?></p><p><strong><?= $e($t['weton']) ?></strong>Akad <?= str_replace(' sampai ', '–', $t['slamet']) ?></p><span class="<?= $t['rahayu'] ? 'baik' : 'sedang' ?>"><?= $t['rahayu'] ? 'Terbaik' : 'Sedang' ?></span></li><?php endforeach; ?></ul></article>
+            <?php endforeach; ?>
+        </div>
+        <h4 class="bd-sela">Memilih jam akad</h4>
+        <p class="bd-awal">Jam di atas adalah saat Slamet, pilihan utama dalam kitab. Kalau jamnya sulit, ada saat Rejeki yang nilainya cukupan. Dulu priyayi memilih saat Slamet, sedangkan saudagar memilih saat Rejeki.</p>
+        <ul class="jd-jam"><?php foreach (BacaanJodohData::JAM_AKAD as $pasaran => $jam): ?><li><h5><?= $pasaran ?></h5><p>Slamet<strong><?= str_replace(' sampai ', '–', $jam[0]) ?></strong></p><p>Rejeki<strong><?= str_replace(' sampai ', '–', $jam[1]) ?></strong></p></li><?php endforeach; ?></ul>
         <?php endif; ?>
         <h4 class="bd-sela">Hari naas yang dihindari</h4>
         <p class="bd-awal">Hari naas jatuh pada hari ketiga dihitung dari weton masing-masing. Orang dulu tidak menggelar hajatan pada hari ini, sedangkan pekerjaan biasa tetap berjalan.</p>
@@ -106,12 +132,11 @@ if ($r === null) unset($daftarIsi['rezeki']);
     <section class="bd-bab" id="merawat" aria-labelledby="merawat-title">
         <h3 id="merawat-title">Merawat rumah kalian</h3>
         <p class="bd-awal">Hitungan hanya memberi tahu apa yang perlu diperhatikan. Bagian berikut kami susun dari sisi rawan kalian berdua, supaya bisa langsung dipakai.</p>
-        <div class="bd-dua">
-            <?php
-            $daftar('rumah', 'Kesepakatan rumah', '', $wt['sepakat']);
-            $daftar('bicara', 'Bahan obrolan berdua', '', BacaanJodohData::OBROLAN);
-            ?>
-        </div>
+        <?php $gambarSepakat = ['marah' => 'api', 'goyah' => 'angin', 'gengsi' => 'mahkota', 'loba' => 'koin', 'curiga' => 'mata', 'lupa' => 'jam', 'rintang' => 'gunung']; ?>
+        <ul class="jd-sepakat"><?php foreach ($wt['sepakat'] as [$judul, $isi, $k2]): ?><li><?= $ikon($gambarSepakat[$k2]) ?><div><h4><?= $e($judul) ?></h4><p><?= $e($isi) ?></p></div></li><?php endforeach; ?></ul>
+        <h4 class="bd-sela">Enam obrolan untuk berdua</h4>
+        <p class="bd-awal">Pilih satu setiap malam. Jawab bergantian, dan dengarkan sampai selesai sebelum menanggapi.</p>
+        <ol class="jd-obrolan"><?php foreach (BacaanJodohData::OBROLAN as [$judul, $isi]): ?><li><h5><?= $e($judul) ?></h5><p><?= $e($isi) ?></p></li><?php endforeach; ?></ol>
     </section>
 
     <section class="bd-bab bd-penutup" aria-labelledby="penutup-title">
@@ -119,6 +144,6 @@ if ($r === null) unset($daftarIsi['rezeki']);
         <p>Teks berlabel Petikan Primbon diambil dari kitab, sedangkan penjelasan dan sarannya kami tulis dengan bahasa sekarang. Beberapa hasil dalam kitab memakai kata yang keras tentang kematian. Untuk hasil seperti itu, kami hanya menyampaikan pesannya.</p>
         <p>Primbon adalah warisan budaya untuk bercermin. Hitungan ini tidak menentukan umur, anak, kesehatan, atau panjangnya pernikahan kalian, dan tidak cukup untuk memutuskan menikah atau berpisah. Rasa aman, kejujuran, dan persetujuan kalian berdua selalu lebih penting.</p>
         <p><?= isset($pasanganLunas) ? 'Halaman ini terbuka selama sesi browser kalian masih aktif. ' : '' ?>Simpan dengan tangkapan layar atau cetak ke PDF kalau ingin membacanya lagi nanti.</p>
-        <p class="bd-tautan"><a href="/cek-kecocokan-jodoh.php">Cek pasangan lain</a></p>
+        <p class="jd-lagi"><a href="/cek-kecocokan-jodoh.php">Cek pasangan lain</a></p>
     </section>
 </section>

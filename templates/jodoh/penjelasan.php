@@ -14,15 +14,18 @@ $tanya = [
         <h2 id="jelas-title">Cara menghitung jodoh dari weton</h2>
         <p>Setiap hari dan pasaran punya angka yang disebut neptu. Neptu kedua calon dijumlahkan, dibagi dengan angka tertentu, lalu sisanya dicari artinya dalam kitab. Angka pembaginya berbeda-beda, dan tiap pembagi membaca satu urusan.</p>
         <dl class="jd-tabel"><?php foreach (BacaanJodohData::TOPIK as $no => [$topik, $cara]): ?><div><dt><?= $topik ?></dt><dd><?= $cara ?>. <small>No. <?= $no ?></small></dd></div><?php endforeach; ?></dl>
+        <div class="jd-misal">
         <h3>Contoh sepasang calon</h3>
         <p>Pihak pria lahir Rabu Pon. Rabu bernilai 7 dan Pon bernilai 7, jadi neptunya 14. Pihak wanita lahir Kamis Pahing, dengan nilai 8 dan 9, jadi neptunya 17. Jumlah mereka 31.</p>
         <p>Untuk kecukupan dan ketenteraman, 31 dibagi lima dan bersisa 1. Sisa satu disebut Sri, tanda rumah yang berkecukupan. Untuk nasib hubungan ceritanya berbeda: 14 bersisa 5 dan 17 bersisa 8, dan kitab membaca pertemuan 5 dengan 8 sebagai banyak rintangan.</p>
         <p>Dari contoh ini terlihat bahwa satu hitungan saja belum cukup. Orang tua dulu membandingkan beberapa hasil sebelum memberi restu. Setelah restu turun, barulah keluarga membicarakan <a href="<?= ArticleData::temaPath('pengantin') ?>">adat pengantin</a> dari lamaran sampai panggih.</p>
+        </div>
     </div>
 
-    <div class="article-faq jd-tanya">
+    <div class="jd-tanya">
         <h2>Pertanyaan yang sering muncul</h2>
-        <?php foreach ($tanya as [$t, $jawab]): ?><details><summary><?= $e($t) ?></summary><p><?= $e($jawab) ?></p></details><?php endforeach; ?>
+        <div class="article-faq">
+        <?php foreach ($tanya as [$t, $jawab]): ?><details><summary><?= $e($t) ?></summary><p><?= $e($jawab) ?></p></details><?php endforeach; ?></div>
     </div>
 </section>
 <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(static fn(array $t): array => ['@type' => 'Question', 'name' => $t[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $t[1]]], $tanya)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>

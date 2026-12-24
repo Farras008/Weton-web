@@ -141,31 +141,29 @@ final class BacaanJodoh
         return ['judul' => $judul, 'teks' => $teks, 'rinci' => trim($rinci), 'banyak' => $banyak];
     }
 
+    /** Kekuatan bersama dan masing-masing, cara saling menolong, serta sisi rawan berdua. */
     private static function watak(array $p, array $w): array
     {
         $kunci = static fn(array $o, string $j): array => array_column($o['dalam']['benang'][$j], 'kunci');
-        $sebut = static fn(array $daftar, string $j): string => BacaanDalam::gabung(array_map(static fn(string $k): string => lcfirst(($j === 'kuat' ? BacaanDalamData::KEKUATAN : BacaanDalamData::JAGA)[$k][0]), $daftar));
+        $nama = static fn(array $daftar, string $j): array => array_map(static fn(string $k): string => ($j === 'kuat' ? BacaanDalamData::KEKUATAN : BacaanDalamData::JAGA)[$k][0], array_values($daftar));
         [$kp, $kw, $jp, $jw] = [$kunci($p, 'kuat'), $kunci($w, 'kuat'), $kunci($p, 'jaga'), $kunci($w, 'jaga')];
-        $samaKuat = array_values(array_intersect($kp, $kw));
-        $bedaP = array_values(array_diff($kp, $kw));
-        $bedaW = array_values(array_diff($kw, $kp));
         $samaJaga = array_values(array_intersect($jp, $jw));
-
-        $kuat = [];
-        if ($samaKuat !== []) $kuat[] = 'Kalian punya kekuatan yang sama: ' . $sebut($samaKuat, 'kuat') . '. Kesamaan ini membuat kalian cepat saling memahami tanpa banyak penjelasan.';
-        if ($bedaP !== [] && $bedaW !== []) $kuat[] = 'Kekuatan pihak pria ada pada ' . $sebut($bedaP, 'kuat') . '. Kekuatan pihak wanita ada pada ' . $sebut($bedaW, 'kuat') . '. Bagi tugas rumah menurut kekuatan ini, supaya masing-masing mengerjakan hal yang memang ia kuasai.';
 
         $tolong = [];
         foreach ([[$jp, $kw, 'pihak pria', 'pihak wanita'], [$jw, $kp, 'pihak wanita', 'pihak pria']] as [$jaga, $punya, $satu, $lain]) {
             foreach ($jaga as $j) {
                 [$obat, $kalimat] = BacaanJodohData::PENOLONG[$j];
-                if (in_array($obat, $punya, true)) $tolong[] = sprintf($kalimat, $satu, $lain);
+                if (!in_array($obat, $punya, true)) continue;
+                [$saat, $isi] = explode(', ', sprintf($kalimat, $satu, $lain), 2);
+                $tolong[] = [$saat, ucfirst($isi)];
             }
         }
-        $rawan = $samaJaga === []
-            ? 'Sisi yang perlu dijaga pada kalian berbeda. Pihak pria perlu menjaga ' . $sebut($jp, 'jaga') . ', sedangkan pihak wanita perlu menjaga ' . $sebut($jw, 'jaga') . '. Ketika yang satu sedang lemah, yang lain biasanya masih bisa berpikir jernih.'
-            : 'Kalian punya sisi rawan yang sama: ' . $sebut($samaJaga, 'jaga') . '. Karena bisa muncul bersamaan, aturannya perlu dibuat ketika suasana sedang baik.';
-        return ['kuat' => $kuat, 'tolong' => $tolong, 'rawan' => $rawan, 'sepakat' => array_map(static fn(string $k): array => BacaanJodohData::SEPAKAT[$k], array_slice(array_values(array_unique([...$samaJaga, ...$jp, ...$jw])), 0, 4))];
+        return [
+            'kuat' => ['pria' => $nama(array_diff($kp, $kw), 'kuat'), 'sama' => $nama(array_intersect($kp, $kw), 'kuat'), 'wanita' => $nama(array_diff($kw, $kp), 'kuat')],
+            'tolong' => $tolong,
+            'rawan' => ['pria' => $nama($jp, 'jaga'), 'wanita' => $nama($jw, 'jaga'), 'sama' => $nama($samaJaga, 'jaga')],
+            'sepakat' => array_map(static fn(string $k): array => BacaanJodohData::SEPAKAT[$k] + [2 => $k], array_slice(array_values(array_unique([...$samaJaga, ...$jp, ...$jw])), 0, 4)),
+        ];
     }
 
     /** Nilai Pal Srigati berdua untuk 24 tahun, dilihat pada akhir tiap tahun lalu dikelompokkan. */
@@ -200,7 +198,7 @@ final class BacaanJodoh
         $bulan = [];
         foreach ($semua as $t) {
             $pasaran = explode(' ', $t['weton'])[1];
-            $bulan[$t['bulan']][] = $t + ['slamet' => BacaanJodohData::JAM_AKAD[$pasaran][0], 'rejeki' => BacaanJodohData::JAM_AKAD[$pasaran][1], 'rahayu' => str_contains($t['catatan'], 'rahayu')];
+            $bulan[$t['bulan']][] = $t + ['hari' => explode(' ', $t['tanggal'])[0], 'bulanTahun' => explode(' ', $t['tanggal'], 2)[1], 'slamet' => BacaanJodohData::JAM_AKAD[$pasaran][0], 'rejeki' => BacaanJodohData::JAM_AKAD[$pasaran][1], 'rahayu' => str_contains($t['catatan'], 'rahayu')];
         }
         foreach ($bulan as $nama => $isi) {
             // Hari rahayu didahulukan, paling banyak enam tanggal per bulan, lalu diurutkan lagi menurut waktu.
