@@ -445,6 +445,8 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
 
             <?php require __DIR__ . '/templates/hasil/lintasan.php'; ?>
 
+            <?php require __DIR__ . '/templates/hasil/waktu.php'; ?>
+
             <?php if (in_array($selectedService, ['jodoh', 'complete'], true)): ?>
             <section class="jodoh-section" id="jodoh" aria-labelledby="jodoh-title">
                 <div class="jodoh-intro"><p class="eyebrow">Primbon Jawa No. 22 &amp; 23</p><h3 id="jodoh-title">Jodoh &amp; Pernikahan</h3><p>Melihat kemungkinan pasangan berdasarkan jumlah neptu kelahiran menurut perhitungan Primbon Jawa.</p></div>
@@ -485,7 +487,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
 
             <?php endif; ?>
 
-            <?php require __DIR__ . '/templates/hasil/waktu.php'; ?>
+            <?php require __DIR__ . '/templates/hasil/penutup.php'; ?>
         </section>
     <?php endif; ?>
     <?php if ($_SERVER['REQUEST_METHOD'] !== 'POST'): ?>

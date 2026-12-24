@@ -4,7 +4,7 @@ require __DIR__ . '/alat.php';
 $benang = $dalam['benang'];
 $namaKuat = array_map(static fn(array $k): string => lcfirst($k['isi'][0]), $benang['kuat']);
 $namaJaga = array_map(static fn(array $k): string => lcfirst($k['isi'][0]), $benang['jaga']);
-$daftarIsi = ['benang-merah' => 'Benang merah', 'neptu' => 'Neptu dan arah', 'tanggal-jawa' => 'Tanggal Jawa', 'watak' => 'Watak', 'wuku' => 'Wuku', 'perlambang' => 'Perlambang hidup', 'bintang' => 'Perbintangan', 'pekerjaan' => 'Pekerjaan', 'rezeki' => 'Rezeki', 'lintasan' => 'Lintasan umur', 'jodoh' => 'Jodoh', 'kalender-pribadi' => 'Kalender pribadi'];
+$daftarIsi = ['benang-merah' => 'Benang merah', 'neptu' => 'Neptu dan arah', 'tanggal-jawa' => 'Tanggal Jawa', 'watak' => 'Watak', 'wuku' => 'Wuku', 'perlambang' => 'Perlambang hidup', 'bintang' => 'Perbintangan', 'pekerjaan' => 'Pekerjaan', 'rezeki' => 'Rezeki', 'lintasan' => 'Lintasan umur', 'kalender-pribadi' => 'Kalender pribadi', 'jodoh' => 'Jodoh'];
 ?>
 <nav class="bd-isi" aria-label="Isi pembacaan"><p>Isi pembacaanmu</p><ol>
     <?php foreach ($daftarIsi as $id => $judul): ?><li><a href="#<?= $id ?>"><?= $e($judul) ?></a></li><?php endforeach; ?>

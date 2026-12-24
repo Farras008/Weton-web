@@ -42,9 +42,3 @@ $tanggalBaik = static fn(string $kunci): array => array_map(static fn(array $b):
     <ol class="bd-saat"><?php foreach ($w['saat'] as [$dari, $sampai, $nama]): [$nilai, $tanda, $arti] = BacaanDalamData::ARTI_SAAT[$nama]; ?><li class="bd-saat-<?= $nama === 'tangguh' ? 'netral' : $tanda ?>"><p><?= $dari ?>.00–<?= $sampai ?>.00</p><strong><?= ucfirst($nama) ?></strong><em><?= $e($nilai) ?></em><span><?= $e($arti) ?></span></li><?php endforeach; ?></ol>
     <div class="bd-simpul"><p class="petikan-label">Hitungan jam yang lain</p><p>Untuk memulai pekerjaan supaya cepat selesai, kitab menyebut jam <?= $w['mulai'] ?>. Ada juga hitungan jam baik dan jam sial: jam <?= $w['jam'][0] ?> dianggap baik, sedangkan jam <?= $w['jam'][1] ?> dihindari. Dua hitungan ini tidak menerangkan siang atau malam, dan hasilnya kadang berbeda dengan tabel di atas. Kalau ragu, pilih jam yang disebut baik oleh lebih dari satu hitungan.</p></div>
 </section>
-
-<section class="bd-bab bd-penutup" aria-labelledby="penutup-title">
-    <h3 id="penutup-title">Cara membaca hasil ini</h3>
-    <p>Teks bertanda kutip dengan label Petikan Primbon diambil dari kitab, sedangkan penjelasannya kami tulis ulang dengan bahasa sekarang. Beberapa kata di kitab memang keras. Orang tua dulu memakainya untuk mengingatkan, lalu menyertainya dengan doa dan sedekah.</p>
-    <p>Primbon adalah warisan budaya yang dipakai untuk bercermin. Hasilnya tidak menentukan masa depan, kesehatan, jodoh, atau rezekimu, dan tidak menggantikan nasihat dokter, ahli keuangan, atau orang yang mengenalmu. Ambil bagian yang membuatmu lebih baik, dan simpan sisanya sebagai cerita.</p>
-</section>
