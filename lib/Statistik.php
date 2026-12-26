@@ -189,14 +189,30 @@ final class Statistik
         return self::rangkumBayar($s->fetchAll(PDO::FETCH_ASSOC), $awal->getTimezone());
     }
 
-    /** Laporan uang harian sebagai teks pendek untuk dikirim lewat WhatsApp. */
-    public static function pesan(DateTimeImmutable $hari, string $jam, ?array $bayar, ?int $saldo): string
+    /**
+     * Laporan harian sebagai teks untuk dikirim lewat WhatsApp: uang, pengunjung, dan artikel.
+     * Baris pertama dipakai pengirimnya untuk memastikan laporan terbaca, jadi jangan diubah.
+     */
+    public static function pesan(DateTimeImmutable $hari, string $jam, ?array $bayar, ?int $saldo, ?array $hitung): string
     {
-        $rupiah = static fn(int $n): string => 'Rp' . number_format($n, 0, ',', '.');
+        $angka = static fn(int $n): string => number_format($n, 0, ',', '.');
         $nama = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][(int) $hari->format('w')];
         $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][(int) $hari->format('n') - 1];
-        $baris = ["Laporan weton.online, $nama " . $hari->format('j') . " $bulan " . $hari->format('Y'), "Dihitung sampai jam $jam WIB", '', 'Uang masuk: ' . ($bayar === null ? 'belum terbaca' : $rupiah($bayar['uang']) . " ({$bayar['lunas']} pembayaran)")];
-        if ($saldo !== null) $baris[] = 'Saldo total: ' . $rupiah($saldo);
+        $h = $hitung ?? self::kosong();
+        $baris = [
+            'Laporan weton.online', "$nama " . $hari->format('j') . " $bulan " . $hari->format('Y') . ", sampai jam $jam WIB",
+            '', '*Uang*', 'Uang masuk: ' . ($bayar === null ? 'belum terbaca' : 'Rp' . $angka($bayar['uang']) . ' (' . $angka($bayar['lunas']) . ' pembayaran)'),
+        ];
+        if ($saldo !== null) $baris[] = 'Saldo total: Rp' . $angka($saldo);
+        array_push($baris, '', '*Pengunjung*', 'Orang datang: ' . $angka($h['orang']), 'Halaman dibuka: ' . $angka($h['buka']), 'Mengisi tanggal lahir: ' . $angka($h['isi']),
+            'Menekan bayar: ' . $angka($h['bayar']), 'Selesai bayar: ' . ($bayar === null ? 'belum terbaca' : $angka($bayar['lunas'])), '', '*Artikel*');
+        arsort($h['artikel']);
+        if ($h['artikel'] === []) $baris[] = 'Belum ada artikel yang dibuka';
+        else {
+            $baris[] = 'Pembaca artikel: ' . $angka($h['halaman']['artikel'] ?? 0) . ' orang';
+            $n = 0;
+            foreach (array_slice($h['artikel'], 0, 5, true) as $slug => $orang) $baris[] = ++$n . '. ' . ucwords(str_replace('-', ' ', (string) $slug)) . ' (' . $angka($orang) . ' orang)';
+        }
         return implode("\n", $baris) . "\n";
     }
 

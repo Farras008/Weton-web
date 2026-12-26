@@ -28,7 +28,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 }
 $masuk = Statistik::kunciCocok($_COOKIE['statistik'] ?? null);
 
-// Laporan uang sebagai teks untuk pengirim WhatsApp: ?teks=kemarin (sehari penuh) atau ?teks=sekarang
+// Laporan harian sebagai teks untuk pengirim WhatsApp: ?teks=kemarin (sehari penuh) atau ?teks=sekarang
 // (hari ini sampai saat dibuka). Saldo awal dan waktunya
 // dikirim oleh pembacanya, lalu ditambah semua pembayaran sejak waktu itu.
 if (in_array($_GET['teks'] ?? '', ['kemarin', 'sekarang'], true)) {
@@ -48,7 +48,8 @@ if (in_array($_GET['teks'] ?? '', ['kemarin', 'sekarang'], true)) {
         http_response_code(503);
         error_log('Statistik gagal membaca pembayaran: ' . get_class($galat));
     }
-    exit(Statistik::pesan($hari, $sekarang ? $kini->format('H.i') : '24.00', $bayar, $saldo));
+    $hitung = Statistik::baca($kini, 2)[$hari->format('Y-m-d')];
+    exit(Statistik::pesan($hari, $sekarang ? $kini->format('H.i') : '24.00', $bayar, $saldo, $hitung));
 }
 
 if ($masuk) {

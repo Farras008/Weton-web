@@ -34,8 +34,10 @@ $periksa($dua['2026-12-24'] === null && $j['orang'] === 3 && $j['produk']['weton
 $b = Statistik::rangkumBayar([['merchant_order_id' => 'WETON-1', 'amount' => 2000, 'lunas' => strtotime('2026-12-25 18:30 UTC')], ['merchant_order_id' => 'JODOH-1', 'amount' => '2000', 'lunas' => strtotime('2026-12-25 05:00 UTC')]], $zona);
 $periksa($b === ['perHari' => ['2026-12-26' => 1, '2026-12-25' => 1], 'uang' => 4000, 'weton' => 1, 'jodoh' => 1, 'lunas' => 2], 'Ringkasan pembayaran salah.');
 
-$periksa(Statistik::pesan($kemarin, '24.00', $b, 20000) === "Laporan weton.online, Jumat 25 Des 2026\nDihitung sampai jam 24.00 WIB\n\nUang masuk: Rp4.000 (2 pembayaran)\nSaldo total: Rp20.000\n", 'Laporan harian salah.');
-$periksa(str_ends_with(Statistik::pesan($kemarin, '18.30', null, null), "Uang masuk: belum terbaca\n"), 'Laporan tanpa data pembayaran salah.');
+$harap = "Laporan weton.online\nJumat 25 Des 2026, sampai jam 24.00 WIB\n\n*Uang*\nUang masuk: Rp4.000 (2 pembayaran)\nSaldo total: Rp20.000\n\n*Pengunjung*\nOrang datang: 2\nHalaman dibuka: 4\nMengisi tanggal lahir: 1\nMenekan bayar: 1\nSelesai bayar: 2\n\n*Artikel*\nPembaca artikel: 1 orang\n1. Neptu 14 (1 orang)\n";
+$periksa(Statistik::pesan($kemarin, '24.00', $b, 20000, $dua['2026-12-25']) === $harap, 'Laporan harian salah: ' . Statistik::pesan($kemarin, '24.00', $b, 20000, $dua['2026-12-25']));
+$kosong = Statistik::pesan($kemarin, '18.30', null, null, null);
+$periksa(substr_count($kosong, 'belum terbaca') === 2 && str_ends_with($kosong, "Belum ada artikel yang dibuka\n"), 'Laporan tanpa data salah.');
 
 // Kunci salah ditolak, dan halaman statistik tidak menampilkan angka tanpa kunci.
 $periksa(!Statistik::kunciCocok('salah') && !Statistik::kunciCocok('') && !Statistik::kunciCocok(null) && !Statistik::kunciRingkasanCocok('') && !Statistik::kunciRingkasanCocok('salah'), 'Kunci salah diterima.');
