@@ -19,6 +19,8 @@ final class Statistik
     private const BATAS_LOG = 30_000_000;
     /** sha256 dari kunci acak 128 bit. Bisa diganti lewat STATISTIK_KUNCI_SHA256 di .env. */
     private const KUNCI = '99f9c92923f4129187558060429023c06cbcfddab4b6cc89d8053726e70c1f92';
+    /** sha256 kunci kedua yang hanya bisa membaca ringkasan kemarin, dipakai pengirim WhatsApp tiap pagi. */
+    private const KUNCI_RINGKASAN = '40a61b201c1cdc0506272fb68d8c9b6d865e96c21fa0c55c597a0a267d7e79d2';
 
     public static string $folder = __DIR__ . '/../data/statistik';
 
@@ -26,6 +28,11 @@ final class Statistik
     {
         $sah = function_exists('app_config') ? (string) app_config('STATISTIK_KUNCI_SHA256', self::KUNCI) : self::KUNCI;
         return is_string($kunci) && $kunci !== '' && hash_equals($sah, hash('sha256', $kunci));
+    }
+
+    public static function kunciRingkasanCocok(?string $kunci): bool
+    {
+        return is_string($kunci) && $kunci !== '' && hash_equals(self::KUNCI_RINGKASAN, hash('sha256', $kunci));
     }
 
     public static function robot(string $browser): bool
@@ -171,10 +178,26 @@ final class Statistik
      */
     public static function pembayaran(PDO $db, DateTimeImmutable $kini, int $banyakHari): array
     {
-        $awal = $kini->setTime(0, 0)->modify('-' . ($banyakHari - 1) . ' days')->getTimestamp();
-        $s = $db->prepare("SELECT merchant_order_id, amount, UNIX_TIMESTAMP(paid_at) AS lunas FROM payments WHERE status = 'PAID' AND paid_at >= FROM_UNIXTIME(?)");
-        $s->execute([$awal]);
-        return self::rangkumBayar($s->fetchAll(PDO::FETCH_ASSOC), $kini->getTimezone());
+        return self::pembayaranAntara($db, $kini->setTime(0, 0)->modify('-' . ($banyakHari - 1) . ' days'), $kini->setTime(0, 0)->modify('+1 day'));
+    }
+
+    /** Pembayaran sejak $awal sampai sebelum $akhir. */
+    public static function pembayaranAntara(PDO $db, DateTimeImmutable $awal, DateTimeImmutable $akhir): array
+    {
+        $s = $db->prepare("SELECT merchant_order_id, amount, UNIX_TIMESTAMP(paid_at) AS lunas FROM payments WHERE status = 'PAID' AND paid_at >= FROM_UNIXTIME(?) AND paid_at < FROM_UNIXTIME(?)");
+        $s->execute([$awal->getTimestamp(), $akhir->getTimestamp()]);
+        return self::rangkumBayar($s->fetchAll(PDO::FETCH_ASSOC), $awal->getTimezone());
+    }
+
+    /** Laporan uang harian sebagai teks pendek untuk dikirim lewat WhatsApp. */
+    public static function pesan(DateTimeImmutable $hari, ?array $bayar, ?int $saldo): string
+    {
+        $rupiah = static fn(int $n): string => 'Rp' . number_format($n, 0, ',', '.');
+        $nama = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][(int) $hari->format('w')];
+        $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][(int) $hari->format('n') - 1];
+        $baris = ["Laporan weton.online, $nama " . $hari->format('j') . " $bulan " . $hari->format('Y'), '', 'Uang masuk: ' . ($bayar === null ? 'belum terbaca' : $rupiah($bayar['uang']) . " ({$bayar['lunas']} pembayaran)")];
+        if ($saldo !== null) $baris[] = 'Saldo total: ' . $rupiah($saldo);
+        return implode("\n", $baris) . "\n";
     }
 
     public static function rangkumBayar(array $pesanan, DateTimeZone $zona): array

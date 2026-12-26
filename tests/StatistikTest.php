@@ -34,8 +34,11 @@ $periksa($dua['2026-12-24'] === null && $j['orang'] === 3 && $j['produk']['weton
 $b = Statistik::rangkumBayar([['merchant_order_id' => 'WETON-1', 'amount' => 2000, 'lunas' => strtotime('2026-12-25 18:30 UTC')], ['merchant_order_id' => 'JODOH-1', 'amount' => '2000', 'lunas' => strtotime('2026-12-25 05:00 UTC')]], $zona);
 $periksa($b === ['perHari' => ['2026-12-26' => 1, '2026-12-25' => 1], 'uang' => 4000, 'weton' => 1, 'jodoh' => 1, 'lunas' => 2], 'Ringkasan pembayaran salah.');
 
+$periksa(Statistik::pesan($kemarin, $b, 20000) === "Laporan weton.online, Jumat 25 Des 2026\n\nUang masuk: Rp4.000 (2 pembayaran)\nSaldo total: Rp20.000\n", 'Laporan harian salah.');
+$periksa(str_ends_with(Statistik::pesan($kemarin, null, null), "Uang masuk: belum terbaca\n"), 'Laporan tanpa data pembayaran salah.');
+
 // Kunci salah ditolak, dan halaman statistik tidak menampilkan angka tanpa kunci.
-$periksa(!Statistik::kunciCocok('salah') && !Statistik::kunciCocok('') && !Statistik::kunciCocok(null), 'Kunci salah diterima.');
+$periksa(!Statistik::kunciCocok('salah') && !Statistik::kunciCocok('') && !Statistik::kunciCocok(null) && !Statistik::kunciRingkasanCocok('') && !Statistik::kunciRingkasanCocok('salah'), 'Kunci salah diterima.');
 $html = (string) shell_exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/../statistik.php'));
 $periksa(str_contains($html, 'Kunci rahasia') && !str_contains($html, 'Dari datang sampai bayar'), 'Statistik terbuka tanpa kunci.');
 
