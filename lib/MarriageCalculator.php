@@ -27,15 +27,9 @@ final class MarriageCalculator
 
         $combinedNeptu = $userNeptu + $partnerNeptu;
         $result23 = Marriage23::calculate($combinedNeptu);
-        $result22 = null;
+        $result22 = Marriage22::calculate($combinedNeptu);
 
-        try {
-            $result22 = Marriage22::calculate($combinedNeptu);
-        } catch (LogicException) {
-            // No. 23 tetap dapat dihitung walau total ini tidak memiliki hasil di No. 22.
-        }
-
-        $kurangBaik22 = $result22 !== null && in_array($result22["nama"], ["Satriya Wirang", "Bumi Kapetak", "Lebu Katiup Angin"], true);
+        $kurangBaik22 = in_array($result22["nama"], ["Satriya Wirang", "Bumi Kapetak", "Lebu Katiup Angin"], true);
 
         $kelompok = $result23["status"] === "baik" && !$kurangBaik22 ? "utama" : ($result23["status"] === "baik" ? "alternatif" : "kurang-selaras");
 

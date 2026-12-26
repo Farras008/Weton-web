@@ -55,7 +55,6 @@ require __DIR__ . '/../tokoh.php';
             $kartu($gambar($x), $x['cara'], $x['nama'], $x['arti'], $isi, $kelasNilai[$x['nilai']], '<span class="bd-lencana">No. ' . $x['no'] . ', ' . lcfirst(BacaanJodoh::NAMA_NILAI[$x['nilai']]) . '</span>');
             echo '</div>';
         } ?>
-        <?php if (!in_array(22, $nomor, true)): ?><p class="jd-catatan">Gambaran rumah tangga (No. 22) tidak kami tampilkan. Jumlah neptu <?= $baca['jumlah'] ?> habis dibagi sepuluh, dan kitab tidak memberi hasil untuk keadaan itu.</p><?php endif; ?>
         <?php if (!in_array(24, $nomor, true)): ?><p class="jd-catatan">Kemantapan pasangan dan keberuntungan berdua (No. 24 dan 25) tidak kami tampilkan, karena salah satu dari kalian lahir sebelum 24 Maret 1936, ketika kalender Jawa memakai kurup yang berbeda.</p><?php endif; ?>
     </section>
 

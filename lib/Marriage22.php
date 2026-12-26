@@ -12,19 +12,15 @@ final class Marriage22
         7 => ["nama" => "Lebu Katiup Angin", "arti" => "Debu yang tertiup angin", "sumber" => "Tidak terkabul keinginannya, sering berpindah rumah, sengsara, penolaknya menyebar tanah.", "makna" => "Lebu Katiup Angin menggambarkan debu yang mudah terbawa arah angin, sebagai lambang keadaan yang tidak selalu menetap. Dalam tradisi Primbon, hasil ini dikaitkan dengan keinginan yang kerap tertunda dan kesulitan rumah tangga; ia dapat menjadi bahan refleksi untuk membangun pijakan, kesepakatan, dan ketahanan bersama.", "contoh" => "Contoh masa kini: pasangan berkali-kali pindah kontrakan atau berganti pekerjaan sehingga rencana menikah, menabung, dan merawat keluarga selalu tertunda. Bukan berarti mereka ditakdirkan gagal; persoalannya adalah belum ada pijakan dan prioritas yang disepakati.", "langkah" => "Tentukan target enam bulan yang paling penting, bangun dana darurat bertahap, dan jangan mengambil keputusan besar saat informasi atau emosi belum stabil."],
     ];
 
+    /**
+     * Kitab: dibagi 10, tetapi sisanya tidak boleh melebihi 7. Kalau melebihi, pakai pembagi 7.
+     * Pembagian yang habis dihitung sebesar pembaginya (contoh kitab: 28 dibagi 7 jatuh pada 7),
+     * jadi jumlah 20 dan 30 dihitung bersisa 10 dan ikut memakai pembagi 7.
+     */
     public static function calculate(int $total): array
     {
-        $remainder10 = $total % 10;
-        $hasil = $remainder10 <= 7 && $remainder10 !== 0 ? $remainder10 : null;
-
-        if ($remainder10 > 7) {
-            $hasil = $total % 7;
-            $hasil = $hasil === 0 ? 7 : $hasil;
-        }
-
-        if ($hasil === null || !isset(self::DATA[$hasil])) {
-            throw new LogicException("No. 22 tidak memiliki hasil untuk total neptu " . $total . ".");
-        }
+        $hasil = ($total - 1) % 10 + 1;
+        if ($hasil > 7) $hasil = ($total - 1) % 7 + 1;
 
         return ["indeks" => $hasil, "total" => $total, ...self::DATA[$hasil]];
     }

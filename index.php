@@ -162,11 +162,11 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                     <dl class="bintang-facts">
                         <div><dt>Bala bantuan</dt><dd>Bintang <?= htmlspecialchars($perbintangan["balaBantuan"]) ?></dd></div>
                         <div><dt>Musuh</dt><dd>Bintang <?= htmlspecialchars($perbintangan["musuh"]) ?></dd></div>
-                        <div><dt>Kesaktian</dt><dd><?= htmlspecialchars($perbintangan["kesaktian"]) ?></dd></div>
+                        <?php if ($perbintangan["kesaktian"] !== null): ?><div><dt>Kesaktian</dt><dd><?= htmlspecialchars($perbintangan["kesaktian"]) ?></dd></div><?php endif; ?>
                         <div><dt>Syarat</dt><dd><?= htmlspecialchars($perbintangan["syarat"]) ?></dd></div>
                         <div><dt>Kejayaan</dt><dd><?= htmlspecialchars(str_replace(" — ", ", ", $perbintangan["kejayaan"])) ?></dd></div>
                         <div><dt>Kemalangan</dt><dd><?= htmlspecialchars(str_replace(" — ", ", ", $perbintangan["kemalangan"])) ?><small>Menurut keterangan sumber Primbon Jawa.</small></dd></div>
-                        <div><dt>Penyakit</dt><dd><?= htmlspecialchars($perbintangan["penyakit"]) ?><small>Menurut keterangan sumber Primbon Jawa; bukan penilaian medis.</small></dd></div>
+                        <?php if ($perbintangan["penyakit"] !== null): ?><div><dt>Penyakit</dt><dd><?= htmlspecialchars($perbintangan["penyakit"]) ?><small>Menurut keterangan sumber Primbon Jawa; bukan penilaian medis.</small></dd></div><?php endif; ?>
                     </dl>
                 </div>
                 <footer class="perbintangan-source"><p>Sumber: Primbon Jawa, No. 117 Perbintangan.</p></footer>
@@ -192,18 +192,14 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
                 <?php foreach ($jodohGroups as $groupKey => $groupLabel): ?>
                     <div class="jodoh-group jodoh-<?= $groupKey ?>"><h4><?= $groupLabel ?></h4><div class="jodoh-grid">
                         <?php foreach ($jodohRekomendasi[$groupKey] as $jodoh): ?>
-                            <article class="jodoh-card<?= $jodoh["result22"] === null ? " jodoh-card--partial" : "" ?>">
+                            <article class="jodoh-card">
                                 <div class="jodoh-kepala"><p class="jodoh-neptu-label">Neptu pasangan</p><strong class="jodoh-neptu"><?= $jodoh["partnerNeptu"] ?></strong>
                                 <p class="jodoh-weton"><?= htmlspecialchars(implode(" · ", $jodoh["wetonPasangan"])) ?></p></div>
                                 <div class="jodoh-result"><small>Total: <?= $neptu["totalNeptu"] ?> + <?= $jodoh["partnerNeptu"] ?> = <?= $jodoh["combinedNeptu"] ?></small>
-                                    <?php if ($jodoh["result22"] !== null): ?>
                                         <strong><?= htmlspecialchars($jodoh["result22"]["nama"]) ?></strong><p class="jodoh-arti">Arti: <?= htmlspecialchars($jodoh["result22"]["arti"]) ?></p>
-                                    <?php endif; ?>
                                     <span class="jodoh-status <?= $jodoh["result23"]["status"] === "baik" ? "baik" : "kurang-baik" ?>"><?= htmlspecialchars($jodoh["result23"]["nama"]) ?> · <?= htmlspecialchars($jodoh["result23"]["status"]) ?></span>
                                 </div>
-                                <?php if ($jodoh["result22"] !== null): ?>
                                     <div class="jodoh-reading"><p class="jodoh-reading-title">Gambaran hubungan</p><p><?= htmlspecialchars($jodoh["result22"]["makna"]) ?></p></div>
-                                <?php endif; ?>
                                 <div class="jodoh-reading"><p class="jodoh-reading-title">Arah rumah tangga</p><p><?= htmlspecialchars($jodoh["result23"]["makna"]) ?></p></div>
                             </article>
                         <?php endforeach; ?>
@@ -212,7 +208,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <details class="jodoh-all"><summary>Lihat semua kemungkinan</summary><div class="jodoh-all-content">
                     <?php foreach (["utama", "alternatif", "kurang-selaras"] as $groupKey): foreach ($jodohRekomendasi[$groupKey] as $jodoh): ?>
-                        <p><strong>Neptu <?= $jodoh["partnerNeptu"] ?></strong>, <?= htmlspecialchars(implode(", ", $jodoh["wetonPasangan"])) ?>; <?php if ($jodoh["result22"] !== null): ?><?= htmlspecialchars($jodoh["result22"]["nama"]) ?> dan <?php endif; ?><?= htmlspecialchars($jodoh["result23"]["nama"]) ?>.</p>
+                        <p><strong>Neptu <?= $jodoh["partnerNeptu"] ?></strong>, <?= htmlspecialchars(implode(", ", $jodoh["wetonPasangan"])) ?>; <?= htmlspecialchars($jodoh["result22"]["nama"]) ?> dan <?= htmlspecialchars($jodoh["result23"]["nama"]) ?>.</p>
                     <?php endforeach; endforeach; ?>
                 </div></details>
                 <footer class="jodoh-source"><p>Sumber: Primbon Jawa, No. 22 dan No. 23 Perhitungan untuk suami istri (Pernikahan).</p></footer>

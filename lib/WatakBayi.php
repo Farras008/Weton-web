@@ -42,8 +42,8 @@ final class WatakBayi
             'makna' => "Menurut keterangan Primbon Jawa, neptu 15 menggambarkan pribadi yang tegas, berwibawa, dan mampu memimpin orang lain, disertai jaringan sosial yang luas. Sumber juga mencatat kecenderungan konflik seputar etika atau urusan rumah tangga yang perlu dikelola dengan bijak. Dalam bahasa modern, watak ini dapat dimaknai sebagai sosok pemimpin yang efektif namun paling baik berkembang dengan latihan empati dan kebijakan dalam hubungan personal.",
         ],
         16 => [
-            'sumber' => "Sedap akan sikramama, kaya, banyak bicara, selalu berkreasi, akan tetapi jika masalah makan tiada terhalangi keinginannya.",
-            'makna' => "Menurut keterangan Primbon Jawa, neptu 16 menggambarkan pribadi yang bersemangat, kreatif, dan menikmati kelimpahan, dengan sifat suka berkomunikasi. Istilah 'sikramama' dipertahankan sebagaimana sumber, menunjukkan nuansa tradisional yang khas. Dalam makna modern, watak ini dapat dipahami sebagai individu yang produktif dan ekspresif, namun perlu menjaga keseimbangan antara keinginan dan kebutuhan dasar agar jalannya tetap berkelanjutan.",
+            'sumber' => "Sedap akan silakrama, kaya, banyak bicara, selalu berkreasi, akan tetapi jika masalah makan tiada terhalangi keinginannya.",
+            'makna' => "Menurut keterangan Primbon Jawa, neptu 16 menggambarkan pribadi yang sopan, banyak bicara, dan selalu punya gagasan baru. Silakrama berarti tata krama, jadi sikapnya enak dipandang dan orang betah berada di dekatnya. Kitab juga menyebutnya kaya. Satu hal yang sulit ia tahan adalah urusan makan. Dalam kehidupan sekarang, pesannya sederhana: nikmati hasil kerjamu, dan tahu kapan sudah cukup.",
         ],
         17 => [
             'sumber' => "Diam, lekas putus asa, jika bekerja sering mencelakakan, sering difitnah orang dan tidak senang jika ada orang yang menyamainya.",

@@ -67,6 +67,7 @@
 .hw :is(.watak-kelahiran-makna, .bintang-makna) { margin-top: 8px; color: #33493f; font-size: 16px; line-height: 1.8; }
 .hw .bintang-facts { background: linear-gradient(160deg, #f8ebcb, #f1dfb4); border-top: 1px solid #dfbf77; }
 .hw .bintang-facts > div { min-height: 0; padding: 20px 24px 21px; border-color: #e2c98f; }
+@media (min-width: 761px) { .hw .bintang-facts > div:last-child:nth-child(3n + 2) { grid-column: span 2; border-right: 0; } }
 .hw .bintang-facts dt { color: #7d5d20; font-size: 15px; letter-spacing: 0; text-transform: none; }
 .hw .bintang-facts dd { margin-top: 4px; font-size: 20px; }
 .hw .bintang-facts dd small { font-size: 14px; }
@@ -179,6 +180,7 @@
     .hw :is(.watak-kelahiran-body, .bintang-content) blockquote { padding: 17px 16px 18px 42px; font-size: 18px; }
     .hw :is(.watak-kelahiran-body, .bintang-content) blockquote::before { left: 11px; font-size: 44px; }
     .hw .bintang-facts > div { padding: 16px 16px 17px; }
+    .hw .bintang-facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .hw .bintang-facts dd { font-size: 18px; }
     .hw-jumlah { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; padding: 22px 16px 28px; }
     .hw-jumlah > span:nth-of-type(2) { grid-column: 1 / -1; line-height: 1; }

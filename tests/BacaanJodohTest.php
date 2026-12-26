@@ -26,7 +26,7 @@ $periksa($jumlah === 78 && BacaanJodohData::TIGA_WALI[$jumlah % 3][0] === 'Penga
 $x = $no(BacaanJodoh::baca([$cari('Rabu Pon'), 'siang'], [$cari('Kamis Pahing'), 'siang'], $kini));
 $periksa($x[23]['nama'] === 'Sri' && $x[15]['nama'] === 'Banyak rintangan', 'Contoh di halaman jodoh tidak cocok dengan hitungan.');
 
-// Semua pasangan weton terbaca; jumlah 20 dan 30 tidak punya No. 22; urutan pria dan wanita tidak mengubah hasil.
+// Semua pasangan weton terbaca; setiap pasangan punya tujuh hitungan; urutan pria dan wanita tidak mengubah hasil.
 $semua = [];
 for ($i = 0; $i < 35; $i++) { $d = $tgl('1990-01-01')->modify("+$i days"); $semua[BacaanJodoh::ringkas($d, 'siang')['weton']] = $d; }
 $hitungan = new ReflectionMethod(BacaanJodoh::class, 'hitungan');
@@ -34,7 +34,7 @@ $isi = array_map(static fn(DateTimeImmutable $d): array => ['neptu' => $n = Baca
 foreach ($isi as $a) foreach ($isi as $b) {
     $h1 = $hitungan->invoke(null, $a, $b); $h2 = $hitungan->invoke(null, $b, $a);
     $total = $a['neptu']['totalNeptu'] + $b['neptu']['totalNeptu'];
-    $periksa(count($h1) === ($total % 10 === 0 ? 6 : 7), "Jumlah hitungan salah untuk total $total.");
+    $periksa(count($h1) === 7, "Jumlah hitungan salah untuk total $total.");
     $periksa(array_column($h1, 'nilai') === array_column($h2, 'nilai'), "Hasil berubah ketika urutan ditukar: total $total.");
     foreach ($h1 as $h) $periksa(!preg_match('/meninggal|mati(?!an)|Celaka tanpa/i', (string) $h['petikan']), 'Petikan tentang kematian tidak boleh tampil.');
 }

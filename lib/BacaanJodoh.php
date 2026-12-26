@@ -37,8 +37,7 @@ final class BacaanJodoh
     public static function banyakHitungan(array $pria, array $wanita): int
     {
         $lama = min(array_map(static fn(array $o): string => ($o[1] === 'malam' ? $o[0]->modify('+1 day') : $o[0])->format('Y-m-d'), [$pria, $wanita])) < '1936-03-24';
-        $jumlah = self::ringkas(...$pria)['totalNeptu'] + self::ringkas(...$wanita)['totalNeptu'];
-        return 7 - ($jumlah % 10 === 0 ? 1 : 0) - ($lama ? 2 : 0);
+        return $lama ? 5 : 7;
     }
 
     /**
@@ -90,11 +89,9 @@ final class BacaanJodoh
         [$petikan, $nilai, $makna] = BacaanJodohData::HARI[implode('-', $urut)];
         $hasil[] = ['no' => 17, 'cara' => BacaanJodohData::TOPIK[17][0], 'nama' => $p['neptu']['hari'] . ' dan ' . $w['neptu']['hari'], 'arti' => $p['dalam']['lambangHari'][0] . ' bertemu ' . lcfirst($w['dalam']['lambangHari'][0]), 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => null, 'hitung' => "Hari lahir kalian, {$p['neptu']['hari']} dan {$w['neptu']['hari']}, langsung dicari dalam tabel tanpa dibagi."];
 
-        try { $tujuh = Marriage22::calculate($jumlah); } catch (LogicException) { $tujuh = null; }
-        if ($tujuh !== null) {
-            [$arti, $nilai, $petikan, $makna, $saran, $penolak] = BacaanJodohData::TUJUH[$tujuh['nama']];
-            $hasil[] = ['no' => 22, 'cara' => BacaanJodohData::TOPIK[22][0], 'nama' => $tujuh['nama'], 'arti' => $arti, 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => $saran, 'contoh' => BacaanJodohData::SEHARI_HARI[$tujuh['nama']], 'penolak' => $penolak, 'hitung' => $jumlah % 10 > 7 ? self::caraBagi($jumlah, 10) . ' Kitab hanya mengenal tujuh hasil, jadi pembaginya diganti 7 dan ' . ($jumlah % 7 === 0 ? 'hasilnya habis dibagi, yang berarti urutan ketujuh.' : 'sisanya menjadi ' . $jumlah % 7 . '.') : self::caraBagi($jumlah, 10)];
-        }
+        $tujuh = Marriage22::calculate($jumlah);
+        [$arti, $nilai, $petikan, $makna, $saran, $penolak] = BacaanJodohData::TUJUH[$tujuh['nama']];
+        $hasil[] = ['no' => 22, 'cara' => BacaanJodohData::TOPIK[22][0], 'nama' => $tujuh['nama'], 'arti' => $arti, 'nilai' => $nilai, 'petikan' => $petikan, 'makna' => $makna, 'saran' => $saran, 'contoh' => BacaanJodohData::SEHARI_HARI[$tujuh['nama']], 'penolak' => $penolak, 'hitung' => in_array($jumlah % 10, [0, 8, 9], true) ? self::caraBagi($jumlah, 10) . ' Kitab hanya mengenal tujuh hasil, jadi pembaginya diganti 7 dan ' . ($jumlah % 7 === 0 ? 'hasilnya habis dibagi, yang berarti urutan ketujuh.' : 'sisanya menjadi ' . $jumlah % 7 . '.') : self::caraBagi($jumlah, 10)];
 
         $lima = Marriage23::calculate($jumlah)['nama'];
         [$arti, $nilai, $makna, $saran] = BacaanJodohData::LIMA[$lima];

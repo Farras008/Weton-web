@@ -71,7 +71,10 @@ $jodohDana = MarriageCalculator::getMarriageResult(9, 8);
 expect($jodohDana["combinedNeptu"] === 17 && $jodohDana["result23"]["nama"] === "Dana" && $jodohDana["result23"]["status"] === "baik", "Ahad Wage dan Selasa Legi harus menghasilkan Dana yang baik");
 
 $jodohLungguh = MarriageCalculator::getMarriageResult(13, 17);
-expect($jodohLungguh["result22"] === null && $jodohLungguh["result23"]["nama"] === "Lungguh", "Hasil No. 23 harus tetap tampil ketika total neptu tidak memiliki hasil No. 22");
+expect($jodohLungguh["result22"]["nama"] === "Tunggak Semi" && $jodohLungguh["result23"]["nama"] === "Lungguh", "Total 30 harus dibagi 7 dan jatuh pada Tunggak Semi");
+expect(Marriage22::calculate(20)["nama"] === "Bumi Kapetak" && Marriage22::calculate(19)["nama"] === "Satriya Wirang", "Total 20 dan 19 harus memakai pembagi 7");
+expect(WatakBayi::WATAK_BAYI[16]["sumber"] === "Sedap akan silakrama, kaya, banyak bicara, selalu berkreasi, akan tetapi jika masalah makan tiada terhalangi keinginannya.", "Petikan neptu 16 harus sama dengan kitab");
+expect(array_map(static fn(int $n): string => PerbintanganData::untukNeptu($n)["penyakit"], [7, 8, 9]) === ["Kepala.", "Tenggorokan, pening, dan lesu.", "Pusing."], "Penyakit neptu 7, 8, dan 9 harus sama dengan kitab No. 117");
 expect(Marriage22::calculate(28)["nama"] === "Lebu Katiup Angin", "Total 28 harus menghasilkan Lebu Katiup Angin pada No. 22");
 expect(count(MarriageCalculator::getPartnerRecommendations(13)["utama"]) + count(MarriageCalculator::getPartnerRecommendations(13)["alternatif"]) + count(MarriageCalculator::getPartnerRecommendations(13)["kurang-selaras"]) === 12, "Rekomendasi harus memuat neptu pasangan 7–18");
 

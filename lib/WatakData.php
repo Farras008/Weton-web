@@ -29,7 +29,7 @@ final class WatakData
         ],
         "Kamis" => [
             "nama" => "Kamis",
-            "sumber" => "Ahli surasa, mada, ngalem, lumuh keunggulan = sangat ahli mengartikan sesuatu, mencela, memuji, tidak senang ada yang mengatasi/lebih unggul.",
+            "sumber" => "Ahli surasa, mada, ngalem, lumuh keungkulan = sangat ahli mengartikan sesuatu, mencela, memuji, tidak senang ada yang mengatasi/lebih unggul.",
             "makna" => "Menurut keterangan Primbon Jawa, kelahiran Kamis menggambarkan pribadi yang memiliki kemampuan memahami dan mengartikan sesuatu dengan baik. Ia juga digambarkan memiliki kemampuan memberikan penilaian, baik dalam bentuk pujian maupun celaan, tetapi dapat merasa kurang nyaman ketika ada orang lain yang dianggap lebih unggul. Kemampuan memahami sesuatu dapat menjadi kekuatan besar apabila disertai kerendahan hati dan keterbukaan terhadap kelebihan orang lain.",
         ],
         "Jumat" => [

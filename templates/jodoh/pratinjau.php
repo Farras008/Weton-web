@@ -12,7 +12,7 @@ $lambang = array_map(static fn(array $o): string => BacaanDalamData::HARI[str_re
         <div>
             <h3>Isi hasil lengkap kalian</h3>
             <ul>
-                <?php foreach (['Hasil ' . [4 => 'empat', 'lima', 'enam', 'tujuh'][$banyakHitungan] . ' hitungan kitab dan artinya', 'Kesimpulan: berapa yang baik dan berapa yang perlu dijaga', 'Dua watak dalam satu rumah', 'Musim rezeki berdua sampai ' . ((int) ArtikelHitung::hariIni()->format('Y') + 23), 'Tanggal akad setahun ke depan, lengkap dengan jamnya', 'Penolak menurut kitab, kesepakatan rumah, dan bahan obrolan'] as $isi): ?><li><?= $kunci ?><span><?= $e($isi) ?></span></li><?php endforeach; ?>
+                <?php foreach (['Hasil ' . [5 => 'lima', 7 => 'tujuh'][$banyakHitungan] . ' hitungan kitab dan artinya', 'Kesimpulan: berapa yang baik dan berapa yang perlu dijaga', 'Dua watak dalam satu rumah', 'Musim rezeki berdua sampai ' . ((int) ArtikelHitung::hariIni()->format('Y') + 23), 'Tanggal akad setahun ke depan, lengkap dengan jamnya', 'Penolak menurut kitab, kesepakatan rumah, dan bahan obrolan'] as $isi): ?><li><?= $kunci ?><span><?= $e($isi) ?></span></li><?php endforeach; ?>
             </ul>
         </div>
         <form data-kasera-payment-form data-produk="jodoh" method="post">

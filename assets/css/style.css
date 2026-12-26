@@ -129,7 +129,6 @@ button:hover { box-shadow: 0 13px 22px rgba(13,52,43,.3); filter: brightness(1.0
 .jodoh-group-count { color: #56685e; font-size: 12px; }
 .jodoh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
 .jodoh-card { display: grid; gap: 12px; padding: 20px; background: #fffdf7; border: 1px solid #e3d4af; border-radius: 16px; min-height: 260px; }
-.jodoh-card--partial { align-content: start; }
 .jodoh-utama .jodoh-card { border-top: 3px solid #1d5a4b; }
 .jodoh-alternatif .jodoh-card { border-top: 3px solid #c99a3e; }
 .jodoh-kurang-selaras .jodoh-card { border-top: 3px solid #a98267; }
