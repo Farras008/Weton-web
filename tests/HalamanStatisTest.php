@@ -33,7 +33,7 @@ $rupiah = static fn(int $n): string => 'Rp' . number_format($n, 0, ',', '.');
 foreach (['Betaljemur Adammakna', 'Tjakraningrat', $rupiah(PaymentService::AMOUNT), 'cek jodoh lengkap', 'Yang kami tambahkan sendiri'] as $cari) {
     if (!str_contains($teks['tentang'], $cari)) $gagal("Tentang tidak memuat: $cari");
 }
-foreach (['24 Desember 2026', 'Kasera Pay', 'tidak kami simpan di basis data', 'tidak menjual', 'nomor pesanan', 'Google AdSense', 'cookie sesi'] as $cari) {
+foreach (['26 Desember 2026', 'Kasera Pay', 'tidak kami simpan di basis data', 'tidak menjual', 'nomor pesanan', 'Google AdSense', 'cookie sesi'] as $cari) {
     if (!str_contains($teks['kebijakan-privasi'], $cari)) $gagal("Kebijakan Privasi tidak memuat: $cari");
 }
 foreach (['admin@weton.online', 'Saya Sudah Bayar', 'OTP', 'hari kerja'] as $cari) {

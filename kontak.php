@@ -16,6 +16,7 @@ require __DIR__ . '/templates/hasil/alat.php';
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
     <link rel="stylesheet" href="/assets/css/halaman.css?v=<?= filemtime(__DIR__ . '/assets/css/halaman.css') ?>">
     <script defer src="/assets/js/script.js"></script>
+    <?php $bagikan = ['judul' => 'Kontak Weton Online', 'isi' => 'Hubungi Weton Online lewat email untuk pertanyaan tentang pembayaran, hasil lengkap, data pesanan, atau isi situs.', 'alamat' => 'https://weton.online/kontak.php', 'gambar' => 'weton']; require __DIR__ . '/templates/kepala.php'; ?>
 </head>
 <body><main class="site-shell"><header class="site-header"><a class="brand" href="/"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/">Home</a><a href="/cek-weton.php">Cek Weton</a><a href="/cek-kecocokan-jodoh.php">Cek Jodoh</a><a href="/kalender/">Kalender</a><a href="/artikel/">Artikel</a><a href="/tentang.php">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php" aria-current="page">Kontak</a></nav></header>
 <?php

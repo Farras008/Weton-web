@@ -65,6 +65,7 @@ $temu = static function (array $orang) use ($e, $ikon, $gambarHari, $tglTeks): v
     <?php if ($pasangan !== null): ?><link rel="stylesheet" href="/assets/css/hasil.css?v=<?= filemtime(__DIR__ . '/assets/css/hasil.css') ?>"><?php endif; ?>
     <?php if ($pasangan !== null && $baca === null): ?><script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script><?php endif; ?>
     <script defer src="/assets/js/script.js"></script>
+    <?php $bagikan = !isset($pasanganLunas) ? ['judul' => 'Cek Jodoh Menurut Weton: 7 Hitungan Primbon Jawa', 'isi' => 'Cek kecocokan jodoh dari weton pria dan wanita dengan tujuh hitungan Primbon Jawa, watak berdua, musim rezeki, serta tanggal dan jam akad yang baik.', 'alamat' => 'https://weton.online/cek-kecocokan-jodoh.php', 'gambar' => 'jodoh'] : null; require __DIR__ . '/templates/kepala.php'; ?>
     <?php if ($baca === null): ?><script defer src="/assets/js/formulir-weton.js?v=<?= filemtime(__DIR__ . '/assets/js/formulir-weton.js') ?>"></script><?php endif; ?>
 </head>
 <body>

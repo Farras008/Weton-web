@@ -17,6 +17,7 @@ require __DIR__ . '/templates/hasil/alat.php';
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
     <link rel="stylesheet" href="/assets/css/halaman.css?v=<?= filemtime(__DIR__ . '/assets/css/halaman.css') ?>">
     <script defer src="/assets/js/script.js"></script>
+    <?php $bagikan = ['judul' => 'Tentang Weton Online dan Kitab Primbon Betaljemur Adammakna', 'isi' => 'Weton Online membaca weton, jodoh, dan hari baik berdasarkan Kitab Primbon Betaljemur Adammakna, lalu menjelaskannya dengan bahasa yang mudah dipahami.', 'alamat' => 'https://weton.online/tentang.php', 'gambar' => 'weton']; require __DIR__ . '/templates/kepala.php'; ?>
 </head>
 <body><main class="site-shell"><header class="site-header"><a class="brand" href="/"><span class="brand-mark"><span>W</span></span><span>Weton Jawa</span></a><button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="main-navigation" aria-expanded="false">☰</button><nav class="site-nav" id="main-navigation" aria-label="Navigasi utama"><a href="/">Home</a><a href="/cek-weton.php">Cek Weton</a><a href="/cek-kecocokan-jodoh.php">Cek Jodoh</a><a href="/kalender/">Kalender</a><a href="/artikel/">Artikel</a><a href="/tentang.php" aria-current="page">Tentang</a><a href="/kebijakan-privasi.php">Privasi</a><a href="/kontak.php">Kontak</a></nav></header>
 <?php

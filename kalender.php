@@ -47,13 +47,10 @@ $versi = static fn(string $f): string => '/assets/' . $f . '?v=' . filemtime(__D
     <title><?= $e($judul) ?></title>
     <meta name="description" content="<?= $e($deskripsi) ?>">
     <link rel="canonical" href="<?= $e($kanonis) ?>">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="<?= $e($judul) ?>">
-    <meta property="og:description" content="<?= $e($deskripsi) ?>">
-    <meta property="og:url" content="<?= $e($kanonis) ?>">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="stylesheet" href="<?= $versi('css/style.css') ?>">
     <script defer src="/assets/js/script.js"></script>
+    <?php $bagikan = ['judul' => $judul, 'isi' => $deskripsi, 'alamat' => $kanonis, 'gambar' => 'kalender']; require __DIR__ . '/templates/kepala.php'; ?>
     <script defer src="<?= $versi('js/kalender.js') ?>"></script>
     <?php foreach ($data ?? [] as $d): ?><script type="application/ld+json"><?= json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script><?php endforeach; ?>
 

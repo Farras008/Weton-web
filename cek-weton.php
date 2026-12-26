@@ -51,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php if ($lahir !== null): ?><link rel="stylesheet" href="/assets/css/hasil.css?v=<?= filemtime(__DIR__ . '/assets/css/hasil.css') ?>"><?php endif; ?>
     <?php if ($lahir !== null): ?><script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script><?php endif; ?>
     <script defer src="/assets/js/script.js"></script>
+    <?php $bagikan = ['judul' => 'Cek Weton Online: Hitung Weton dan Neptu dari Tanggal Lahir', 'isi' => 'Cek weton dari tanggal lahir. Lihat hari, pasaran, dan neptumu, lalu baca petikan watak bayi menurut Primbon Jawa secara gratis. Ada juga tabel neptu 35 weton dan cara menghitungnya.', 'alamat' => 'https://weton.online/cek-weton.php', 'gambar' => 'weton']; require __DIR__ . '/templates/kepala.php'; ?>
     <script defer src="/assets/js/formulir-weton.js?v=<?= filemtime(__DIR__ . '/assets/js/formulir-weton.js') ?>"></script>
 </head>
 <body>

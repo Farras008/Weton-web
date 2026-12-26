@@ -121,6 +121,7 @@ if (!empty($renderPaidReport) && $_SERVER["REQUEST_METHOD"] === "POST") {
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= urlencode((string) $stylesheetVersion) ?>">
     <?php if (!empty($renderPaidReport)): ?><link rel="stylesheet" href="/assets/css/hasil.css?v=<?= filemtime(__DIR__ . '/assets/css/hasil.css') ?>"><?php endif; ?>
     <script defer src="/assets/js/script.js"></script>
+    <?php $bagikan = empty($renderPaidReport) ? ['judul' => 'Weton Online: Cek Weton, Jodoh, dan Kalender Jawa', 'isi' => 'Cek weton dari tanggal lahir, hitung kecocokan jodoh, dan lihat kalender Jawa hari ini. Dilengkapi ratusan artikel Primbon yang mudah dibaca.', 'alamat' => 'https://weton.online/', 'gambar' => 'weton'] : null; require __DIR__ . '/templates/kepala.php'; ?>
     <?php if (empty($renderPaidReport)): ?><script defer src="/assets/js/formulir-weton.js?v=<?= filemtime(__DIR__ . '/assets/js/formulir-weton.js') ?>"></script><?php endif; ?>
 
 </head>

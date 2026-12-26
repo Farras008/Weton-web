@@ -92,6 +92,7 @@ if ($jejak !== null) {
     <?php if ($isListing || $tema || $birthMonth || $birthYear): ?><link rel="stylesheet" href="<?= htmlspecialchars($assetBase) ?>/css/artikel-daftar.css?v=<?= filemtime(__DIR__ . '/assets/css/artikel-daftar.css') ?>"><?php endif; ?>
     <?php if ($birthArticle || $wetonInduk): ?><link rel="stylesheet" href="<?= htmlspecialchars($assetBase) ?>/css/artikel-kelahiran.css?v=<?= filemtime(__DIR__ . '/assets/css/artikel-kelahiran.css') ?>"><?php endif; ?>
     <script defer src="/assets/js/script.js"></script>
+    <?php $bagikan = ['judul' => preg_replace('/ [—|] Weton Online$/u', '', $pageTitle), 'isi' => $description, 'alamat' => $canonical, 'gambar' => preg_match('/jodoh|pengantin|nikah/', $canonical) ? 'jodoh' : 'weton', 'jenis' => $article || $birthArticle ? 'article' : 'website']; require __DIR__ . '/templates/kepala.php'; ?>
     <?php if ($structuredData): ?><script type="application/ld+json"><?= json_encode($structuredData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script><?php endif; ?>
 </head>
 <body>
