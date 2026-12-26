@@ -190,12 +190,12 @@ final class Statistik
     }
 
     /** Laporan uang harian sebagai teks pendek untuk dikirim lewat WhatsApp. */
-    public static function pesan(DateTimeImmutable $hari, ?array $bayar, ?int $saldo): string
+    public static function pesan(DateTimeImmutable $hari, string $jam, ?array $bayar, ?int $saldo): string
     {
         $rupiah = static fn(int $n): string => 'Rp' . number_format($n, 0, ',', '.');
         $nama = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][(int) $hari->format('w')];
         $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][(int) $hari->format('n') - 1];
-        $baris = ["Laporan weton.online, $nama " . $hari->format('j') . " $bulan " . $hari->format('Y'), '', 'Uang masuk: ' . ($bayar === null ? 'belum terbaca' : $rupiah($bayar['uang']) . " ({$bayar['lunas']} pembayaran)")];
+        $baris = ["Laporan weton.online, $nama " . $hari->format('j') . " $bulan " . $hari->format('Y'), "Dihitung sampai jam $jam WIB", '', 'Uang masuk: ' . ($bayar === null ? 'belum terbaca' : $rupiah($bayar['uang']) . " ({$bayar['lunas']} pembayaran)")];
         if ($saldo !== null) $baris[] = 'Saldo total: ' . $rupiah($saldo);
         return implode("\n", $baris) . "\n";
     }

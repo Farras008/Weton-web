@@ -28,24 +28,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 }
 $masuk = Statistik::kunciCocok($_COOKIE['statistik'] ?? null);
 
-// Laporan uang kemarin sebagai teks, dibaca pengirim WhatsApp tiap pagi. Saldo awal dan waktunya
-// dikirim oleh pembacanya, lalu ditambah semua pembayaran sejak waktu itu sampai akhir kemarin.
-if (($_GET['teks'] ?? '') === 'kemarin') {
+// Laporan uang sebagai teks untuk pengirim WhatsApp: ?teks=kemarin (sehari penuh) atau ?teks=sekarang
+// (hari ini sampai saat dibuka). Saldo awal dan waktunya
+// dikirim oleh pembacanya, lalu ditambah semua pembayaran sejak waktu itu.
+if (in_array($_GET['teks'] ?? '', ['kemarin', 'sekarang'], true)) {
     header('Content-Type: text/plain; charset=utf-8');
     if (!$masuk && !Statistik::kunciRingkasanCocok($_SERVER['HTTP_X_KUNCI_RINGKASAN'] ?? null)) { http_response_code(403); exit("Kunci diperlukan.\n"); }
-    $hariIni = new DateTimeImmutable('today', new DateTimeZone('Asia/Jakarta'));
-    $kemarin = $hariIni->modify('-1 day');
+    $kini = new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta'));
+    $sekarang = $_GET['teks'] === 'sekarang';
+    $akhir = $sekarang ? $kini : $kini->setTime(0, 0);
+    $hari = $sekarang ? $kini->setTime(0, 0) : $akhir->modify('-1 day');
     $bayar = $saldo = null;
     $bulat = static fn(string $k): ?int => is_string($_GET[$k] ?? null) && preg_match('/^\d{1,10}$/D', $_GET[$k]) ? (int) $_GET[$k] : null;
     try {
         require_once __DIR__ . '/config/database.php';
-        $bayar = Statistik::pembayaran(database(), $kemarin, 1);
-        if ($bulat('saldo') !== null && $bulat('sejak') !== null) $saldo = $bulat('saldo') + Statistik::pembayaranAntara(database(), $hariIni->setTimestamp($bulat('sejak')), $hariIni)['uang'];
+        $bayar = Statistik::pembayaranAntara(database(), $hari, $akhir);
+        if ($bulat('saldo') !== null && $bulat('sejak') !== null) $saldo = $bulat('saldo') + Statistik::pembayaranAntara(database(), $kini->setTimestamp($bulat('sejak')), $akhir)['uang'];
     } catch (Throwable $galat) {
         http_response_code(503);
         error_log('Statistik gagal membaca pembayaran: ' . get_class($galat));
     }
-    exit(Statistik::pesan($kemarin, $bayar, $saldo));
+    exit(Statistik::pesan($hari, $sekarang ? $kini->format('H.i') : '24.00', $bayar, $saldo));
 }
 
 if ($masuk) {
