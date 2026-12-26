@@ -13,7 +13,7 @@ for ($year = 1990; $year <= 2010; $year++) {
     foreach (BirthArticle::datesInYear($year) as $date) {
         $a = BirthArticle::build($date);
         foreach ($a['wetonan'] as $w) check(BirthArticle::neptu($w)['weton'] === $a['neptu']['weton'], 'Wetonan salah: ' . $a['label']);
-        check(($a['tanggal'] === null) === ($date->format('j') === '31'), 'Watak tanggal salah: ' . $a['label']);
+        check($a['tanggal'] === ArtikelWatakTanggal::get(KalenderJawa::get($date)['tanggal']) && $a['tanggal'] !== null, 'Watak tanggal harus memakai tanggal Jawa: ' . $a['label']);
         $titles[$a['title']] = true;
         $count++;
     }

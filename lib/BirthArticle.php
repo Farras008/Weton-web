@@ -106,9 +106,8 @@ final class BirthArticle
 
     public static function excerpt(DateTimeImmutable $date): string
     {
-        $tanggal = ArtikelWatakTanggal::get((int) $date->format('j'));
-        $text = ArtikelWatakWeton::get(self::neptu($date)['weton'])['ringkas'];
-        return $tanggal === null ? $text : $text . ' Tanggal ' . $date->format('j') . ': ' . lcfirst($tanggal['ringkas']);
+        $jawa = KalenderJawa::get($date);
+        return ArtikelWatakWeton::get(self::neptu($date)['weton'])['ringkas'] . " Tanggal Jawa {$jawa['tanggal']} {$jawa['bulan']}: " . lcfirst(ArtikelWatakTanggal::get($jawa['tanggal'])['ringkas']);
     }
 
     public static function wetonPath(string $weton): string
@@ -206,7 +205,8 @@ final class BirthArticle
     {
         $neptu = self::neptu($date);
         $weton = ArtikelWatakWeton::get($neptu['weton']);
-        $tanggal = ArtikelWatakTanggal::get((int) $date->format('j'));
+        $jawa = KalenderJawa::get($date);
+        $tanggal = ArtikelWatakTanggal::get($jawa['tanggal']);
         $label = self::label($date);
         $malam = $date->modify('+1 day');
 
@@ -227,12 +227,12 @@ final class BirthArticle
             'date' => $date,
             'label' => $label,
             'title' => self::title($date),
-            'description' => 'Lahir ' . $label . '? Wetonmu ' . $neptu['weton'] . ' dengan neptu ' . $neptu['totalNeptu'] . '. Baca watak kelahiran, arti tanggal lahir, dan jadwal wetonanmu.',
+            'description' => 'Lahir ' . $label . '? Wetonmu ' . $neptu['weton'] . ' dengan neptu ' . $neptu['totalNeptu'] . '. Baca watak kelahiran, arti tanggal Jawa, dan jadwal wetonanmu.',
             'neptu' => $neptu,
             'weton' => $weton,
             'tanggal' => $tanggal,
-            'perpaduan' => self::perpaduan($date, $neptu['weton'], $weton, $tanggal),
-            'jawa' => KalenderJawa::get($date),
+            'perpaduan' => self::perpaduan($date, $neptu['weton'], $weton, $tanggal, $jawa),
+            'jawa' => $jawa,
             'hariKe' => (int) $date->format('z') + 1,
             'wetonan' => $wetonan,
             'ulangTahun' => $ulangTahun,
@@ -243,20 +243,13 @@ final class BirthArticle
     }
 
     /** @return list<string> */
-    private static function perpaduan(DateTimeImmutable $date, string $nama, array $weton, ?array $tanggal): array
+    private static function perpaduan(DateTimeImmutable $date, string $nama, array $weton, array $tanggal, array $jawa): array
     {
-        $tgl = $date->format('j');
-        if ($tanggal === null) {
-            return [
-                'Karena tanggal 31 tidak dibahas dalam Primbon, gambaran untuk kelahiran ini bertumpu pada wetonnya, yaitu ' . $nama . '. Bekal utamanya adalah ' . $weton['kuat'] . '.',
-                'Hal yang perlu dijaga adalah ' . $weton['ujian'] . '. Keduanya sebaiknya dibaca bersama, karena kekuatan dan kelemahan sering berasal dari sifat yang sama.',
-            ];
-        }
-
+        $tgl = $jawa['tanggal'] . ' ' . $jawa['bulan'];
         $pembuka = [
-            "Weton $nama membawa {$weton['kuat']}, sedangkan tanggal $tgl menambahkan {$tanggal['kuat']}. Kalau keduanya dipakai bersama, hasilnya bisa menjadi bekal yang kuat untuk bekerja maupun bergaul.",
-            "Ada dua bekal yang bertemu pada kelahiran ini: {$weton['kuat']} dari $nama, dan {$tanggal['kuat']} dari tanggal $tgl. Yang satu bisa menguatkan yang lain, terutama saat menghadapi pilihan penting.",
-            "Kalau dua bacaan tadi digabung, terlihat pribadi dengan {$weton['kuat']} sekaligus {$tanggal['kuat']}. Tidak semua orang yang lahir sebagai $nama punya tambahan ini, karena tanggal lahirnya berbeda-beda.",
+            "Weton $nama membawa {$weton['kuat']}, sedangkan tanggal Jawa $tgl menambahkan {$tanggal['kuat']}. Kalau keduanya dipakai bersama, hasilnya bisa menjadi bekal yang kuat untuk bekerja maupun bergaul.",
+            "Ada dua bekal yang bertemu pada kelahiran ini: {$weton['kuat']} dari $nama, dan {$tanggal['kuat']} dari tanggal Jawa $tgl. Yang satu bisa menguatkan yang lain, terutama saat menghadapi pilihan penting.",
+            "Kalau dua bacaan tadi digabung, terlihat pribadi dengan {$weton['kuat']} sekaligus {$tanggal['kuat']}. Tidak semua orang yang lahir sebagai $nama punya tambahan ini, karena tanggal Jawanya berbeda-beda.",
         ];
         $penutup = [
             "Sisi yang perlu dijaga juga ada dua, yaitu {$weton['ujian']} dan {$tanggal['ujian']}. Tidak perlu diperbaiki sekaligus. Pilih satu yang paling terasa, lalu latih pelan-pelan.",

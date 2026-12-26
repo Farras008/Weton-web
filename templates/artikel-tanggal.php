@@ -4,12 +4,12 @@ require __DIR__ . '/alat-artikel.php';
 require __DIR__ . '/roda.php';
 $n = $birthArticle['neptu'];
 $label = $birthArticle['label'];
-$tgl = $birthArticle['date']->format('j');
 [$tahunLahir, $bulanLahir] = [(int) $birthArticle['date']->format('Y'), (int) $birthArticle['date']->format('n')];
 $watak = $birthArticle['weton'];
 $watakTanggal = $birthArticle['tanggal'];
 $malam = $birthArticle['malam'];
 $jawa = $birthArticle['jawa'];
+$tanggalJawa = $jawa['tanggal'] . ' ' . $jawa['bulan'];
 ob_start();
 $roda($n['hari'], $n['pasaran']);
 $gambarRoda = '<div class="ar-roda" aria-hidden="true">' . ob_get_clean() . '<div class="ar-koin"><span>Neptu</span><strong>' . $n['totalNeptu'] . '</strong></div></div>';
@@ -60,13 +60,9 @@ $terkait = [
         </section>
 
         <section class="ar-bagian" aria-labelledby="tanggal-title">
-            <h2 id="tanggal-title">Arti lahir tanggal <?= $tgl ?></h2>
-            <?php if ($watakTanggal !== null): ?>
-            <p>Selain weton, angka tanggal lahir juga punya bacaan sendiri.</p>
-            <div class="ar-kartu"><section class="ar-sisi ar-sisi-besar ar-emas"><header><b class="ar-angka"><?= $tgl ?></b><p>Tanggal lahir</p><h3>Tanggal <?= $tgl ?></h3><small>Primbon Jawa No. 101</small></header><div><blockquote><?= $e($watakTanggal['ringkas']) ?></blockquote><?php foreach ($watakTanggal['uraian'] as $paragraf): ?><p><?= $e($paragraf) ?></p><?php endforeach; ?></div></section></div>
-            <?php else: ?>
-            <p>Primbon hanya memuat watak untuk tanggal 1 sampai 30, sebab bulan dalam kalender Jawa berumur 29 atau 30 hari. Karena itu, kelahiran tanggal 31 tidak punya bacaan khusus. Gambaran wataknya mengikuti weton <?= $e($n['weton']) ?>.</p>
-            <?php endif; ?>
+            <h2 id="tanggal-title">Arti tanggal Jawa <?= $e($tanggalJawa) ?></h2>
+            <p>Selain weton, angka tanggal juga punya bacaan sendiri. Kitab memuat tanggal 1 sampai 30, sesuai umur bulan Jawa, jadi yang dibaca di sini tanggal Jawanya. Kelahiran <?= $e($label) ?> bertepatan dengan <a href="<?= ArticleData::path('bulan-' . str_replace(' ', '-', strtolower($jawa['bulan']))) ?>"><?= $e($tanggalJawa . ' ' . $jawa['tahun']) ?></a>.</p>
+            <div class="ar-kartu"><section class="ar-sisi ar-sisi-besar ar-emas"><header><b class="ar-angka"><?= $jawa['tanggal'] ?></b><p>Tanggal Jawa</p><h3><?= $e($tanggalJawa) ?></h3><small>Primbon Jawa No. 101</small></header><div><blockquote><?= $e($watakTanggal['ringkas']) ?></blockquote><?php foreach ($watakTanggal['uraian'] as $paragraf): ?><p><?= $e($paragraf) ?></p><?php endforeach; ?></div></section></div>
         </section>
 
         <section class="ar-bagian" aria-labelledby="paduan-title">
