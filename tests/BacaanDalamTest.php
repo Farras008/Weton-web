@@ -58,7 +58,7 @@ sama('3 Juni 2029', $b['waktu']['winduBerikut'], 'Tanggal windu berikutnya');
 
 // Kelahiran sebelum kurup Asapon tetap mendapat wuku, tanpa tanggal Jawa.
 $tua = $baca('1930-08-17');
-sama([null, null, 11], [$tua['jawa'], $tua['waktu']['winduBerikut'], $tua['benang']['dibaca']], 'Kelahiran 1930');
+sama([null, null, 10], [$tua['jawa'], $tua['waktu']['winduBerikut'], $tua['benang']['dibaca']], 'Kelahiran 1930');
 if (!in_array($tua['wuku']['nama'], KalenderJawa::WUKU, true)) throw new RuntimeException('Wuku kelahiran 1930 kosong.');
 foreach (['1900-01-01', '1936-03-23', '1936-03-24', '2026-12-24', '2026-12-31'] as $tgl) foreach (['siang', 'malam'] as $waktu) $baca($tgl, $waktu);
 

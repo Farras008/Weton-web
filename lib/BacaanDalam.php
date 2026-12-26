@@ -15,7 +15,7 @@ final class BacaanDalam
     private const NEPTU_HARI = ['Ahad' => 5, 'Senin' => 4, 'Selasa' => 3, 'Rabu' => 7, 'Kamis' => 8, 'Jumat' => 6, 'Sabtu' => 9];
     private const ARAH = ['U' => 'Utara', 'T' => 'Timur', 'S' => 'Selatan', 'B' => 'Barat', 'G' => 'Tenggara'];
     private const NAMA_HITUNGAN = [
-        'hari' => 'watak hari', 'pasaran' => 'watak pasaran', 'weton' => 'watak weton', 'neptu' => 'watak neptu', 'tanggal' => 'tanggal lahir',
+        'hari' => 'watak hari', 'pasaran' => 'watak pasaran', 'weton' => 'watak weton', 'neptu' => 'watak neptu', 'tanggal' => 'tanggal Jawa',
         'bintang' => 'perbintangan', 'wuku' => 'wuku', 'bulan' => 'bulan Jawa', 'mangsa' => 'mangsa',
         'tujuh' => 'hitungan tujuh', 'sembilan' => 'hitungan sembilan', 'delapan' => 'hitungan delapan',
     ];
@@ -59,7 +59,7 @@ final class BacaanDalam
             'srigati' => self::srigati($lahir, $total, $kini),
             'waktu' => self::waktu($weton, $hari, $pasaran, $total, $kini, $jawa !== null),
             'benang' => self::benang([
-                'hari' => $hari, 'pasaran' => $pasaran, 'weton' => "$hari $pasaran", 'neptu' => $total, 'tanggal' => (int) $lahir->format('j'),
+                'hari' => $hari, 'pasaran' => $pasaran, 'weton' => "$hari $pasaran", 'neptu' => $total, 'tanggal' => $jawa['tanggal'] ?? null,
                 'bintang' => $total, 'wuku' => $nama, 'bulan' => $jawa['bulan'] ?? null, 'mangsa' => $mangsa[0],
             ] + $perlambang),
         ];

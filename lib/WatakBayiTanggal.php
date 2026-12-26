@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/KalenderJawa.php';
+
 /** Source of truth Primbon No. 101: watak bayi menurut tanggal kelahiran. */
 final class WatakBayiTanggal
 {
@@ -48,6 +50,17 @@ final class WatakBayiTanggal
                 throw new RuntimeException("WatakBayiTanggal: data tidak lengkap untuk tanggal " . $tanggal);
             }
         }
+    }
+
+    /**
+     * Kitab tidak menyebut kalendernya. Kami memakai tanggal Jawa: daftarnya berhenti di 30,
+     * dan watak bulan pada No. 102 juga memakai bulan Jawa.
+     * @param DateTimeImmutable $weton tanggal weton (sudah bergeser untuk kelahiran malam)
+     * @return array{sumber: string, makna: string}|null null untuk kelahiran sebelum 24 Maret 1936
+     */
+    public static function untukWeton(DateTimeImmutable $weton): ?array
+    {
+        try { return self::get(KalenderJawa::get($weton)['tanggal']); } catch (InvalidArgumentException) { return null; }
     }
 
     /** @return array{sumber: string, makna: string}|null */

@@ -10,6 +10,7 @@ require_once __DIR__ . '/lib/ArticleData.php';
 require_once __DIR__ . '/lib/BirthArticle.php';
 require_once __DIR__ . '/lib/KalenderJawa.php';
 require_once __DIR__ . '/lib/WatakBayi.php';
+require_once __DIR__ . '/lib/WatakBayiTanggal.php';
 require_once __DIR__ . '/lib/ArtikelHitung.php';
 require __DIR__ . '/templates/hasil/alat.php';
 

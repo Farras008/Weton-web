@@ -40,7 +40,7 @@ final class ServiceReading
             'perbintangan' => PerbintanganData::untukNeptu($neptu['totalNeptu']),
             'watakKelahiran' => WatakKelahiranData::untukWeton($hari, $pasaran),
             'watakBayi' => isset(WatakBayi::WATAK_BAYI[$neptu['totalNeptu']]) ? WatakBayi::get($neptu['totalNeptu']) : null,
-            'watakBayiTanggal' => WatakBayiTanggal::get((int) $birthDate->format('j')),
+            'watakBayiTanggal' => WatakBayiTanggal::untukWeton($wetonDate),
             'jodoh' => MarriageCalculator::getPartnerRecommendations($neptu['totalNeptu']),
             'palSrigati' => isset(PalSrigati::PAL_SRIGATI[$neptu['totalNeptu']]) ? ['periodKey' => $period, 'value' => PalSrigati::getValue($neptu['totalNeptu'], $period), 'timeline' => PalSrigati::timelineForNeptu($neptu['totalNeptu'], 60)] : null,
             'dalam' => BacaanDalam::baca($birthDate, $wetonDate, $neptu),

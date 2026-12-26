@@ -37,7 +37,7 @@ final class FullWetonReport
             'arahKejayaan' => ArahKejayaanData::untukNeptu($total),
             'watakHari' => WatakData::untukHari($hari), 'watakPasaran' => WatakData::untukPasaran($pasaran),
             'watakKelahiran' => WatakKelahiranData::untukWeton($hari, $pasaran),
-            'watakBayi' => WatakBayi::get($total), 'watakBayiTanggal' => WatakBayiTanggal::get((int) $dob->format('j')),
+            'watakBayi' => WatakBayi::get($total), 'watakBayiTanggal' => WatakBayiTanggal::untukWeton($calculationDate),
             'perbintangan' => PerbintanganData::untukNeptu($total),
             'palSrigati' => ['period' => $period, 'value' => PalSrigati::getValue($total, $period), 'timeline' => PalSrigati::timelineForNeptu($total)],
             'jodoh' => MarriageCalculator::getPartnerRecommendations($total),

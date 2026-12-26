@@ -1,7 +1,8 @@
 <?php
 /** Bagian gratis: hanya petikan Watak Bayi menurut neptu (Primbon No. 105), tanpa maknanya, disusul isi yang terkunci dan tombol bayar. */
 $kunci = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-$n = BirthArticle::neptu($waktu === 'malam' ? $lahir->modify('+1 day') : $lahir);
+$hariWeton = $waktu === 'malam' ? $lahir->modify('+1 day') : $lahir;
+$n = BirthArticle::neptu($hariWeton);
 ?>
 <section class="weton-detail service-result-complete jd-hasil hw hw-pratinjau" id="hasil" tabindex="-1" aria-labelledby="hasil-judul">
     <header class="detail-intro"><p class="eyebrow">Kamu lahir pada <?= $e($n['weton']) ?></p><h2 id="hasil-judul">Watak bayi menurut Primbon</h2></header>
@@ -10,7 +11,7 @@ $n = BirthArticle::neptu($waktu === 'malam' ? $lahir->modify('+1 day') : $lahir)
     <div class="jd-beli">
         <div>
             <h3>Yang masih terkunci</h3>
-            <ul><?php foreach (['Makna petikan di atas dan watak menurut tanggal lahir', 'Benang merah: sifat yang paling sering disebut kitab tentangmu', 'Watak dari hari, pasaran, dan perpaduan keduanya', 'Tanggal Jawa, wuku, perbintangan, dan tiga perlambang hidup', 'Pekerjaan yang sejalan dan arah kejayaanmu', 'Musim rezeki setiap enam tahun', 'Kalender pribadi: tanggal, jam, dan arah baik', 'Neptu pasangan yang paling selaras denganmu'] as $isi): ?><li><?= $kunci ?><span><?= $isi ?></span></li><?php endforeach; ?></ul>
+            <ul><?php foreach (['Makna petikan di atas' . (WatakBayiTanggal::untukWeton($hariWeton) !== null ? ' dan watak menurut tanggal Jawa' : ''), 'Benang merah: sifat yang paling sering disebut kitab tentangmu', 'Watak dari hari, pasaran, dan perpaduan keduanya', 'Tanggal Jawa, wuku, perbintangan, dan tiga perlambang hidup', 'Pekerjaan yang sejalan dan arah kejayaanmu', 'Musim rezeki setiap enam tahun', 'Kalender pribadi: tanggal, jam, dan arah baik', 'Neptu pasangan yang paling selaras denganmu'] as $isi): ?><li><?= $kunci ?><span><?= $isi ?></span></li><?php endforeach; ?></ul>
         </div>
         <form data-kasera-payment-form data-produk="weton" method="post">
             <p>Sekali bayar</p><strong><?= $harga ?></strong>

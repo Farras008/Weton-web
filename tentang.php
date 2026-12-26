@@ -24,7 +24,7 @@ $rupiah = static fn(int $n): string => 'Rp' . number_format($n, 0, ',', '.');
 // Nomor di sini sama dengan nomor yang dipakai tabel perhitungan di folder lib.
 $isiKitab = [
     ['matahari', '1, 97, dan 99', 'Hari dan pasaran', 'Neptu, lambang, warna, dan arah tiap hari dan pasaran.'],
-    ['hati', '100, 101, 105, 109, dan 110', 'Watak kelahiran', 'Watak menurut hari, pasaran, neptu, dan tanggal lahir.'],
+    ['hati', '100, 101, 105, 109, dan 110', 'Watak kelahiran', 'Watak menurut hari, pasaran, neptu, dan tanggal Jawa.'],
     ['kalender', '102, 103, dan 307', 'Bulan dan mangsa', 'Bacaan bulan Jawa serta pranata mangsa saat kamu lahir.'],
     ['pohon', '104, 106, dan 107', 'Perlambang hidup', 'Tiga perlambang yang dihitung dari neptu kelahiran.'],
     ['palu', '91, 92, dan 314', 'Pekerjaan', 'Bidang yang dinilai sejalan dengan kelahiranmu.'],
