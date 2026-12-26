@@ -7,7 +7,7 @@ $pesanKala = in_array($kala, ['Atas', 'Bawah'], true) ? 'kala berada di ' . lcfi
     <h3 id="wuku-title">Wuku kelahiranmu</h3>
     <p class="bd-awal">Wuku adalah putaran tiga puluh pekan. Kitab memberi tiap pekan seorang dewa, sebatang pohon, dan seekor burung, lalu membaca watak kelahiran dari gambar itu.</p>
     <div class="perbintangan-panel">
-        <div class="bintang-utama"><?= $ikon('wuku') ?><p>Wuku ke-<?= $wk['nomor'] ?> dari 30</p><h4><?= $e($wk['nama']) ?></h4><small><?= $e($wk['lambang']['Dewa']) ?></small></div>
+        <div class="bintang-utama"><?= $ikon('wuku') ?><p>Wuku ke-<?= $wk['nomor'] ?> dari 30</p><h4<?= strlen($wk['nama']) > 9 ? ' class="hw-panjang"' : '' ?>><?= $e($wk['nama']) ?></h4><small><?= $e($wk['lambang']['Dewa']) ?></small></div>
         <div class="bintang-content">
             <p class="petikan-label">Ungkapan wuku</p>
             <blockquote><?= $e($ungkapan) ?><span><?= $e(ucfirst($arti)) ?>.</span></blockquote>
